@@ -120,34 +120,45 @@ def main() -> None:
 
     newly_accepted: list[dict[str, Any]] = []
     error_samples: list[str] = []
-    for idx, art in enumerate(to_process, 1):
-        print(
-            f"  [{idx}/{len(to_process)}] 精读中: [{art['source']}] {art['original_title'][:55]} "
-            f"(正文={len(art['plain_text'])}字, 网页补全={art['fulltext_fetched']})"
-        )
-        if args.dry_run:
-            digest = make_mock_digest(art)
-        else:
+
+    if args.dry_run:
+        for art in to_process:
+            seen_ids.add(art["id"])
+            art["digest"] = make_mock_digest(art)
+            newly_accepted.append(art)
+    else:
+        valid_to_process: list[dict[str, Any]] = []
+        for art in to_process:
             if len(art.get("plain_text") or "") < 120:
-                print("    -> [跳过] 正文过短，已标记忽略")
+                print(f"  [跳过短文] [{art['source']}] {art['original_title'][:45]}")
                 seen_ids.add(art["id"])
-                continue
-            digest = call_llm_digest(art, taste_profile, llm_cfg, error_log=error_samples)  # type: ignore[arg-type]
-            if not digest:
-                print("    -> [稍后重试] AI 调用未返回有效结果，暂不记入 seen_ids")
-                continue
+            else:
+                valid_to_process.append(art)
 
-        seen_ids.add(art["id"])
-        score = float(digest.get("score", 0.0))
-        is_spam = bool(digest.get("is_spam_or_ad", False))
-
-        if is_spam or score < min_score:
-            print(f"    -> [已过滤淘汰] score={score:.1f} (spam={is_spam}) < {min_score}")
-            continue
-
-        print(f"    -> [入选 ⭐{score:.1f}] {digest.get('zh_title')}")
-        art["digest"] = digest
-        newly_accepted.append(art)
+        # 3 线程并发精读，将 12 篇长文总耗时压缩至 40~90 秒内
+        with ThreadPoolExecutor(max_workers=3) as ai_pool:
+            fut_to_art = {
+                ai_pool.submit(call_llm_digest, art, taste_profile, llm_cfg, error_samples): art  # type: ignore[arg-type]
+                for art in valid_to_process
+            }
+            for idx, fut in enumerate(as_completed(fut_to_art), 1):
+                art = fut_to_art[fut]
+                digest = fut.result()
+                if not digest:
+                    print(f"  [{idx}/{len(valid_to_process)}] [稍后重试] [{art['source']}] {art['original_title'][:45]}")
+                    continue
+                seen_ids.add(art["id"])
+                score = float(digest.get("score", 0.0))
+                is_spam = bool(digest.get("is_spam_or_ad", False))
+                if is_spam or score < min_score:
+                    print(f"  [{idx}/{len(valid_to_process)}] [淘汰 {score:.1f}] {art['original_title'][:45]}")
+                    continue
+                print(
+                    f"  [{idx}/{len(valid_to_process)}] [入选 ⭐{score:.1f} | {digest.get('model_used','')}] "
+                    f"{digest.get('zh_title')}"
+                )
+                art["digest"] = digest
+                newly_accepted.append(art)
 
     # 合并新入选文章与历史归档，去重并保留最近 max_archive 篇
     merged_map: dict[str, dict[str, Any]] = {}

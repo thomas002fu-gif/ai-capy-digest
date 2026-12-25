@@ -44,11 +44,17 @@ def scrub_secrets(msg: str) -> str:
     return msg[:320]
 
 
-def _score_gemini_model(model_id: str) -> tuple[int, float, int]:
-    """为可用 Gemini 文本模型排序：优先最新一代标准 Flash -> Flash-Lite -> Pro。"""
+def _score_gemini_model(model_id: str) -> tuple[int, int, float]:
+    """为可用 Gemini 文本模型排序：优先正式稳定版 (Stable) -> 标准 Flash -> Flash-Lite -> 最新版本号。"""
     m = model_id.lower()
     ver_match = re.search(r"gemini-(\d+(?:\.\d+)?)", m)
     ver = float(ver_match.group(1)) if ver_match else 1.0
+
+    stability = 2
+    if "exp" in m:
+        stability = 0
+    elif "preview" in m:
+        stability = 1
 
     if "flash" in m and "lite" not in m and "8b" not in m:
         tier = 3
@@ -59,13 +65,7 @@ def _score_gemini_model(model_id: str) -> tuple[int, float, int]:
     else:
         tier = 0
 
-    stability = 2
-    if "exp" in m:
-        stability = 0
-    elif "preview" in m:
-        stability = 1
-
-    return (tier, ver, stability)
+    return (stability, tier, ver)
 
 
 def discover_gemini_models(api_key: str, preferred: str = "") -> list[str]:
@@ -110,8 +110,41 @@ def discover_gemini_models(api_key: str, preferred: str = "") -> list[str]:
             if c not in chain:
                 chain.append(c)
         if chain:
-            print(f"[INFO] 动态发现可用 Gemini 模型链 (前5个): {chain[:5]}")
-            return chain[:5]
+            print(f"[INFO] 动态发现候选 Gemini 模型 (前8个): {chain[:8]}")
+            # 启动探针：用极小请求实测哪个模型在当前账号配额下最快响应 HTTP 200
+            verified: list[str] = []
+            probe_errors: list[str] = []
+            for cand in chain[:8]:
+                try:
+                    t0 = time.time()
+                    pr = requests.post(
+                        f"https://generativelanguage.googleapis.com/v1beta/models/{cand}:generateContent",
+                        headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+                        json={
+                            "contents": [{"role": "user", "parts": [{"text": "Reply {\"ok\":true}"}]}],
+                            "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 32},
+                        },
+                        timeout=15,
+                    )
+                    dt = time.time() - t0
+                    if pr.status_code == 200:
+                        print(f"  [PROBE OK] {cand} ({dt:.1f}s)")
+                        verified.append(cand)
+                        if len(verified) >= 2:
+                            break
+                    else:
+                        msg = scrub_secrets(f"{cand} -> HTTP {pr.status_code}: {pr.text[:140]}")
+                        print(f"  [PROBE SKIP] {msg}")
+                        probe_errors.append(msg)
+                except Exception as p_exc:
+                    msg = scrub_secrets(f"{cand} -> {type(p_exc).__name__}: {p_exc}")
+                    print(f"  [PROBE SKIP] {msg}")
+                    probe_errors.append(msg)
+            if verified:
+                rest = [c for c in chain if c not in verified]
+                return (verified + rest)[:4]
+            print(f"[WARN] 所有探针均未通过: {probe_errors}")
+            return chain[:4]
     except Exception as exc:
         print(f"[WARN] 动态发现 Gemini 模型异常: {scrub_secrets(str(exc))}")
 
