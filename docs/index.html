@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>另辟西径同频 · AI 外刊深度精读内参</title>
+  <link rel="alternate" type="application/rss+xml" title="另辟西径同频 · AI 外刊深度精读内参" href="./feed.xml" />
+  <style>
+    :root { color-scheme: light dark; --bg: #f6f7f5; --card: #ffffff; --fg: #1d2622; --muted: #5d6b64; --accent: #2f6f57; --border: #dfe5e1; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121715; --card: #1b221f; --fg: #e8efe9; --muted: #9aa8a0; --accent: #6ec49f; --border: #2c3732; }
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--fg); margin: 0; padding: 24px 16px 64px; line-height: 1.65; }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    header { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 20px; }
+    h1 { font-size: 1.35rem; margin: 0 0 8px; }
+    .desc { color: var(--muted); font-size: 0.92rem; margin: 0 0 16px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    button, .rss-link { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-size: 0.92rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+    @media (prefers-color-scheme: dark) { button, .rss-link { color: #0e1713; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
+    .meta { font-size: 0.82rem; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+    .card h2 { font-size: 1.12rem; margin: 0 0 10px; }
+    .card h2 a { color: var(--fg); text-decoration: none; }
+    .oneliner { background: rgba(47,111,87,0.09); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 6px; font-size: 0.93rem; margin: 10px 0; }
+    ul { padding-left: 20px; font-size: 0.91rem; margin: 10px 0; }
+    li { margin-bottom: 6px; }
+    .who { font-size: 0.86rem; color: var(--muted); margin: 10px 0 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>另辟西径同频 · AI 外刊深度精读内参</h1>
+      <p class="desc">每日自动抓取严选心理科学、反好学生思维、高主体性职场与独立思考专栏，AI 先过滤噪音并生成中文精读卡，下方直附纯净原文，专为 Capy Reader 定制。<br/><small>最近更新：2026-12-25 10:23 UTC（共保留最近 0 篇高分精读）</small></p>
+      <div class="btn-row">
+        <button onclick="copyRss(this)">📋 一键复制 Capy Reader 订阅链接</button>
+        <a class="rss-link" href="./feed.xml">打开 feed.xml</a>
+      </div>
+    </header>
+    <p>暂无已生成的精读文章，等待首次运行。</p>
+  </div>
+  <script>
+    function copyRss(btn) {
+      const url = new URL('./feed.xml', window.location.href).href;
+      navigator.clipboard.writeText(url).then(() => {
+        const old = btn.textContent;
+        btn.textContent = '✅ 已复制！去 Capy Reader 粘贴添加即可';
+        setTimeout(() => btn.textContent = old, 3000);
+      });
+    }
+  </script>
+</body>
+</html>
