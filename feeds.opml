@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>AI Capy Digest · 严选输入源清单</title>
+  </head>
+  <body>
+    <outline text="01_心理科学与自我觉察" title="01_心理科学与自我觉察">
+      <outline type="rss" text="Psyche by Aeon" title="Psyche" xmlUrl="https://psyche.co/feed.rss" htmlUrl="https://psyche.co" />
+      <outline type="rss" text="Ness Labs" title="Ness Labs" xmlUrl="https://nesslabs.com/feed" htmlUrl="https://nesslabs.com" />
+      <outline type="rss" text="Greater Good Magazine (UC Berkeley)" title="Greater Good Magazine" xmlUrl="https://greatergood.berkeley.edu/site/rss/articles" htmlUrl="https://greatergood.berkeley.edu" />
+      <outline type="rss" text="Behavioral Scientist" title="Behavioral Scientist" xmlUrl="https://behavioralscientist.org/feed/" htmlUrl="https://behavioralscientist.org" />
+      <outline type="rss" text="Barking Up The Wrong Tree (Eric Barker)" title="Barking Up The Wrong Tree" xmlUrl="https://bakadesuyo.com/feed/" htmlUrl="https://bakadesuyo.com" />
+      <outline type="rss" text="Simply Psychology" title="Simply Psychology" xmlUrl="https://www.simplypsychology.org/feed" htmlUrl="https://www.simplypsychology.org" />
+    </outline>
+
+    <outline text="02_职场校准与反好学生思维" title="02_职场校准与反好学生思维">
+      <outline type="rss" text="Wes Kao's Newsletter" title="Wes Kao's Newsletter" xmlUrl="https://newsletter.weskao.com/feed" htmlUrl="https://newsletter.weskao.com" />
+      <outline type="rss" text="Perspectives by Deb Liu" title="Perspectives by Deb Liu" xmlUrl="https://debliu.substack.com/feed" htmlUrl="https://debliu.substack.com" />
+      <outline type="rss" text="The Looking Glass (Julie Zhuo)" title="The Looking Glass" xmlUrl="https://lg.substack.com/feed" htmlUrl="https://lg.substack.com" />
+      <outline type="rss" text="Granted by Adam Grant" title="Granted by Adam Grant" xmlUrl="https://adamgrant.substack.com/feed" htmlUrl="https://adamgrant.substack.com" />
+      <outline type="rss" text="Welcome to the Jungle (EN)" title="Welcome to the Jungle" xmlUrl="https://www.welcometothejungle.com/en/articles.rss" htmlUrl="https://www.welcometothejungle.com/en" />
+      <outline type="rss" text="Cecile Hemery's Blog" title="Cecile Hemery" xmlUrl="https://medium.com/feed/@cecilehemery" htmlUrl="https://medium.com/@cecilehemery" />
+      <outline type="rss" text="Brainz Magazine" title="Brainz Magazine" xmlUrl="https://www.brainzmagazine.com/blog-feed.xml" htmlUrl="https://www.brainzmagazine.com" />
+      <outline type="rss" text="Charter Works" title="Charter Works" xmlUrl="https://www.charterworks.com/feed/" htmlUrl="https://www.charterworks.com" />
+    </outline>
+
+    <outline text="03_独立思考与跨学科心智" title="03_独立思考与跨学科心智">
+      <outline type="rss" text="Ozan Varol" title="Ozan Varol" xmlUrl="https://ozanvarol.com/feed/" htmlUrl="https://ozanvarol.com" />
+      <outline type="rss" text="Scott H. Young" title="Scott H. Young" xmlUrl="https://www.scotthyoung.com/blog/feed/" htmlUrl="https://www.scotthyoung.com/blog/" />
+      <outline type="rss" text="Cal Newport" title="Cal Newport" xmlUrl="https://calnewport.com/feed/" htmlUrl="https://calnewport.com" />
+      <outline type="rss" text="The Prism by Gurwinder" title="The Prism by Gurwinder" xmlUrl="https://www.gurwinder.blog/feed" htmlUrl="https://www.gurwinder.blog" />
+      <outline type="rss" text="The Marginalian" title="The Marginalian" xmlUrl="https://www.themarginalian.org/feed/" htmlUrl="https://www.themarginalian.org" />
+      <outline type="rss" text="Vox - Even Better" title="Vox - Even Better" xmlUrl="https://www.vox.com/rss/even-better/index.xml" htmlUrl="https://www.vox.com/even-better" />
+      <outline type="rss" text="Aeon Essays" title="Aeon" xmlUrl="https://aeon.co/feed.rss" htmlUrl="https://aeon.co" />
+    </outline>
+
+    <outline text="04_中文播客外刊清单与慢思考" title="04_中文播客外刊清单与慢思考">
+      <outline type="rss" text="另辟西径" title="另辟西径" xmlUrl="https://feed.xyzfm.space/knk4lhd4duwr" htmlUrl="https://www.xiaoyuzhoufm.com" />
+      <outline type="rss" text="纵横四海" title="纵横四海" xmlUrl="https://www.ximalaya.com/album/67531569.xml" htmlUrl="https://www.ximalaya.com/album/67531569" />
+      <outline type="rss" text="枫言枫语" title="枫言枫语" xmlUrl="https://justinyan.me/feed" htmlUrl="https://justinyan.me" />
+      <outline type="rss" text="阮一峰的网络日志" title="阮一峰的网络日志" xmlUrl="https://www.ruanyifeng.com/blog/atom.xml" htmlUrl="https://www.ruanyifeng.com/blog/" />
+    </outline>
+  </body>
+</opml>
