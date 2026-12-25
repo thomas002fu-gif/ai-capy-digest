@@ -119,6 +119,7 @@ def main() -> None:
     print(f"[INFO] 共发现 {len(candidates)} 篇未处理新文章，本次将精读前 {len(to_process)} 篇。")
 
     newly_accepted: list[dict[str, Any]] = []
+    error_samples: list[str] = []
     for idx, art in enumerate(to_process, 1):
         print(
             f"  [{idx}/{len(to_process)}] 精读中: [{art['source']}] {art['original_title'][:55]} "
@@ -131,7 +132,7 @@ def main() -> None:
                 print("    -> [跳过] 正文过短，已标记忽略")
                 seen_ids.add(art["id"])
                 continue
-            digest = call_llm_digest(art, taste_profile, llm_cfg)  # type: ignore[arg-type]
+            digest = call_llm_digest(art, taste_profile, llm_cfg, error_log=error_samples)  # type: ignore[arg-type]
             if not digest:
                 print("    -> [稍后重试] AI 调用未返回有效结果，暂不记入 seen_ids")
                 continue
@@ -188,6 +189,18 @@ def main() -> None:
         # 仅保留最近 2000 条 seen_ids 防止无限膨胀
         save_json(STATE_PATH, {"seen_ids": list(seen_ids)[-2000:]})
         save_json(ARCHIVE_PATH, final_items)
+        save_json(
+            DOCS_DIR / "run_report.json",
+            {
+                "provider": llm_cfg["provider"] if llm_cfg else "dry_run",
+                "models_chain": llm_cfg.get("models", [llm_cfg["model"]]) if llm_cfg else [],
+                "candidates_found": len(candidates),
+                "attempted": len(to_process),
+                "newly_accepted": len(newly_accepted),
+                "total_in_feed": len(final_items),
+                "error_samples": error_samples,
+            },
+        )
         print(
             f"[DONE] 本次新增入选 {len(newly_accepted)} 篇，当前 RSS 共 {len(final_items)} 篇。\n"
             f"  - RSS 输出: {FEED_XML_PATH}\n  - 网页预览: {INDEX_HTML_PATH}"

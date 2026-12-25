@@ -1,9 +1,10 @@
 """
 AI 深度精读与反垃圾信息评分引擎
-自动识别环境变量：
-1. GEMINI_API_KEY   -> Google Gemini (默认 gemini-2.5-flash，Google AI Studio 提供免费额度！)
-2. DEEPSEEK_API_KEY -> DeepSeek (默认 deepseek-chat，极高性价比)
-3. OPENAI_API_KEY   -> 任意 OpenAI 兼容接口 (配合 OPENAI_BASE_URL 与 OPENAI_MODEL)
+- 针对 Google Gemini API (含 Google AI Ultra / AI Studio 2026 最新 Gemini 3 / 3.5 / 3.8 系列)：
+  1. 使用 x-goog-api-key 请求头（绝不在 URL 或日志中暴露 Key）
+  2. 启动时自动调用 /v1beta/models 动态发现当前账号可用的最新 Flash 模型链（彻底免疫旧模型退役 404，遇 429 限流自动降级切换 flash-lite）
+  3. 兼容 Gemini 3.x Thinking 思考模型的多段 parts 输出结构
+- 同时兼容 DeepSeek API 与任意 OpenAI 兼容接口
 """
 from __future__ import annotations
 
@@ -27,6 +28,94 @@ SYSTEM_PROMPT = """你是一位服务于高认知职场人与终身学习者的�
 - 0.0 ~ 6.9（直接淘汰！）：纯课程/会员/会议推销软文、播客无干货水预告、碎片化新闻快讯、空洞喊口号的心灵鸡汤、纯政治党争八卦、或正文抓取残缺无实质内容。
 
 你必须严格只输出合法的 JSON 对象，不要输出任何 Markdown 代码块围栏之外的解释文字。"""
+
+EXCLUDED_MODEL_KEYWORDS = (
+    "tts", "image", "imagen", "veo", "embedding", "aqa", "audio",
+    "live", "learnlm", "robotics", "computer-use", "gemma", "vision",
+    "bisheng", "tuning",
+)
+
+
+def scrub_secrets(msg: str) -> str:
+    """确保任何异常摘要中绝不包含 API Key。"""
+    msg = re.sub(r"AIza[0-9A-Za-z\-_]{20,}", "AIza***REDACTED***", msg)
+    msg = re.sub(r"sk-[0-9A-Za-z\-_]{16,}", "sk-***REDACTED***", msg)
+    msg = re.sub(r"key=[^&\s]+", "key=***", msg)
+    return msg[:320]
+
+
+def _score_gemini_model(model_id: str) -> tuple[int, float, int]:
+    """为可用 Gemini 文本模型排序：优先最新一代标准 Flash -> Flash-Lite -> Pro。"""
+    m = model_id.lower()
+    ver_match = re.search(r"gemini-(\d+(?:\.\d+)?)", m)
+    ver = float(ver_match.group(1)) if ver_match else 1.0
+
+    if "flash" in m and "lite" not in m and "8b" not in m:
+        tier = 3
+    elif "flash" in m:
+        tier = 2
+    elif "pro" in m:
+        tier = 1
+    else:
+        tier = 0
+
+    stability = 2
+    if "exp" in m:
+        stability = 0
+    elif "preview" in m:
+        stability = 1
+
+    return (tier, ver, stability)
+
+
+def discover_gemini_models(api_key: str, preferred: str = "") -> list[str]:
+    """动态查询当前 API Key 可用的最新 Gemini 模型列表，构建主备回退链。"""
+    fallback_defaults = [
+        "gemini-3.5-flash",
+        "gemini-3-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-2.5-flash",
+        "gemini-2.0-flash",
+    ]
+    try:
+        resp = requests.get(
+            "https://generativelanguage.googleapis.com/v1beta/models?pageSize=100",
+            headers={"x-goog-api-key": api_key},
+            timeout=15,
+        )
+        if resp.status_code >= 400:
+            err_detail = scrub_secrets(f"HTTP {resp.status_code}: {resp.text[:200]}")
+            print(f"[WARN] 查询 Gemini 模型列表返回异常 ({err_detail})，使用默认回退链。")
+            return ([preferred] if preferred else []) + fallback_defaults
+
+        models_raw = resp.json().get("models", [])
+        candidates: list[str] = []
+        for item in models_raw:
+            methods = item.get("supportedGenerationMethods") or []
+            if "generateContent" not in methods:
+                continue
+            mid = (item.get("name") or "").replace("models/", "").strip()
+            low = mid.lower()
+            if not low.startswith("gemini-"):
+                continue
+            if any(bad in low for bad in EXCLUDED_MODEL_KEYWORDS):
+                continue
+            candidates.append(mid)
+
+        candidates.sort(key=_score_gemini_model, reverse=True)
+        chain: list[str] = []
+        if preferred and preferred in candidates:
+            chain.append(preferred)
+        for c in candidates:
+            if c not in chain:
+                chain.append(c)
+        if chain:
+            print(f"[INFO] 动态发现可用 Gemini 模型链 (前5个): {chain[:5]}")
+            return chain[:5]
+    except Exception as exc:
+        print(f"[WARN] 动态发现 Gemini 模型异常: {scrub_secrets(str(exc))}")
+
+    return ([preferred] if preferred else []) + fallback_defaults
 
 
 def build_user_prompt(article: dict[str, Any], taste_profile: str) -> str:
@@ -70,34 +159,46 @@ def build_user_prompt(article: dict[str, Any], taste_profile: str) -> str:
 }}"""
 
 
-def detect_llm_provider() -> dict[str, str]:
+def detect_llm_provider() -> dict[str, Any]:
     """按优先级检测可用的大模型 API 配置。"""
-    if os.environ.get("GEMINI_API_KEY"):
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if gemini_key:
+        # 兼容部分第三方中转将 sk- 开头的 OpenAI 兼容 Key 误填入 GEMINI_API_KEY 的情况
+        if gemini_key.startswith("sk-") and os.environ.get("OPENAI_BASE_URL"):
+            return {
+                "provider": "openai_compat",
+                "api_key": gemini_key,
+                "base_url": os.environ["OPENAI_BASE_URL"].strip().rstrip("/"),
+                "model": os.environ.get("GEMINI_MODEL", "gemini-3.5-flash").strip() or "gemini-3.5-flash",
+                "models": [],
+            }
+        preferred = os.environ.get("GEMINI_MODEL", "").strip()
+        if preferred == "gemini-2.5-flash":
+            preferred = ""
+        model_chain = discover_gemini_models(gemini_key, preferred=preferred)
         return {
             "provider": "gemini",
-            "api_key": os.environ["GEMINI_API_KEY"].strip(),
-            "model": os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip(),
+            "api_key": gemini_key,
+            "model": model_chain[0],
+            "models": model_chain,
         }
-    if os.environ.get("DEEPSEEK_API_KEY"):
+    if os.environ.get("DEEPSEEK_API_KEY", "").strip():
         return {
             "provider": "openai_compat",
             "api_key": os.environ["DEEPSEEK_API_KEY"].strip(),
             "base_url": os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com/v1").rstrip("/"),
             "model": os.environ.get("DEEPSEEK_MODEL", "deepseek-chat").strip(),
+            "models": [],
         }
-    if os.environ.get("OPENAI_API_KEY"):
+    if os.environ.get("OPENAI_API_KEY", "").strip():
         return {
             "provider": "openai_compat",
             "api_key": os.environ["OPENAI_API_KEY"].strip(),
             "base_url": os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/"),
             "model": os.environ.get("OPENAI_MODEL", "gpt-4o-mini").strip(),
+            "models": [],
         }
-    raise RuntimeError(
-        "未检测到 AI API Key！请在环境变量或 GitHub Secrets 中配置以下任意一项：\n"
-        "  - GEMINI_API_KEY (推荐，Google AI Studio 可免费申请)\n"
-        "  - DEEPSEEK_API_KEY (DeepSeek 开放平台)\n"
-        "  - OPENAI_API_KEY (+ 可选 OPENAI_BASE_URL / OPENAI_MODEL)"
-    )
+    raise RuntimeError("未检测到 GEMINI_API_KEY / DEEPSEEK_API_KEY / OPENAI_API_KEY！")
 
 
 def _extract_json(raw_text: str) -> dict[str, Any]:
@@ -111,70 +212,124 @@ def _extract_json(raw_text: str) -> dict[str, Any]:
     return json.loads(cleaned)
 
 
+def _extract_gemini_text(data: dict[str, Any]) -> str:
+    candidates = data.get("candidates") or []
+    if not candidates:
+        raise ValueError(f"Gemini 未返回 candidates: {json.dumps(data, ensure_ascii=False)[:220]}")
+    parts = (candidates[0].get("content") or {}).get("parts") or []
+    if not parts:
+        finish_reason = candidates[0].get("finishReason")
+        raise ValueError(f"Gemini parts 为空 (finishReason={finish_reason})")
+    # 过滤掉 Gemini 3 / 3.5 Thinking 模型的内部思考块 (thought: true)
+    non_thought = [
+        p["text"]
+        for p in parts
+        if isinstance(p, dict) and not p.get("thought") and isinstance(p.get("text"), str) and p["text"].strip()
+    ]
+    if non_thought:
+        return non_thought[-1]
+    for p in reversed(parts):
+        if isinstance(p, dict) and isinstance(p.get("text"), str) and p["text"].strip():
+            return p["text"]
+    raise ValueError("Gemini 返回结果中未找到有效文本段")
+
+
 def call_llm_digest(
     article: dict[str, Any],
     taste_profile: str,
-    llm_cfg: dict[str, str],
-    max_retries: int = 3,
+    llm_cfg: dict[str, Any],
+    error_log: list[str] | None = None,
 ) -> dict[str, Any] | None:
-    """调用大模型生成单篇文章的结构化精读 JSON。"""
+    """调用大模型生成单篇文章的结构化精读 JSON；支持 Gemini 多模型自动降级重试。"""
     user_prompt = build_user_prompt(article, taste_profile)
 
-    for attempt in range(1, max_retries + 1):
-        try:
-            if llm_cfg["provider"] == "gemini":
-                url = (
-                    f"https://generativelanguage.googleapis.com/v1beta/models/"
-                    f"{llm_cfg['model']}:generateContent?key={llm_cfg['api_key']}"
-                )
-                payload = {
-                    "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
-                    "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-                    "generationConfig": {
-                        "temperature": 0.3,
-                        "responseMimeType": "application/json",
-                    },
-                }
-                resp = requests.post(url, json=payload, timeout=60)
-                if resp.status_code == 429 and attempt < max_retries:
-                    time.sleep(6 * attempt)
-                    continue
-                resp.raise_for_status()
-                data = resp.json()
-                raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
-            else:
-                url = f"{llm_cfg['base_url']}/chat/completions"
-                payload = {
-                    "model": llm_cfg["model"],
+    if llm_cfg["provider"] == "gemini":
+        model_chain = llm_cfg.get("models") or [llm_cfg["model"]]
+        for m_idx, model_name in enumerate(model_chain[:4]):
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
+            payload = {
+                "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+                "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+                "generationConfig": {
                     "temperature": 0.3,
-                    "response_format": {"type": "json_object"},
-                    "messages": [
-                        {"role": "system", "content": SYSTEM_PROMPT},
-                        {"role": "user", "content": user_prompt},
-                    ],
-                }
+                    "responseMimeType": "application/json",
+                },
+            }
+            try:
                 resp = requests.post(
                     url,
                     headers={
-                        "Authorization": f"Bearer {llm_cfg['api_key']}",
+                        "x-goog-api-key": llm_cfg["api_key"],
                         "Content-Type": "application/json",
                     },
                     json=payload,
-                    timeout=60,
+                    timeout=75,
                 )
-                if resp.status_code == 429 and attempt < max_retries:
-                    time.sleep(5 * attempt)
+                if resp.status_code in (404, 400, 429, 503):
+                    msg = scrub_secrets(f"[{model_name}] HTTP {resp.status_code}: {resp.text[:200]}")
+                    print(f"    [WARN] {msg}")
+                    if error_log is not None and len(error_log) < 5:
+                        error_log.append(msg)
+                    if resp.status_code == 429:
+                        time.sleep(5)
+                    # 自动尝试链条中的下一个可用模型（例如从 flash 切到 flash-lite）
                     continue
                 resp.raise_for_status()
-                data = resp.json()
-                raw_text = data["choices"][0]["message"]["content"]
+                raw_text = _extract_gemini_text(resp.json())
+                parsed = _extract_json(raw_text)
+                parsed["score"] = float(parsed.get("score", 0.0))
+                parsed["model_used"] = model_name
+                return parsed
+            except Exception as exc:
+                msg = scrub_secrets(f"[{model_name}] {type(exc).__name__}: {exc}")
+                print(f"    [WARN] Gemini 精读异常: {msg}")
+                if error_log is not None and len(error_log) < 5:
+                    error_log.append(msg)
+                if m_idx < len(model_chain) - 1:
+                    time.sleep(2)
+        return None
 
+    # OpenAI 兼容分支 (DeepSeek / OpenAI)
+    for attempt in range(1, 4):
+        try:
+            url = f"{llm_cfg['base_url']}/chat/completions"
+            payload = {
+                "model": llm_cfg["model"],
+                "temperature": 0.3,
+                "response_format": {"type": "json_object"},
+                "messages": [
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": user_prompt},
+                ],
+            }
+            resp = requests.post(
+                url,
+                headers={
+                    "Authorization": f"Bearer {llm_cfg['api_key']}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=75,
+            )
+            if resp.status_code >= 400:
+                msg = scrub_secrets(f"[{llm_cfg['model']}] HTTP {resp.status_code}: {resp.text[:200]}")
+                print(f"    [WARN] {msg}")
+                if error_log is not None and len(error_log) < 5:
+                    error_log.append(msg)
+                if resp.status_code == 429 and attempt < 3:
+                    time.sleep(5 * attempt)
+                    continue
+                return None
+            raw_text = resp.json()["choices"][0]["message"]["content"]
             parsed = _extract_json(raw_text)
             parsed["score"] = float(parsed.get("score", 0.0))
+            parsed["model_used"] = llm_cfg["model"]
             return parsed
         except Exception as exc:
-            print(f"    [WARN] AI 精读第 {attempt} 次调用异常 ({article['original_title'][:35]}): {exc}")
-            if attempt < max_retries:
+            msg = scrub_secrets(f"{type(exc).__name__}: {exc}")
+            print(f"    [WARN] AI 第 {attempt} 次调用异常: {msg}")
+            if error_log is not None and len(error_log) < 5:
+                error_log.append(msg)
+            if attempt < 3:
                 time.sleep(3 * attempt)
-
     return None
