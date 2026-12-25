@@ -141,8 +141,13 @@ def discover_gemini_models(api_key: str, preferred: str = "") -> list[str]:
                     print(f"  [PROBE SKIP] {msg}")
                     probe_errors.append(msg)
             if verified:
-                rest = [c for c in chain if c not in verified]
-                return (verified + rest)[:4]
+                rest = [c for c in chain if c not in verified and "lite" not in c.lower()]
+                lites = [c for c in chain if c not in verified and "lite" in c.lower()]
+                # 保底在回退链末尾放一个高并发零拥堵的 flash-lite 模型，彻底免疫高峰期 503/429
+                top_chain = (verified + rest)[:3]
+                if lites:
+                    top_chain.append(lites[0])
+                return top_chain
             print(f"[WARN] 所有探针均未通过: {probe_errors}")
             return chain[:4]
     except Exception as exc:

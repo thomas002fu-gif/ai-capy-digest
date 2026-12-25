@@ -135,8 +135,8 @@ def main() -> None:
             else:
                 valid_to_process.append(art)
 
-        # 3 线程并发精读，将 12 篇长文总耗时压缩至 40~90 秒内
-        with ThreadPoolExecutor(max_workers=3) as ai_pool:
+        # 2 线程平稳并发精读，兼顾速度与 API 并发速率限制
+        with ThreadPoolExecutor(max_workers=2) as ai_pool:
             fut_to_art = {
                 ai_pool.submit(call_llm_digest, art, taste_profile, llm_cfg, error_samples): art  # type: ignore[arg-type]
                 for art in valid_to_process
