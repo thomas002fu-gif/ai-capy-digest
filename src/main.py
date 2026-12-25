@@ -113,8 +113,14 @@ def main() -> None:
             if entries:
                 candidates.extend(entries)
 
-    # 按发布时间倒序排列，优先处理最新文章
-    candidates.sort(key=lambda x: x["published_ts"], reverse=True)
+    # 优先确保低频王牌周刊（TE Weekly / 另辟西径）一旦更新必进本轮队列，其余按发布时间倒序
+    candidates.sort(
+        key=lambda x: (
+            1 if any(k in x["source"] for k in ("TE Weekly", "另辟西径")) else 0,
+            x["published_ts"],
+        ),
+        reverse=True,
+    )
     to_process = candidates[:max_new]
     print(f"[INFO] 共发现 {len(candidates)} 篇未处理新文章，本次将精读前 {len(to_process)} 篇。")
 

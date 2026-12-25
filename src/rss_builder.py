@@ -1,5 +1,9 @@
 """
 生成专为 Capy Reader 原生深浅色排版定制的 RSS 2.0 (docs/feed.xml) 与可视化订阅主页 (docs/index.html)
+包含三层渐进式阅读体验：
+1. 🧭 25 秒 AI 精读导读卡
+2. 📖 2 分钟重点段落中英双语对照（含地道表达与论证点拨）
+3. 👇 完整纯净原文
 """
 from __future__ import annotations
 
@@ -16,7 +20,7 @@ def _esc(text: Any) -> str:
 def render_capy_item_html(item: dict[str, Any]) -> str:
     """
     使用纯语义 HTML（零硬编码背景色，完美兼容 Capy Reader 日间 / 夜间 / 纯黑 OLED 模式）
-    将『AI 深度精读导读卡』与『纯净完整原文』拼接为一体。
+    将『AI 深度精读导读卡』+『重点段落中英双语对照』+『纯净完整原文』拼接为一体。
     """
     digest = item["digest"]
     score = float(digest.get("score", 0.0))
@@ -42,7 +46,6 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
         parts.append("<h3>🧠 核心机制与干货拆解</h3><ul>")
         for kp in key_points:
             kp_str = _esc(kp)
-            # 若包含中文冒号，自动加粗小标题提升手机扫读速度
             if "：" in kp_str:
                 head, rest = kp_str.split("：", 1)
                 parts.append(f"<li><strong>{head}：</strong>{rest}</li>")
@@ -52,6 +55,25 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
             else:
                 parts.append(f"<li>{kp_str}</li>")
         parts.append("</ul>")
+
+    # 第二层：重点段落中英双语对照
+    bi_paras = digest.get("bilingual_paragraphs") or []
+    valid_bi = [
+        bp for bp in bi_paras
+        if isinstance(bp, dict) and str(bp.get("en") or "").strip() and str(bp.get("zh") or "").strip()
+    ]
+    if valid_bi:
+        parts.append("<h3>📖 重点段落双语对照</h3>")
+        for idx, bp in enumerate(valid_bi[:5], 1):
+            tag_label = _esc(bp.get("tag") or f"核心段落 {idx}")
+            en_txt = _esc(bp.get("en") or "")
+            zh_txt = _esc(bp.get("zh") or "")
+            note_txt = _esc(bp.get("note") or "")
+            parts.append(f"<p><strong>{idx}. 【{tag_label}】</strong></p>")
+            parts.append(f"<blockquote><p>{en_txt}</p></blockquote>")
+            parts.append(f"<p><strong>译：</strong>{zh_txt}</p>")
+            if note_txt:
+                parts.append(f"<p><em>🔑 点拨：{note_txt}</em></p>")
 
     quote = _esc(digest.get("golden_quote") or "")
     if quote:
@@ -65,7 +87,6 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
     if who:
         parts.append(f"<p><strong>🎯 精读建议：</strong>{who}</p>")
 
-    # 展示播客 Shownotes 或文章中附带的外部好文直达链接（如《另辟西径》的本期外刊）
     ext_links = item.get("ext_links") or []
     if ext_links and ("播客" in cat or item.get("audio_enclosure")):
         parts.append("<h4>🔗 本期提及外刊 / 延伸阅读直达</h4><ul>")
@@ -75,8 +96,7 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
 
     parts.append("<hr/>")
     parts.append(
-        f'<p><em>👇 以下为原文正文：《{orig_title}》（若需双语对照，点右上角在浏览器打开：'
-        f'<a href="{link}">直达原网页</a>）</em></p>'
+        f'<p><em>👇 以下为完整原文正文：《{orig_title}》（<a href="{link}">直达原网页</a>）</em></p>'
     )
     parts.append(item.get("clean_html") or f"<p>{_esc(item.get('plain_text') or '')}</p>")
 
@@ -160,12 +180,31 @@ def build_index_html(
         d = item["digest"]
         score = float(d.get("score", 0.0))
         kps = "".join(f"<li>{_esc(k)}</li>" for k in (d.get("key_points") or []))
+        bi_list = [
+            bp for bp in (d.get("bilingual_paragraphs") or [])
+            if isinstance(bp, dict) and str(bp.get("en") or "").strip() and str(bp.get("zh") or "").strip()
+        ]
+        bi_html = ""
+        if bi_list:
+            bi_blocks = []
+            for idx, bp in enumerate(bi_list[:4], 1):
+                note_line = f'<div class="bi-note">🔑 {_esc(bp.get("note"))}</div>' if bp.get("note") else ""
+                bi_blocks.append(
+                    f'<div class="bi-box">'
+                    f'<div class="bi-tag">{idx}. 【{_esc(bp.get("tag") or "重点原段")}】</div>'
+                    f'<div class="bi-en">{_esc(bp.get("en"))}</div>'
+                    f'<div class="bi-zh"><strong>译：</strong>{_esc(bp.get("zh"))}</div>'
+                    f'{note_line}</div>'
+                )
+            bi_html = f'<details class="bi-wrap"><summary>📖 展开重点段落双语对照（{len(bi_blocks)} 段）</summary>{"".join(bi_blocks)}</details>'
+
         cards_html.append(f"""
         <article class="card">
           <div class="meta">⭐ {score:.1f}/10 · {_esc(d.get('category'))} · ⏱️ 约 {int(d.get('reading_minutes', 5))} 分钟 · {_esc(item['source'])}</div>
           <h2><a href="{_esc(item['link'])}" target="_blank" rel="noopener">{_esc(d.get('zh_title') or item['original_title'])}</a></h2>
           <p class="oneliner">💡 {_esc(d.get('one_liner'))}</p>
           <ul>{kps}</ul>
+          {bi_html}
           <p class="who">🎯 <strong>精读建议：</strong>{_esc(d.get('who_should_read'))}</p>
         </article>
         """)
@@ -199,6 +238,13 @@ def build_index_html(
     .oneliner {{ background: rgba(47,111,87,0.09); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 6px; font-size: 0.93rem; margin: 10px 0; }}
     ul {{ padding-left: 20px; font-size: 0.91rem; margin: 10px 0; }}
     li {{ margin-bottom: 6px; }}
+    .bi-wrap {{ margin: 12px 0; border-top: 1px dashed var(--border); padding-top: 10px; font-size: 0.9rem; }}
+    .bi-wrap summary {{ cursor: pointer; font-weight: 600; color: var(--accent); }}
+    .bi-box {{ margin-top: 10px; padding: 10px 12px; border-left: 2px solid var(--border); }}
+    .bi-tag {{ font-weight: 600; font-size: 0.85rem; margin-bottom: 4px; }}
+    .bi-en {{ font-style: italic; margin-bottom: 6px; }}
+    .bi-zh {{ margin-bottom: 4px; }}
+    .bi-note {{ font-size: 0.83rem; color: var(--muted); }}
     .who {{ font-size: 0.86rem; color: var(--muted); margin: 10px 0 0; }}
   </style>
 </head>
@@ -206,7 +252,7 @@ def build_index_html(
   <div class="wrap">
     <header>
       <h1>{_esc(feed_title)}</h1>
-      <p class="desc">{_esc(feed_description)}<br/><small>最近更新：{updated_str}（共保留最近 {len(items)} 篇高分精读）</small></p>
+      <p class="desc">{_esc(feed_description)}<br/><small>最近更新：{updated_str}（共保留最近 {len(items)} 篇高分双语精读）</small></p>
       <div class="btn-row">
         <button onclick="copyRss(this)">📋 一键复制 Capy Reader 订阅链接</button>
         <a class="rss-link" href="./feed.xml">打开 feed.xml</a>

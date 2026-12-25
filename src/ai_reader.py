@@ -178,11 +178,11 @@ def build_user_prompt(article: dict[str, Any], taste_profile: str) -> str:
 【文章正文】：
 {text_excerpt}
 
-请严格返回如下 JSON 结构（所有说明文字一律用自然、犀利、有温度的简体中文，严禁翻译腔和“本文探讨了”之类的废话开头）：
+请严格返回如下 JSON 结构（所有分析与译文一律用自然、犀利、信达雅的简体中文，严禁翻译腔和“本文探讨了”之类的废话开头）：
 {{
   "score": 8.6,
   "is_spam_or_ad": false,
-  "category": "心理觉察 | 职场校准 | 独立思考 | 认知学习 | 生活哲学 | 播客外刊单（六选一）",
+  "category": "心理觉察 | 职场校准 | 独立思考 | 认知学习 | 生活哲学 | 宏观串讲 | 播客外刊单（七选一）",
   "zh_title": "精准有张力但不标题党的中文重拟标题（22字以内）",
   "reading_minutes": {est_min},
   "one_liner": "一句话反直觉核心洞察：直接点破这篇文章推翻了什么直觉误区、给出了什么底层答案（45~90字）",
@@ -191,10 +191,23 @@ def build_user_prompt(article: dict[str, Any], taste_profile: str) -> str:
     "核心机制/论点2（80~140字）",
     "核心机制/论点3（80~140字）"
   ],
+  "bilingual_paragraphs": [
+    {{
+      "tag": "4~10字段落定位小标题（如：风险级别vs风险深度 / 好学生陷阱的根源）",
+      "en": "直接摘录原文中最核心、论证最精彩或表达最地道的英文原段（40~110词，保持英文原文原貌；若原文是 TE Weekly 这类带英文表达精讲的中文长文，则摘录其中最值得学习的英文原句/段落；若原文为纯中文且不含任何英文原句，则将整个 bilingual_paragraphs 设为空数组 []）",
+      "zh": "信、达、雅的中文精译（自然流畅、准确还原英文语感与逻辑张力）",
+      "note": "1句地道表达或逻辑点拨：拆解该段中 1~2 个值得复用的高阶英文短语/核心概念，或点明其论证妙处（35~75字）"
+    }}
+  ],
   "golden_quote": "挑出原文最有洞察力的一句原话（若原文为英文，写成『“英文原句” —— 中文信达雅译文』；若无合适原句可留空字符串）",
   "action_takeaway": "1条今天就能在工作或生活中试一下的微小校准动作（40~80字）",
-  "who_should_read": "直白告诉读者什么情况下值得继续往下滑精读原文，什么情况下看完这张精读卡就可以直接划走（45~85字）"
-}}"""
+  "who_should_read": "直白告诉读者什么情况下值得继续往下滑精读完整原文，什么情况下看完导读与重点双语段落即可划走（45~85字）"
+}}
+
+【关于 bilingual_paragraphs 的硬性要求】：
+- 若原文为英文文章：必须精选 **3 到 4 段** 全篇最精华、最有思想密度与语言美感的英文原段，逐段给出精准中文译文与表达点拨，让读者无需借助外部翻译器即可在 2 分钟内完成重点段落双语精读。
+- 若原文为 TE Weekly（含文末地道英文表达的中文深度串讲）：精选其中 **3 到 4 组** 最值得复用的地道英文原句/短语段落做中英对照与用法拆解。
+- 若原文为纯中文文章且无英文例句：返回 `"bilingual_paragraphs": []`，绝不要把中文硬翻成英文充数。"""
 
 
 def detect_llm_provider() -> dict[str, Any]:
@@ -301,7 +314,7 @@ def call_llm_digest(
                         "Content-Type": "application/json",
                     },
                     json=payload,
-                    timeout=75,
+                    timeout=95,
                 )
                 if resp.status_code in (404, 400, 429, 503):
                     msg = scrub_secrets(f"[{model_name}] HTTP {resp.status_code}: {resp.text[:200]}")
@@ -309,8 +322,8 @@ def call_llm_digest(
                     if error_log is not None and len(error_log) < 5:
                         error_log.append(msg)
                     if resp.status_code == 429:
-                        time.sleep(5)
-                    # 自动尝试链条中的下一个可用模型（例如从 flash 切到 flash-lite）
+                        time.sleep(8)
+                    # 自动尝试链条中的下一个可用模型
                     continue
                 resp.raise_for_status()
                 raw_text = _extract_gemini_text(resp.json())

@@ -34,7 +34,8 @@
       <outline type="rss" text="Aeon Essays" title="Aeon" xmlUrl="https://aeon.co/feed.rss" htmlUrl="https://aeon.co" />
     </outline>
 
-    <outline text="04_中文播客外刊清单与慢思考" title="04_中文播客外刊清单与慢思考">
+    <outline text="04_中文深度外刊串讲与播客清单" title="04_中文深度外刊串讲与播客清单">
+      <outline type="rss" text="TE Weekly (经济学人每周主线深度精读+地道表达)" title="TE Weekly · 经济学人精读" xmlUrl="https://blog.evanzhou.org/zh/feed.xml" htmlUrl="https://blog.evanzhou.org/zh/series/te-weekly" />
       <outline type="rss" text="另辟西径" title="另辟西径" xmlUrl="https://feed.xyzfm.space/knk4lhd4duwr" htmlUrl="https://www.xiaoyuzhoufm.com" />
       <outline type="rss" text="纵横四海" title="纵横四海" xmlUrl="https://www.ximalaya.com/album/67531569.xml" htmlUrl="https://www.ximalaya.com/album/67531569" />
       <outline type="rss" text="枫言枫语" title="枫言枫语" xmlUrl="https://justinyan.me/feed" htmlUrl="https://justinyan.me" />

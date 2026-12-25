@@ -1,11 +1,11 @@
 {
-  "feed_title": "另辟西径同频 · AI 外刊深度精读内参",
-  "feed_description": "每日自动抓取严选心理科学、反好学生思维、高主体性职场与独立思考专栏，AI 先过滤噪音并生成中文精读卡，下方直附纯净原文，专为 Capy Reader 定制。",
-  "lookback_hours": 72,
-  "max_new_articles_per_run": 12,
-  "max_per_source_per_run": 2,
+  "feed_title": "另辟西径同频 · AI 外刊深度精读内参（含重点双语对照）",
+  "feed_description": "每日自动抓取严选心理科学、反好学生思维、高主体性职场、独立思考与 TE Weekly 经济学人串讲，AI 先过滤噪音并生成中文精读卡 + 重点段落中英双语对照，下方直附纯净原文，专为 Capy Reader 定制。",
+  "lookback_hours": 192,
+  "max_new_articles_per_run": 10,
+  "max_per_source_per_run": 1,
   "min_score_to_publish": 7.0,
   "max_items_in_feed": 60,
   "request_timeout_sec": 15,
-  "taste_profile": "偏好《另辟西径》播客选文审美：1) 有心理学、神经科学、行为科学或扎实一线职场观察支撑，拒绝悬浮鸡汤；2) 聚焦突破好学生综合征(Good Student Syndrome)、提升个人主体性(Agency)、职业路径主动校准、情绪颗粒度、初学者心态、慢生产力与信息过载时代的独立判断力；3) 严厉剔除（一律打5分以下淘汰）：美国及海外党争时政评论、纯课程/会员推销软文、会议促销广告、播客无干货预告、娱乐八卦与水文。"
+  "taste_profile": "偏好《另辟西径》播客与 TE Weekly 选文审美：1) 有心理学、神经科学、行为科学、扎实一线职场观察或深度商业社会洞察支撑，拒绝悬浮鸡汤；2) 聚焦突破好学生综合征(Good Student Syndrome)、提升个人主体性(Agency)、职业路径主动校准、情绪颗粒度、初学者心态、慢生产力、信息过载时代的独立判断力以及《经济学人》级别的全球深度议题主线；3) 严厉剔除（一律打5分以下淘汰）：纯党争口水战、纯课程/会员推销软文、会议促销广告、播客无干货预告、娱乐八卦与水文。"
 }
