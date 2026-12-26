@@ -5,6 +5,7 @@ on:
     branches: [ main ]
     paths-ignore:
       - 'docs/**'
+      - 'README.md'
   schedule:
     # 每天北京时间 07:00 与 18:30 各自动运行一次（对应早晚通勤碎片阅读！）
     - cron: '0 23 * * *'
@@ -48,15 +49,15 @@ jobs:
           SITE_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
         run: python src/main.py
 
-      - name: Commit updated RSS & state back to repository
+      - name: Commit updated RSS, expressions vault & synced README archive
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/
+          git add docs/ README.md
           if git diff --staged --quiet; then
             echo "没有新文章状态变更，无需提交。"
           else
-            git commit -m "chore(digest): update AI Capy Reader RSS feed [skip ci]"
+            git commit -m "chore(digest): sync Capy RSS, expression roundup & README archive [skip ci]"
             git push
           fi
 

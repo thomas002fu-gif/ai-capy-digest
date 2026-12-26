@@ -1,30 +1,43 @@
 """
-主控流水线：
+主控流水线（v6 · TE Weekly 全架构深度应用版）：
 1. 读取 feeds.opml 中的严选订阅源
 2. 增量并发抓取新文章（摘要源自动穿透抓取网页完整正文）
-3. 调用 AI 按《另辟西径》审美打分过滤（淘汰 < 7.0 分的水文/广告）并生成中文精读导读卡
-4. 输出 Capy Reader 专属的 docs/feed.xml 与 docs/index.html，并持久化去重状态 docs/state.json
+3. 调用 AI 按《另辟西径》选文品味与《TE Weekly》文体打分过滤，生成单篇深度精读（含重点双语、保留意见、观察线索、新写例句与『把表达放回论证里』）
+4. 当本批新入选外刊/深度文 >= 3 篇时，自动合成一篇置顶的《跨刊主线综述》（寻找贯穿多篇报道的共同矛盾与核心论点）
+5. 输出 Capy Reader 专属 docs/feed.xml、docs/index.html、可迁移表达功能库 docs/expressions.html、静态 JSON 接口 docs/api/*.json，并自动同步 README.md 往期归档表。
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from ai_reader import call_llm_digest, detect_llm_provider
+from ai_reader import call_llm_cross_synthesis, call_llm_digest, detect_llm_provider
+from archive_sync import (
+    build_archive_api_payload,
+    build_expressions_html,
+    sync_readme_archive,
+    update_expression_vault,
+)
 from extractor import fetch_feed_entries, load_opml_feeds
 from rss_builder import build_index_html, build_rss_xml
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DOCS_DIR = ROOT_DIR / "docs"
+API_DIR = DOCS_DIR / "api"
 STATE_PATH = DOCS_DIR / "state.json"
 ARCHIVE_PATH = DOCS_DIR / "items_archive.json"
+EXPR_VAULT_PATH = DOCS_DIR / "expressions_vault.json"
 FEED_XML_PATH = DOCS_DIR / "feed.xml"
 INDEX_HTML_PATH = DOCS_DIR / "index.html"
+EXPRESSIONS_HTML_PATH = DOCS_DIR / "expressions.html"
+README_PATH = ROOT_DIR / "README.md"
 
 
 def load_json(path: Path, default: Any) -> Any:
@@ -42,29 +55,48 @@ def save_json(path: Path, data: Any) -> None:
 
 
 def make_mock_digest(article: dict[str, Any]) -> dict[str, Any]:
-    """用于本地 --dry-run（免 API Key）验证抓取、正文清洗与 Capy Reader XML 结构。"""
-    preview = (article.get("plain_text") or "")[:180].replace("\n", " ")
+    """用于本地 --dry-run（免 API Key）全链路验证 v6 字段、表达功能库与 Capy Reader XML 结构。"""
+    preview = (article.get("plain_text") or "")[:160].replace("\n", " ")
     return {
         "score": 8.8,
         "is_spam_or_ad": False,
-        "category": "职场校准",
-        "zh_title": f"[测试预览] {article['original_title'][:20]}",
+        "category": "思考",
+        "zh_title": f"测试命题与正文抽取验证",
         "reading_minutes": max(3, len(article.get("plain_text") or "") // 1200),
-        "one_liner": "（Dry-Run 模拟导读）配置 API Key 后，这里会显示 AI 提炼的一句话反直觉核心洞察。",
-        "key_points": [
-            f"正文抓取验证：成功提取纯净文本 {len(article.get('plain_text') or '')} 字符（网页穿透补全={article.get('fulltext_fetched')}）。",
-            f"原文开头预览：{preview}...",
-            "Capy Reader 体验：上方看 25 秒中文精读导读卡，感兴趣直接往下滑即可无缝阅读完整原文。",
+        "lead_scene": f"成功抓取并清洗正文 {len(article.get('plain_text') or '')} 字符（网页穿透={article.get('fulltext_fetched')}）。开头片段：{preview}",
+        "central_claim": "当信息抓取与结构化筛选在云端自动完成，阅读时间就能集中在真正值得推敲的论证与语言上。",
+        "sections": [
+            {
+                "heading": "把筛选成本挡在打开阅读器之前",
+                "body": "摘要源经过全文穿透补全后，不再需要频繁跳转外部浏览器。低分营销软文在此阶段直接拦截。",
+            }
         ],
-        "golden_quote": "",
-        "action_takeaway": "在 GitHub Secrets 中填入免费的 GEMINI_API_KEY 或 DEEPSEEK_API_KEY 即可开启每日自动真 AI 精读。",
-        "who_should_read": "适合用于测试 Capy Reader 导入 feed.xml 后的原生深浅色排版效果。",
+        "bilingual_paragraphs": [],
+        "reservation": "Dry-run 模式仅验证本地管线结构与深浅色排版，未调用线上大模型。",
+        "what_to_watch": ["部署后观察跨刊主线综述与单篇精读在 Capy Reader 里的衔接体验。"],
+        "expressions_intro": "以下为 Dry-run 结构验证示例表达，例句均为新写。",
+        "expressions": [
+            {
+                "phrase": "hinges on",
+                "func_category": "条件与前提",
+                "function": "指出对结果具有决定意义的条件",
+                "meaning": "很大程度上取决于某个条件是否成立。常见于分析性文章。",
+                "example_en": "The schedule hinges on whether the team can secure reliable data before Friday.",
+                "example_zh": "进度取决于团队能否在周五前拿到可靠的数据。",
+                "usage_note": "常接名词短语或 whether 从句，强调该单一变量对全局成败的决定性作用。",
+            }
+        ],
+        "expression_synthesis": {
+            "paragraph_en": "Whether the new workflow saves time **hinges on** clear filtering rules.",
+            "paragraph_zh": "新流程能否节省时间，取决于清晰的筛选规则。",
+            "logic_note": "**Hinges on** 直接点出决定流程成败的核心前提。",
+        },
     }
 
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    parser = argparse.ArgumentParser(description="AI Capy Reader Daily Digest Builder")
+    parser = argparse.ArgumentParser(description="AI Capy Reader Daily Digest Builder (v6)")
     parser.add_argument("--opml", default=str(ROOT_DIR / "feeds.opml"), help="输入 OPML 路径")
     parser.add_argument("--config", default=str(ROOT_DIR / "config.json"), help="配置文件路径")
     parser.add_argument("--limit", type=int, default=0, help="限制本次最多处理篇数（0=使用 config.json）")
@@ -73,11 +105,12 @@ def main() -> None:
     args = parser.parse_args()
 
     cfg = load_json(Path(args.config), {})
-    lookback_hours = args.lookback_hours or int(cfg.get("lookback_hours", 72))
-    max_new = args.limit or int(cfg.get("max_new_articles_per_run", 12))
-    max_per_source = int(cfg.get("max_per_source_per_run", 2))
-    min_score = float(cfg.get("min_score_to_publish", 7.0))
+    lookback_hours = args.lookback_hours or int(cfg.get("lookback_hours", 192))
+    max_new = args.limit or int(cfg.get("max_new_articles_per_run", 8))
+    max_per_source = int(cfg.get("max_per_source_per_run", 1))
+    min_score = float(cfg.get("min_score_to_publish", 7.2))
     max_archive = int(cfg.get("max_items_in_feed", 60))
+    min_for_synthesis = int(cfg.get("min_articles_for_synthesis", 3))
     timeout = int(cfg.get("request_timeout_sec", 15))
     taste_profile = cfg.get("taste_profile", "")
     passthrough_keywords: list[str] = cfg.get("passthrough_sources", ["TE Weekly"])
@@ -92,6 +125,7 @@ def main() -> None:
     state = load_json(STATE_PATH, {"seen_ids": []})
     seen_ids: set[str] = set() if args.dry_run else set(state.get("seen_ids", []))
     archived_items: list[dict[str, Any]] = [] if args.dry_run else load_json(ARCHIVE_PATH, [])
+    existing_vault: dict[str, Any] = {} if args.dry_run else load_json(EXPR_VAULT_PATH, {})
 
     feeds = load_opml_feeds(args.opml)
     print(f"[INFO] 从 OPML 加载了 {len(feeds)} 个订阅源，开始并发抓取最近 {lookback_hours} 小时新文章...")
@@ -131,14 +165,19 @@ def main() -> None:
     if args.dry_run:
         for art in to_process:
             seen_ids.add(art["id"])
+            art["item_type"] = "close_reading"
             art["digest"] = make_mock_digest(art)
             newly_accepted.append(art)
     else:
         valid_to_process: list[dict[str, Any]] = []
         for art in to_process:
             if any(pk.lower() in art["source"].lower() for pk in passthrough_keywords):
-                print(f"  [原味直达] [{art['source']}] {art['original_title']} (保留原作者完整正文 {len(art.get('plain_text') or '')} 字)")
+                print(
+                    f"  [原味直达] [{art['source']}] {art['original_title']} "
+                    f"(保留原作者完整正文 {len(art.get('plain_text') or '')} 字)"
+                )
                 art["passthrough"] = True
+                art["item_type"] = "passthrough"
                 art["digest"] = {"score": 9.5, "category": "原味专栏", "zh_title": art["original_title"]}
                 seen_ids.add(art["id"])
                 newly_accepted.append(art)
@@ -149,13 +188,13 @@ def main() -> None:
             else:
                 valid_to_process.append(art)
 
-        # DeepSeek 支持高并发 (3线程极速完成)；Gemini 免费层采用单线程带间隔防 429
         workers = 3 if (llm_cfg and llm_cfg.get("provider_label") == "deepseek") else 1
         with ThreadPoolExecutor(max_workers=workers) as ai_pool:
             fut_to_art = {}
             for idx_s, art in enumerate(valid_to_process):
                 if workers == 1 and idx_s > 0:
                     import time as _time
+
                     _time.sleep(6)
                 fut_to_art[ai_pool.submit(call_llm_digest, art, taste_profile, llm_cfg, error_samples)] = art  # type: ignore[arg-type]
 
@@ -175,10 +214,63 @@ def main() -> None:
                     f"  [{idx}/{len(valid_to_process)}] [入选 ⭐{score:.1f} | {digest.get('model_used','')}] "
                     f"{digest.get('zh_title')}"
                 )
+                art["item_type"] = "close_reading"
                 art["digest"] = digest
                 newly_accepted.append(art)
 
-    # 合并新入选文章与历史归档，去重并保留最近 max_archive 篇
+    site_url = os.environ.get(
+        "SITE_BASE_URL", "https://thomas002fu-gif.github.io/ai-capy-digest"
+    ).rstrip("/")
+    feed_url = f"{site_url}/feed.xml"
+
+    # TE Weekly 核心灵魂：当单次新入选深度文章 >= min_for_synthesis 时，生成置顶的《跨刊主线综述》
+    non_passthrough_new = sorted(
+        [it for it in newly_accepted if not it.get("passthrough")],
+        key=lambda x: float(x.get("published_ts") or 0),
+        reverse=True,
+    )
+    synthesis_created = False
+    if not args.dry_run and llm_cfg and len(non_passthrough_new) >= min_for_synthesis:
+        print(f"[INFO] 本批新入选 {len(non_passthrough_new)} 篇深度文章，开始合成《跨刊主线综述》...")
+        syn_digest = call_llm_cross_synthesis(non_passthrough_new, llm_cfg, error_samples)
+        if syn_digest and syn_digest.get("zh_title"):
+            syn_seed = "syn-" + "-".join(sorted(it["id"] for it in non_passthrough_new))
+            syn_id = hashlib.sha1(syn_seed.encode("utf-8")).hexdigest()[:16]
+            top_ts = max(float(it.get("published_ts") or 0) for it in newly_accepted) + 60.0
+            members = [
+                {
+                    "id": it["id"],
+                    "source": it["source"],
+                    "original_title": it["original_title"],
+                    "zh_title": it["digest"].get("zh_title") or it["original_title"],
+                    "link": it["link"],
+                    "central_claim": it["digest"].get("central_claim") or "",
+                }
+                for it in non_passthrough_new
+            ]
+            syn_item: dict[str, Any] = {
+                "id": syn_id,
+                "item_type": "synthesis",
+                "passthrough": False,
+                "source": "跨刊主线综述",
+                "group": "00_跨刊主线综述",
+                "original_title": syn_digest.get("en_subtitle") or syn_digest.get("zh_title"),
+                "link": f"{site_url}/#item-{syn_id}",
+                "published_ts": top_ts,
+                "published_iso": datetime.fromtimestamp(top_ts, tz=timezone.utc).isoformat(),
+                "clean_html": "",
+                "plain_text": syn_digest.get("summary_line") or syn_digest.get("central_claim") or "",
+                "fulltext_fetched": False,
+                "audio_enclosure": None,
+                "ext_links": [],
+                "member_articles": members,
+                "digest": syn_digest,
+            }
+            newly_accepted.insert(0, syn_item)
+            synthesis_created = True
+            print(f"  [跨刊主线 ⭐] 《{syn_digest.get('zh_title')}》 ({syn_digest.get('en_subtitle', '')})")
+
+    # 合并新入选条目与历史归档，去重并保留最近 max_archive 篇
     merged_map: dict[str, dict[str, Any]] = {}
     for it in newly_accepted + archived_items:
         if it["id"] not in merged_map:
@@ -189,51 +281,81 @@ def main() -> None:
         reverse=True,
     )[:max_archive]
 
-    site_url = os.environ.get("SITE_BASE_URL", "https://github.com").rstrip("/")
-    feed_url = f"{site_url}/feed.xml" if site_url != "https://github.com" else ""
+    # 更新跨周期累积的可迁移表达库 + 静态 API
+    updated_vault = update_expression_vault(existing_vault, final_items, site_url=site_url)
+    total_expr_count = int(updated_vault.get("totalExpressions") or 0)
+    archive_api = build_archive_api_payload(
+        final_items,
+        total_expressions=total_expr_count,
+        site_url=site_url,
+        feed_url=feed_url,
+    )
 
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    feed_title = cfg.get("feed_title", "另辟西径同频 · 外刊深度精读内参")
+    feed_desc = cfg.get("feed_description", "")
+
     rss_xml = build_rss_xml(
         final_items,
-        feed_title=cfg.get("feed_title", "另辟西径同频 · AI 外刊深度精读内参"),
-        feed_description=cfg.get("feed_description", ""),
+        feed_title=feed_title,
+        feed_description=feed_desc,
         site_url=site_url,
         feed_url=feed_url,
     )
     index_html = build_index_html(
         final_items,
-        feed_title=cfg.get("feed_title", "另辟西径同频 · AI 外刊深度精读内参"),
-        feed_description=cfg.get("feed_description", ""),
+        feed_title=feed_title,
+        feed_description=feed_desc,
+        total_expressions=total_expr_count,
     )
+    expressions_html = build_expressions_html(updated_vault, feed_title=feed_title)
 
     if args.dry_run:
         dry_xml = DOCS_DIR / "feed_preview_dryrun.xml"
         dry_html = DOCS_DIR / "index_preview_dryrun.html"
+        dry_expr = DOCS_DIR / "expressions_preview_dryrun.html"
         dry_xml.write_text(rss_xml, encoding="utf-8")
         dry_html.write_text(index_html, encoding="utf-8")
-        print(f"[DONE] Dry-run 验证成功！已生成预览文件：\n  - {dry_xml}\n  - {dry_html}")
+        dry_expr.write_text(expressions_html, encoding="utf-8")
+        print(
+            f"[DONE] Dry-run 验证成功！已生成预览文件：\n"
+            f"  - {dry_xml}\n  - {dry_html}\n  - {dry_expr}"
+        )
     else:
         FEED_XML_PATH.write_text(rss_xml, encoding="utf-8")
         INDEX_HTML_PATH.write_text(index_html, encoding="utf-8")
-        # 仅保留最近 2000 条 seen_ids 防止无限膨胀
+        EXPRESSIONS_HTML_PATH.write_text(expressions_html, encoding="utf-8")
         save_json(STATE_PATH, {"seen_ids": list(seen_ids)[-2000:]})
         save_json(ARCHIVE_PATH, final_items)
+        save_json(EXPR_VAULT_PATH, updated_vault)
+        API_DIR.mkdir(parents=True, exist_ok=True)
+        save_json(API_DIR / "archive.json", archive_api)
+        save_json(API_DIR / "expressions.json", updated_vault)
+
+        readme_updated = sync_readme_archive(README_PATH, archive_api)
         save_json(
             DOCS_DIR / "run_report.json",
             {
+                "version": "v6-te-weekly-architecture",
                 "provider": llm_cfg.get("provider_label", llm_cfg["provider"]) if llm_cfg else "dry_run",
                 "primary_model": llm_cfg.get("model", "") if llm_cfg else "",
                 "models_used": sorted({it["digest"].get("model_used", "passthrough") for it in newly_accepted}),
                 "candidates_found": len(candidates),
                 "attempted": len(to_process),
                 "newly_accepted": len(newly_accepted),
+                "synthesis_created": synthesis_created,
                 "total_in_feed": len(final_items),
+                "total_expressions_in_vault": total_expr_count,
+                "readme_synced": readme_updated,
                 "error_samples": error_samples,
             },
         )
         print(
-            f"[DONE] 本次新增入选 {len(newly_accepted)} 篇，当前 RSS 共 {len(final_items)} 篇。\n"
-            f"  - RSS 输出: {FEED_XML_PATH}\n  - 网页预览: {INDEX_HTML_PATH}"
+            f"[DONE] 本次新增 {len(newly_accepted)} 条（含跨刊主线={synthesis_created}），"
+            f"当前 RSS 共 {len(final_items)} 条，累计表达库 {total_expr_count} 条，README 同步={readme_updated}。\n"
+            f"  - RSS 输出: {FEED_XML_PATH}\n"
+            f"  - 网页主页: {INDEX_HTML_PATH}\n"
+            f"  - 表达功能库: {EXPRESSIONS_HTML_PATH}"
         )
 
 

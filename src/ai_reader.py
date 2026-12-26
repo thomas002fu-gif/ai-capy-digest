@@ -1,12 +1,13 @@
 """
-AI 深度精读与反垃圾信息评分引擎（v5 · TE Weekly 同款编辑文体版）
-全面复刻 TE Weekly (evanbio/The_Economist) 的行文节奏与栏目结构：
-1. 标题：单句平实判断或提问（不用“主标题：副标题”冒号套路）
-2. 开篇：直接从原文具体场景、实验或数据切入，落到一句清晰的核心判断（严禁“本文探讨了/文章借……论证了”读书报告腔）
-3. 主体：2~3 节编号命题小标题，每句控制在 15~28 字的平实短句，多用具体动词与句号，零黑话、零口水俚语
-4. 重点原段双语对照：3 段核心英文原段 + 平实短句中文译文
-5. 保留意见：冷静指出原文论证的前提、样本边界或尚未解决的问题
-6. 值得带走的表达：按 TE Weekly 同款『功能 + 含义与语体 + 例句与译文 + 搭配分寸』拆解 4 个地道英文表达
+AI 深度精读、跨篇主线综述与反垃圾信息评分引擎（v6 · TE Weekly 全架构深度移植版）
+全面吸收 evanbio/The_Economist (TE Weekly) 的编辑方法论、语言闭环与 Humanizer 去 AI 腔准则：
+1. 双层内容形态：
+   - 单篇深度精读（Close Reading）：具体场景切入 → 核心判断 → 事件/机制/约束分层推进 → 重点原段双语对照 → 保留意见 → 值得继续观察的线索 → 全新脱敏例句表达拆解 → 『把表达放回论证里』微论证实战段落。
+   - 跨刊主线综述（Cross-Article Synthesis Review）：当单批次入选 >= 3 篇文章时，不按目录逐篇罗列，而是寻找贯穿多篇跨学科报道的共同矛盾与核心论点，串联印证并汇总跨篇表达闭环。
+2. 去 AI 腔铁律（Humanizer 融合）：
+   - 禁用“不是 X，而是 Y / 从来不是 X，Y 才是”等廉价戏剧化对立句式；
+   - 禁用段末空洞拔高金句、禁用破折号泛滥、禁用生造黑话与方言口水话；
+   - 坚持“从具体事件推进到运作机制与现实约束”，客观归因，不替原作者喊推销口号。
 """
 from __future__ import annotations
 
@@ -18,46 +19,89 @@ from typing import Any
 
 import requests
 
+FUNC_CATEGORIES = (
+    "条件与前提",
+    "因果与推演",
+    "代价与比例",
+    "阻力与应对",
+    "表象与实质",
+    "立场与分寸",
+)
 
-SYSTEM_PROMPT = """你是《TE Weekly》同款风格的外刊专栏编辑。你要把一篇英文（或中文）深度文章，整理成一篇结构清晰、节奏克制、极易阅读的中文深度精读稿，并提炼出重点原段双语对照与真正能复用的英文表达。
+CLOSE_READING_SYSTEM_PROMPT = """你是《TE Weekly》（evanbio/The_Economist）同款风格的外刊专栏编辑。你要把一篇深度文章整理成结构克制、论证清晰、极易阅读的中文深度精读稿，并完成从“提取表达”到“把表达放回论证里”的完整语言闭环。
 
-请严格遵循《TE Weekly》的 6 条核心写作铁律：
+请严格遵守以下 8 条核心编辑铁律：
 
 1. 【标题铁律：单句平实命题，禁用冒号副标题】
-   - 只用一句 8~18 字的平实疑问或判断作标题，绝不使用“X：Y”双段式标题，不用感叹号。
+   - 只用一句 8~18 字的平实疑问或判断作标题，绝不使用“X：Y”主副标题，不用感叹号。
    - 标杆示范：《稀缺会转移到哪里？》《出了问题，谁有权纠正？》《有些能力为何难以替代》《捷径不会消除成本，只会转移成本》《拥有控制权，不等于拥有行动能力》。
 
-2. 【开篇铁律：直接进具体事实或场景，严禁“读书报告腔”】
-   - 第一段直接从原文里的具体人物、场景、实验或数字写起（严禁以“文章探讨了……”、“作者借……为例提出了……”、“本文论证了……”开头！）。
-   - 第二段用一两句平实的话，点出整篇文章真正要回答的核心矛盾与核心判断。
-   - 标杆示范：
-     “早上七点，离去佛罗里达州度假还有一段时间，记者已经拿起手机预约游乐项目。热门项目的快速通行时段每人要花 13 至 25 美元，还可能售罄。不过如今普通队伍的等待时间普遍比疫情前短。乐园能提供的体验更多了，游客却有了新的焦虑，总觉得别人可能通过更周密的计划玩得比自己好。
-     当一种东西越来越丰富，下一个限制条件往往就变得更加重要。”
+2. 【开篇铁律：直接进具体事实或场景，零“读书报告腔”】
+   - 第一段（`lead_scene`）直接从原文的具体人物、实验、场景或统计数字写起（严禁以“本文探讨了……”、“作者借……指出……”、“这篇文章讨论了……”开头）。
+   - 第二段（`central_claim`）用一两句平实的话，点出整篇文章真正要回答的核心矛盾与判断。
 
-3. 【句法铁律：平实短句 + 具体动词，同时卡死“黑话”与“口水话”】
-   - 每句话尽量控制在 15~28 字，多用句号断开；绝不把三四个抽象名词塞进一个长定语从句（严禁“由身体技能、风险承担与社会学习共同塑造的主动能力”这种欧化长句，改成：“一个人会什么技术、冒过什么险、跟谁一起练习，都会改变他在现实里看见什么机会。”）。
-   - 左禁黑话：严禁“底层校准、赋能、抓手、场域、具身视界、客观映照、绩优主义陷阱、前置预算”等生造词。
-   - 右禁口水话：严禁“自个儿、这事儿、那俩、讲啥、呼呼往回涨、瞎折腾、咱们”等方言俚语与儿化音。保持中性、冷静、克制的编辑口吻。
+3. 【推进铁律：从事件到机制与约束，不替作者喊口号】
+   - 每个小节必须遵循“具体事实/实验数据 → 背后的运作机制（激励、成本转移、心理补偿） → 现实约束条件”的推进顺序。
+   - 若原作者在推销自己的方法或步骤，请保持冷静的中性编辑距离（用“作者认为”、“试验数据显示”、“这套做法的前提在于”客观归因），还原其机制与条件，绝不写成鸡汤口号或励志行动清单。
+   - 若输入是包含多个话题的中文周刊/通讯（如《科技爱好者周刊》），不要只摘录第一个小故事，而要像《TE Weekly》一样串联其中 2~3 个核心议题，提炼它们背后的共同线索与制度/技术约束。
 
-4. 【重点原段双语对照铁律：忠实原意 + 短句自然汉译】
-   - 摘录原文最核心的 3 段英文原段，译文同样采用《TE Weekly》那种平实、干净、多用短句断开的现代中文书面语，彻底摆脱英式长从句束缚，同时忠实还原原意分寸。
+4. 【句法与去 AI 腔铁律（Humanizer 准则）】
+   - 以 15~30 字的平实句子为主，长短句自然交替，多用句号与具体动词，不写多重定语堆叠的欧化长句，也不切成五六个字一断的碎电报体。
+   - 严禁滥用“不是 X，而是 Y”、“与其说……不如说……”、“从来不是 X，Y 才是”这类空洞对立句式，直接陈述事实与机制。
+   - 严禁在段落结尾加“这才是真正的关键”、“这个区别至关重要”等空洞拔高收尾，每段停在最后一个具体事实或约束条件上。
+   - 严禁使用破折号（——）充当万能连接符，改用逗号、句号或直接重写分句关系。
+   - 左禁黑话（严禁：底层校准、赋能、抓手、场域、具身视界、客观映照、心智带宽、闭环跃迁）；右禁口水俚语（严禁：自个儿、这事儿、那俩、讲啥、呼呼往回涨、瞎折腾、咱们）。
 
-5. 【保留意见铁律：冷静追问论证边界】
-   - 单独写一节《保留意见》：不盲从原作者，平实指出原文的样本局限、适用前提，或有哪些现实变量原文还没有充分讨论（语气温和公允，不刻薄抬杠）。
+5. 【重点原段双语对照铁律】
+   - 英文文章精选最核心的 3 段英文原段，译文采用平实干净、短句流畅的现代中文书面语，主动拆解英文长从句，忠实还原分寸。纯中文文章此项返回 `[]`。
 
-6. 【值得带走的表达铁律：按“论证功能”拆解语言】
-   - 从英文原文中挑选 4 个真正值得在写作或讨论中复用的地道英文短语/句式，严格按《TE Weekly》四要素拆解：
-     ① 功能（它在论证或叙述中承担什么作用，如“指出对结果具有决定意义的条件”、“把同一套推理延伸到反面后果”）；
-     ② 含义（准确释义 + 语气正式度，如“语气中性，略偏正式”或“常见于日常讨论与分析文章”）；
-     ③ 原句或简明例句 + 自然中文译句；
-     ④ 用法提示（常接什么词、语法搭配，或与常见近义词的分寸差别）。
+6. 【认知谦逊双翼：保留意见 + 值得继续观察的线索】
+   - `reservation`（保留意见）：温和公允地指出原文样本局限、未排除的混杂因素，或原文框架遗漏了哪些现实条件与成本。
+   - `what_to_watch`（值得继续观察的线索）：给出 2~3 条可在后续现实工作、生活或行业演进中检验该论点的具体观察信号（若作者判断成立，接下来会看到什么；什么情况出现则说明判断失效）。
+
+7. 【语言提取铁律：按“论证功能”组织 + 全新脱敏例句】
+   - `expressions_intro`：像《TE Weekly》一样先用一句话说明这 4 个表达在论证中适合完成哪几类动作，并注明“表达均选自原文，例句均为新写”。
+   - 从英文原文挑选 4 个真正值得跨场景复用的地道短语或句式（纯中文文章返回 `[]`）：
+     ① `func_category`：归入以下六类之一：`条件与前提` | `因果与推演` | `代价与比例` | `阻力与应对` | `表象与实质` | `立场与分寸`；
+     ② `function`：一句话说明它在论证或叙述中承担什么动作；
+     ③ `meaning`：平实释义并注明语体正式度；
+     ④ `example_en` + `example_zh`：**必须脱离原文琐碎专有背景，用《经济学人》式的清晰中性语体全新写一句结构完整、易于迁移的独立例句**及自然中译（严禁直接照抄原文残句！）；
+     ⑤ `usage_note`：说明后面常接的语法结构，以及与常见近义词的分寸差别。
+
+8. 【把表达放回论证里（Argument in Practice）】
+   - 模仿《TE Weekly》每期压轴栏目《把表达放回论证里》：在提取完 4 个表达后，围绕一个**全新的现实公共/职场/技术小议题**，新写一段 **4~5 句连贯完整的英文微论证段落（`paragraph_en`）**，把上述 4 个表达全部自然地编织进去（在英文段落中用 `**表达**` 标出用上的短语），附上平实中译（`paragraph_zh`），再用 2~3 句中文（`logic_note`）点明每个表达在这段话里如何承上启下推进逻辑。纯中文文章此项返回 `{}`。
 
 【评分与过滤标准（0.0 ~ 10.0 分）】
-- 8.5 ~ 10.0：立论深刻、论据扎实、语言值得细品。
-- 7.2 ~ 8.4：有清晰论点与具体材料支撑。
+- 8.5 ~ 10.0：立论深刻、论据扎实、机制清晰、语言值得细品。
+- 7.2 ~ 8.4：有明确论点与具体材料支撑。
 - 0.0 ~ 7.1（直接淘汰）：营销软文、卖课与活动推广、简短预告、空洞鸡汤、党争快讯或正文残缺。
 
 严格只输出合法的 JSON 对象，不输出任何额外说明。"""
+
+
+SYNTHESIS_SYSTEM_PROMPT = """你是《TE Weekly》（evanbio/The_Economist）的主编。你的招牌能力是：**不按目录逐篇罗列摘要，而是跨越不同领域的报道，找到贯穿整批文章的那个共同论点与深层张力**。
+
+你将收到本批次刚刚入选的 3~8 篇深度文章（涵盖心理科学、职场主体性、独立思考、科技与社会机制）。请为读者撰写一篇《TE Weekly》Weekly Review 同款风格的**《跨刊主线综述》**：
+
+1. **一个核心共同论点**：找出这些表面谈论不同话题的文章背后，是否反复出现同一种机制或矛盾（例如“当外部工具或规则替人完成动作，个人判断力与承受代价的位置如何转移”、“能力扩张得比护栏更快时，成本由谁买单”、“把代理指标当成目标后，系统如何偏离初衷”）。
+2. **标题与导语**：
+   - `zh_title`：8~18 字单句平实疑问或判断，禁用冒号，禁用感叹号。
+   - `en_subtitle`：对应的地道英文短标题（如 `Where Judgement Goes When Tools Take Over`）。
+   - `summary_line`：模仿《TE Weekly》目录导语的一句话（“从 A、B，到 C 与 D，本期跨刊综述追问……。文末整理了 6 个实用英文表达。”）。
+3. **跨篇主题推进（3~4 个编号小节）**：
+   - 每个小节围绕一个分论点展开（单句平实命题作小标题，禁用冒号）。
+   - **每一小节尽量将本批次 2 篇或以上文章的具体案例放在一起对照或递进分析**，在自然叙述中点明来源（如“《Psyche》关于手工技能的讨论与《阮一峰周刊》记录的数学证明自动化，恰好构成了同一枚硬币的两面……”），从具体事件推进到运作机制与现实约束。
+4. **去 AI 腔硬约束**：
+   - 平实克制的中性编辑口吻，句子 15~30 字自然交替；严禁“不是 X，而是 Y”套路句式，严禁破折号（——），严禁生造黑话与口水俚语，严禁段末喊口号。
+5. **本期的保留意见 + 值得继续观察的四件事**：
+   - `reservation`：审视这组文章合在一起时仍存在什么视角盲区或适用边界（100~170 字）。
+   - `what_to_watch`：给出 3~4 条可在未来观察和检验的具体现实信号。
+6. **本期值得带走的表达（6 个）+ 把表达放回论证里**：
+   - 从本批次提供的候选英文表达中，优中选优挑出 **6 个** 在议论中最有穿透力的表达，按功能导语 + 六大功能分类 + **全新写的通用例句**整理；
+   - 最后写一段《把表达放回论证里》，在一个 4~6 句的全新连贯英文论证段落中自然串起其中 **4~5 个** 表达（用 `**表达**` 标出），附上平实中译与逻辑衔接说明。
+
+严格只输出合法的 JSON 对象，不输出任何额外说明。"""
+
 
 EXCLUDED_MODEL_KEYWORDS = (
     "tts", "image", "imagen", "veo", "embedding", "aqa", "audio",
@@ -154,7 +198,7 @@ def build_user_prompt(article: dict[str, Any], taste_profile: str) -> str:
         formatted = "\n".join(f"- {x['text']}: {x['url']}" for x in article["ext_links"][:6])
         ext_links_hint = f"\n【文中附带的延伸阅读链接】：\n{formatted}\n"
 
-    return f"""请按《TE Weekly》的同款文风与结构，为下面这篇文章撰写深度精读稿。
+    return f"""请按《TE Weekly》的同款文风与闭环结构，为下面这篇文章撰写深度精读稿。
 
 【选文偏好】：{taste_profile}
 
@@ -174,46 +218,137 @@ def build_user_prompt(article: dict[str, Any], taste_profile: str) -> str:
   "category": "心理 | 职场 | 思考 | 学习 | 生活 | 播客（六选一）",
   "zh_title": "单句平实判断或提问（8~18字，严禁用冒号拆成主副标题！如：『有些能力为何难以替代』『靠外力租来的控制权能维持多久？』）",
   "reading_minutes": {est_min},
-  "lead_scene": "开篇第一段（80~140字）：直接从原文里的具体场景、实验、人物或数据写起，用两三句短句带出问题。严禁出现『本文/文章/作者探讨了……』！",
-  "central_claim": "核心判断（35~75字）：紧接开篇，用一两句冷静平实的话点破整篇文章贯穿始终的核心论点。",
+  "lead_scene": "开篇第一段（80~145字）：直接从原文的具体人物、实验、数据或现实场景写起，带出背后的矛盾。严禁出现『本文/文章/作者探讨了……』，严禁使用破折号（——）！",
+  "central_claim": "核心判断（35~80字）：紧接开篇，用一两句冷静平实的话点破贯穿全文的核心论点（不用『不是X，而是Y』句式）。",
   "sections": [
     {{
-      "heading": "一句完整的平实命题句作小标题（不要冒号，不要四字口号！如：生产成本下降，原有产能可能失去用处）",
-      "body": "用 4~6 句利落的平实短句（110~190字），从具体事实、实验或案例推进到背后的机制与约束。多用句号断开，不堆砌抽象名词。"
+      "heading": "一句完整的平实命题句作小标题（禁用冒号，禁用四字口号！如：生产成本下降，原有产能可能失去用处）",
+      "body": "用 4~6 句平实流畅的句子（120~200字），从具体事实或数据推进到运作机制与现实约束条件。客观归因，不喊口号，不用破折号。"
     }},
     {{
       "heading": "第二个平实命题小标题",
-      "body": "第二部分展开（110~190字），保持克制的中性编辑口吻。"
+      "body": "第二部分展开（120~200字），继续推进机制或对照案例。"
     }},
     {{
-      "heading": "第三个平实命题小标题（若原文篇幅较短，2个 section 即可）",
-      "body": "第三部分展开（100~180字）。"
+      "heading": "第三个平实命题小标题（若原文较短，2 个 section 即可）",
+      "body": "第三部分展开（110~190字）。"
     }}
   ],
   "bilingual_paragraphs": [
     {{
-      "tag": "平实说明这一段在全文论证中的位置（6~14字）",
-      "en": "直接摘录原文中最核心的完整英文原段（45~120词，忠实保留原文；若原文为纯中文且无英文原句，整个 bilingual_paragraphs 填 []）",
-      "zh": "《TE Weekly》风格的平实短句中文译文（忠实准确，主动把英文长从句拆成顺畅的中文短句，既无翻译腔，也无口水俚语）"
+      "tag": "平实说明这一段在全文论证中的作用（6~14字）",
+      "en": "直接摘录原文中最核心的完整英文原段（45~120词；若原文为纯中文且无英文原句，整个 bilingual_paragraphs 填 []）",
+      "zh": "《TE Weekly》风格的平实中文译文（主动把英文长从句拆成顺畅自然的现代中文，准确克制，无翻译腔）"
     }}
   ],
-  "reservation": "保留意见（80~150字）：像《TE Weekly》的『本期的保留意见』一样，冷静指出原文案例、样本或推论的适用边界，或者追问原文框架遗漏了什么现实条件。",
+  "reservation": "保留意见（85~155字）：冷静指出原文案例、样本或推论的适用边界，或者追问原文框架遗漏了什么现实条件与成本。",
+  "what_to_watch": [
+    "值得继续观察的现实线索 1（35~70字：如果原文的机制判断成立，接下来在现实工作、生活或后续研究里应能观察到什么具体现象或边界信号）",
+    "值得继续观察的现实线索 2（35~70字）"
+  ],
+  "expressions_intro": "模仿《TE Weekly》的一句话功能导语（如：『这 4 个表达适合指出结果依赖的关键条件、衡量代价是否失衡，或把同一推理延伸到反面。表达均选自原文，例句均为新写。』；若纯中文文章填 \"\"）",
   "expressions": [
     {{
-      "phrase": "选自英文原文的地道短语或句式（如 hinges on / by the same token / out of all proportion to；若原文为纯中文无英文，整个 expressions 填 []）",
-      "function": "功能：一句话说明它在论证或叙述里干什么用（如：指出对结果具有决定意义的条件）",
-      "meaning": "含义：平实解释意思，并注明语气正式度（如：很大程度上取决于某条件是否存在。常见于分析性文章。）",
-      "example_en": "原文原句，或模仿《经济学人》语体新写的一句简明清晰例句",
-      "example_zh": "该例句的自然平实中文译句",
-      "usage_note": "搭配与分寸：说明后面常接什么词性/结构，以及它与常见近义词的微妙区别（35~75字）"
+      "phrase": "选自英文原文的地道短语或句式（如 hinges on / by the same token / out of all proportion to / in its own right；纯中文文章整个 expressions 填 []）",
+      "func_category": "条件与前提 | 因果与推演 | 代价与比例 | 阻力与应对 | 表象与实质 | 立场与分寸（六选一）",
+      "function": "一句话说明它在论证中承担什么具体功能（如：指出对结果具有决定意义的条件）",
+      "meaning": "平实解释含义，并注明语体正式度（如：很大程度上取决于某事能否实现。常见于分析性文章。）",
+      "example_en": "脱离原文专有琐事、模仿《经济学人》中性语体全新编写的一句完整通用例句（14~26词，严禁直接照抄原文残句！）",
+      "example_zh": "该新写例句的自然平实中文译句",
+      "usage_note": "搭配与分寸：说明常接的词性/从句结构，以及与常见近义词的微妙区别（35~75字）"
     }}
-  ]
+  ],
+  "expression_synthesis": {{
+    "paragraph_en": "模仿《TE Weekly》『把表达放回论证里』：围绕一个全新的日常工作、公共事务或技术落地小议题，写一段 4~5 句连贯完整的英文微论证段落，自然嵌入上面全部 4 个表达，并用 **phrase** 加粗标出每个嵌入的表达（纯中文文章整个 expression_synthesis 填 {{}}）",
+    "paragraph_zh": "上述英文微论证段落的平实中文译文",
+    "logic_note": "用 2~3 句中文简明拆解这 4 个表达在上面这段话里各自承担了哪一步逻辑推进（如：『In principle 先界定目前只是原则性同意，hinges on 找出落地的决定性条件……』）"
+  }}
 }}
 
-【输出前逐项核对】：
-1. `zh_title` 和 `sections[].heading` 里有没有冒号 `：`？有就改成一句完整自然的平实话！
-2. `lead_scene` 和 `sections[].body` 里有没有“本文/文章借……探讨了/论证了”？有没有超过 35 字不打句号的欧化长定语？有就拆成利落短句！
-3. 若原文为英文文章：`bilingual_paragraphs` 精选 **3 段** 核心原段；`expressions` 精选 **4 个** 最值得复用的地道英文表达。若原文为纯中文，这两项均返回 `[]`。"""
+【输出前强制自检】：
+1. `zh_title` 与 `sections[].heading` 是否含冒号 `：`？含则改成一句完整平实陈述或提问。
+2. 正文是否出现了“本文探讨了”、“不是……而是……”或破折号 `——`？出现则立即改写为直接陈述句。
+3. 若原文为英文：`bilingual_paragraphs` 精选 **3 段**，`expressions` 精选 **4 个**（例句必须全部新写且完整），`expression_synthesis` 必须把这 4 个表达串成一段真实通顺的微论证！若原文为纯中文，这三项分别返回 `[]`、`[]`、`{{}}`。"""
+
+
+def build_synthesis_prompt(accepted_items: list[dict[str, Any]]) -> str:
+    cards: list[str] = []
+    for idx, it in enumerate(accepted_items, 1):
+        d = it["digest"]
+        expr_lines = []
+        for ex in (d.get("expressions") or [])[:4]:
+            if isinstance(ex, dict) and ex.get("phrase"):
+                expr_lines.append(f"  * {ex['phrase']} ({ex.get('function', '')})")
+        sec_lines = [
+            f"  - {s.get('heading')}: {s.get('body')}"
+            for s in (d.get("sections") or [])
+            if isinstance(s, dict)
+        ]
+        cards.append(
+            f"【文章 {idx}】来源：{it['source']} ｜ 分类：{d.get('category', '')}\n"
+            f"- 原标题：{it['original_title']}\n"
+            f"- 单篇命题：{d.get('zh_title', '')}\n"
+            f"- 开篇事实：{d.get('lead_scene', '')}\n"
+            f"- 核心论点：{d.get('central_claim', '')}\n"
+            f"- 分节机制：\n" + "\n".join(sec_lines) + "\n"
+            f"- 单篇保留意见：{d.get('reservation', '')}\n"
+            + (f"- 候选英文表达：\n" + "\n".join(expr_lines) if expr_lines else "- 候选英文表达：（中文源无）")
+        )
+
+    joined_cards = "\n\n".join(cards)
+    return f"""以下是本批次入选的 {len(accepted_items)} 篇跨领域深度文章素材。请像《TE Weekly》整期评论那样，不要逐篇复述目录，而是找出贯穿它们的**同一个深层矛盾或核心论点**，撰写一篇《跨刊主线综述》。
+
+{joined_cards}
+
+请严格返回如下 JSON 对象：
+{{
+  "score": 9.3,
+  "category": "跨刊主线",
+  "zh_title": "贯穿本批多篇文章的单句平实判断或提问（8~18字，严禁用冒号！如：『当外部工具接管动作，判断力留在哪里？』『捷径不会消除成本，只会转移成本』）",
+  "en_subtitle": "对应的地道英文命题标题（5~10词，如：Where Judgement Goes When Tools Take Over）",
+  "reading_minutes": 4,
+  "summary_line": "模仿《TE Weekly》的一句话目录导览（60~110字）：『从 A、B，到 C 与 D，本期跨刊综述追问……。文末整理了 6 个实用英文表达。』",
+  "lead_scene": "开篇第一段（90~155字）：从本批文章中 1~2 个最具体鲜活的事实、数据或场景切入，引出更大的跨领域共同难题。严禁使用破折号（——）。",
+  "central_claim": "核心共同论点（45~90字）：用两句冷静平实的话，点破贯穿这批心理、职场、技术报道背后的共同机制与约束（禁用『不是X，而是Y』套路）。",
+  "sections": [
+    {{
+      "heading": "跨篇分论点 1（单句平实命题，禁用冒号）",
+      "body": "把本批次至少 2 篇不同来源文章的事实与机制放在一起对照推进（140~230字），自然点明来源名称，说明事件背后的激励与约束条件。"
+    }},
+    {{
+      "heading": "跨篇分论点 2（单句平实命题，禁用冒号）",
+      "body": "串联另外 2 篇左右的文章深入一层（140~230字）。"
+    }},
+    {{
+      "heading": "跨篇分论点 3（单句平实命题，禁用冒号）",
+      "body": "落到个体选择、制度护栏或长期代价的分配上（140~220字）。"
+    }}
+  ],
+  "reservation": "本期的保留意见（100~170字）：冷静审视这几篇文章放在一起时，它们共同的推理前提遗漏了哪些现实群体、制度摩擦或反例。",
+  "what_to_watch": [
+    "值得继续观察的事 1（35~75字，具体可检验的后续观察信号）",
+    "值得继续观察的事 2（35~75字）",
+    "值得继续观察的事 3（35~75字）",
+    "值得继续观察的事 4（35~75字）"
+  ],
+  "expressions_intro": "一句话说明这 6 个跨篇精选表达适合在论证中完成哪些动作，并注明『表达均选自本期入选外刊，例句均为新写。』（若本批全为纯中文文章无候选英文表达，填 \"\"）",
+  "expressions": [
+    {{
+      "phrase": "从上面候选英文表达中精选出的高价值短语（共选 6 个；若不足 6 个则按实际数量精选，全中文批次填 []）",
+      "func_category": "条件与前提 | 因果与推演 | 代价与比例 | 阻力与应对 | 表象与实质 | 立场与分寸（六选一）",
+      "function": "一句话说明论证功能",
+      "meaning": "平实释义与语体正式度",
+      "example_en": "模仿《经济学人》语体全新编写的一句通用完整例句（14~26词）",
+      "example_zh": "该例句的自然平实中文译句",
+      "usage_note": "语法搭配与近义词分寸差别（35~75字）"
+    }}
+  ],
+  "expression_synthesis": {{
+    "paragraph_en": "《把表达放回论证里》：围绕一个全新的公共或职场议题，写一段 4~6 句连贯完整的英文微论证，自然串起上面精选表达中的 4~5 个，并用 **phrase** 加粗标出（若无英文表达填 {{}}）",
+    "paragraph_zh": "这段微论证的平实中文译文",
+    "logic_note": "用 2~4 句中文说明这几个表达在段落里各自承担了哪一步逻辑推进"
+  }}
+}}"""
 
 
 def detect_llm_provider() -> dict[str, Any]:
@@ -288,15 +423,17 @@ def _extract_gemini_text(data: dict[str, Any]) -> str:
 
 
 def _call_gemini_chain(
+    system_prompt: str,
     user_prompt: str,
     api_key: str,
     model_chain: list[str],
     error_log: list[str] | None = None,
+    timeout_sec: int = 120,
 ) -> dict[str, Any] | None:
     for model_name in model_chain[:4]:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
         payload = {
-            "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+            "systemInstruction": {"parts": [{"text": system_prompt}]},
             "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
             "generationConfig": {"temperature": 0.25, "responseMimeType": "application/json"},
         }
@@ -305,7 +442,7 @@ def _call_gemini_chain(
                 url,
                 headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
                 json=payload,
-                timeout=100,
+                timeout=timeout_sec,
             )
             if resp.status_code >= 400:
                 msg = scrub_secrets(f"[{model_name}] HTTP {resp.status_code}: {resp.text[:160]}")
@@ -327,14 +464,13 @@ def _call_gemini_chain(
     return None
 
 
-def call_llm_digest(
-    article: dict[str, Any],
-    taste_profile: str,
+def _invoke_json_llm(
+    system_prompt: str,
+    user_prompt: str,
     llm_cfg: dict[str, Any],
     error_log: list[str] | None = None,
+    timeout_sec: int = 130,
 ) -> dict[str, Any] | None:
-    user_prompt = build_user_prompt(article, taste_profile)
-
     if llm_cfg["provider"] == "openai_compat":
         for attempt in range(1, 4):
             try:
@@ -342,9 +478,10 @@ def call_llm_digest(
                 payload = {
                     "model": llm_cfg["model"],
                     "temperature": 0.25,
+                    "max_tokens": 4096,
                     "response_format": {"type": "json_object"},
                     "messages": [
-                        {"role": "system", "content": SYSTEM_PROMPT},
+                        {"role": "system", "content": system_prompt},
                         {"role": "user", "content": user_prompt},
                     ],
                 }
@@ -355,7 +492,7 @@ def call_llm_digest(
                         "Content-Type": "application/json",
                     },
                     json=payload,
-                    timeout=110,
+                    timeout=timeout_sec,
                 )
                 if resp.status_code >= 400:
                     msg = scrub_secrets(f"[{llm_cfg['model']}] HTTP {resp.status_code}: {resp.text[:180]}")
@@ -380,17 +517,42 @@ def call_llm_digest(
                     time.sleep(3 * attempt)
 
         if llm_cfg.get("fallback_gemini_key"):
-            print("    [INFO] DeepSeek 未成功返回，自动启用备用 Gemini 模型兜底...")
+            print("    [INFO] 主模型未成功返回，自动启用备用 Gemini 模型兜底...")
             fb_chain = llm_cfg.get("_cached_gemini_chain")
             if not fb_chain:
                 fb_chain = discover_gemini_models(llm_cfg["fallback_gemini_key"])
                 llm_cfg["_cached_gemini_chain"] = fb_chain
-            return _call_gemini_chain(user_prompt, llm_cfg["fallback_gemini_key"], fb_chain, error_log)
+            return _call_gemini_chain(
+                system_prompt, user_prompt, llm_cfg["fallback_gemini_key"], fb_chain, error_log, timeout_sec
+            )
         return None
 
     return _call_gemini_chain(
+        system_prompt,
         user_prompt,
         llm_cfg["api_key"],
         llm_cfg.get("models") or [llm_cfg["model"]],
         error_log,
+        timeout_sec,
     )
+
+
+def call_llm_digest(
+    article: dict[str, Any],
+    taste_profile: str,
+    llm_cfg: dict[str, Any],
+    error_log: list[str] | None = None,
+) -> dict[str, Any] | None:
+    user_prompt = build_user_prompt(article, taste_profile)
+    return _invoke_json_llm(CLOSE_READING_SYSTEM_PROMPT, user_prompt, llm_cfg, error_log, timeout_sec=130)
+
+
+def call_llm_cross_synthesis(
+    accepted_items: list[dict[str, Any]],
+    llm_cfg: dict[str, Any],
+    error_log: list[str] | None = None,
+) -> dict[str, Any] | None:
+    if len(accepted_items) < 3:
+        return None
+    user_prompt = build_synthesis_prompt(accepted_items[:8])
+    return _invoke_json_llm(SYNTHESIS_SYSTEM_PROMPT, user_prompt, llm_cfg, error_log, timeout_sec=150)

@@ -1,12 +1,13 @@
 {
   "feed_title": "另辟西径同频 · 外刊深度精读内参",
-  "feed_description": "每日自动抓取严选心理科学、现代职场、独立思考外刊（由 DeepSeek 生成清澈书面语导读与重点段落双语精读），并原味直达 TE Weekly 经济学人周度精读全文。",
+  "feed_description": "跨源寻找共同论点，从事件推进到机制与约束，沉淀真正能带走的英文表达。包含跨刊主线综述、单篇深度精读（含重点段落双语与表达微论证实战）及 TE Weekly 原味全文直达。",
   "passthrough_sources": [
     "TE Weekly"
   ],
   "lookback_hours": 192,
   "max_new_articles_per_run": 8,
   "max_per_source_per_run": 1,
+  "min_articles_for_synthesis": 3,
   "min_score_to_publish": 7.2,
   "max_items_in_feed": 60,
   "request_timeout_sec": 15,

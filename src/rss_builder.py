@@ -1,16 +1,16 @@
 """
 生成专为 Capy Reader 原生深浅色排版定制的 RSS 2.0 (docs/feed.xml) 与可视化主页 (docs/index.html)
-排版与视觉完全对齐《TE Weekly》干净、克制、无花哨 Emoji 的编辑部风格：
-1. 开篇场景切入 + 核心判断
-2. 带编号的平实命题小标题展开（1. ... / 2. ... / 3. ...）
-3. 重点原段双语对照（上英引用块 · 下平实短句汉译）
-4. 保留意见（冷静审视论证前提与局限）
-5. 值得带走的表达（功能 · 含义 · 例句双语 · 搭配分寸）
-6. 分隔线下方附完整纯净原文
+深度应用 evanbio/The_Economist (TE Weekly) 全套编辑与语言闭环设计：
+1. 支持三种内容层级：
+   - 【跨刊主线】：串联当批多篇跨学科文章的共同论点综述（TE Weekly Review 同款）
+   - 【TE Weekly】：原作者全文无损直达
+   - 【单篇精读】：开篇具体场景 + 核心判断 + 机制/约束分节 + 重点原段双语对照 + 保留意见 + 值得继续观察的线索 + 全新例句表达拆解 + 『把表达放回论证里』微论证实战段落 + 分隔线下方纯净原文
+2. 主页顶部无缝联动『可迁移表达功能库（expressions.html）』与 RSS 一键订阅。
 """
 from __future__ import annotations
 
 import html
+import re
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from typing import Any
@@ -20,13 +20,82 @@ def _esc(text: Any) -> str:
     return html.escape(str(text or ""), quote=True)
 
 
+def _esc_with_bold(text: Any) -> str:
+    """先做严格 HTML 转义，再把 **phrase** 安全转为 <strong>phrase</strong>。"""
+    escaped = _esc(text)
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escaped)
+
+
+def _render_language_loop_html(digest: dict[str, Any], is_synthesis: bool = False) -> list[str]:
+    """渲染 TE Weekly 同款『值得带走的表达 + 把表达放回论证里』完整语言闭环。"""
+    parts: list[str] = []
+    exprs = [
+        ex for ex in (digest.get("expressions") or [])
+        if isinstance(ex, dict) and str(ex.get("phrase") or "").strip()
+    ]
+    if not exprs:
+        return parts
+
+    heading_title = "本期值得带走的表达" if is_synthesis else "值得带走的表达"
+    parts.append(f"<h3>{heading_title}</h3>")
+
+    intro = _esc(digest.get("expressions_intro") or "")
+    if intro:
+        parts.append(f"<p><em>{intro}</em></p>")
+
+    max_expr = 8 if is_synthesis else 5
+    for idx, ex in enumerate(exprs[:max_expr], 1):
+        phrase = _esc(ex.get("phrase") or "")
+        fcat = _esc(ex.get("func_category") or "")
+        func = _esc(ex.get("function") or "").removeprefix("功能：").removeprefix("功能:")
+        meaning = _esc(ex.get("meaning") or "").removeprefix("含义：").removeprefix("含义:")
+        ex_en = _esc(ex.get("example_en") or "")
+        ex_zh = _esc(ex.get("example_zh") or "")
+        usage = _esc(ex.get("usage_note") or "").removeprefix("搭配与分寸：").removeprefix("用法提示：")
+
+        cat_badge = f" · {fcat}" if fcat else ""
+        parts.append(f"<h4>{idx}. {phrase}</h4>")
+        meta_lines = []
+        if func:
+            meta_lines.append(f"<strong>功能{cat_badge}</strong>：{func}")
+        if meaning:
+            meta_lines.append(f"<strong>含义</strong>：{meaning}")
+        if meta_lines:
+            parts.append("<p>" + "<br/>".join(meta_lines) + "</p>")
+        if ex_en:
+            quote_inner = f"<p><em>{ex_en}</em>"
+            if ex_zh:
+                quote_inner += f"<br/>{ex_zh}"
+            quote_inner += "</p>"
+            parts.append(f"<blockquote>{quote_inner}</blockquote>")
+        if usage:
+            parts.append(f"<p>{usage}</p>")
+
+    syn = digest.get("expression_synthesis")
+    if isinstance(syn, dict) and str(syn.get("paragraph_en") or "").strip():
+        para_en = _esc_with_bold(syn.get("paragraph_en") or "")
+        para_zh = _esc(syn.get("paragraph_zh") or "")
+        logic_note = _esc_with_bold(syn.get("logic_note") or "")
+        parts.append("<h3>把表达放回论证里</h3>")
+        quote_block = f"<blockquote><p>{para_en}</p>"
+        if para_zh:
+            quote_block += f"<p>{para_zh}</p>"
+        quote_block += "</blockquote>"
+        parts.append(quote_block)
+        if logic_note:
+            parts.append(f"<p>{logic_note}</p>")
+
+    return parts
+
+
 def render_capy_item_html(item: dict[str, Any]) -> str:
-    """使用纯语义 HTML 渲染 TE Weekly 同款精读排版（完美适配 Capy Reader 日间 / 夜间 / OLED 纯黑模式）。"""
+    """使用纯语义 HTML 渲染 TE Weekly 同款排版（完美适配 Capy Reader 日间 / 夜间 / OLED 纯黑模式）。"""
     source = _esc(item.get("source") or "")
     orig_title = _esc(item.get("original_title") or "")
     link = _esc(item.get("link") or "")
+    item_type = item.get("item_type") or ("passthrough" if item.get("passthrough") else "close_reading")
 
-    if item.get("passthrough"):
+    if item_type == "passthrough":
         return "\n".join([
             f'<p><em>{source} · 原文全文直达 ｜ <a href="{link}">打开原网页</a></em></p>',
             "<hr/>",
@@ -34,16 +103,27 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
         ])
 
     digest = item["digest"]
+    is_syn = item_type == "synthesis"
     score = float(digest.get("score", 0.0))
-    cat = _esc(digest.get("category") or "精选")
-    mins = int(digest.get("reading_minutes") or 5)
+    cat = _esc(digest.get("category") or ("跨刊主线" if is_syn else "精选"))
+    mins = int(digest.get("reading_minutes") or (4 if is_syn else 5))
 
     parts: list[str] = []
-    parts.append(
-        f"<p><em>{source} · {cat} · 评分 {score:.1f} · 原文约 {mins} 分钟</em></p>"
-    )
+    if is_syn:
+        sub_en = _esc(digest.get("en_subtitle") or "")
+        sub_str = f" · {sub_en}" if sub_en else ""
+        ref_count = len(item.get("member_articles") or [])
+        parts.append(
+            f"<p><em>跨刊主线综述 · 串联本期 {ref_count} 篇深度文章{sub_str} · 预计阅读 {mins} 分钟</em></p>"
+        )
+        if digest.get("summary_line"):
+            parts.append(f"<p><em>{_esc(digest['summary_line'])}</em></p>")
+    else:
+        parts.append(
+            f"<p><em>{source} · {cat} · 评分 {score:.1f} · 原文约 {mins} 分钟</em></p>"
+        )
 
-    # 1. 开篇具体场景 + 核心判断（同时兼容旧归档字段 one_liner / key_points）
+    # 1. 开篇具体场景 + 核心判断
     lead = _esc(digest.get("lead_scene") or "")
     claim = _esc(digest.get("central_claim") or digest.get("one_liner") or "")
     if lead:
@@ -68,58 +148,43 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
         for idx, kp in enumerate(digest["key_points"], 1):
             parts.append(f"<p>{idx}. {_esc(kp)}</p>")
 
-    # 3. 重点原段双语对照
-    bi_paras = [
-        bp for bp in (digest.get("bilingual_paragraphs") or [])
-        if isinstance(bp, dict) and str(bp.get("en") or "").strip() and str(bp.get("zh") or "").strip()
-    ]
-    if bi_paras:
-        parts.append("<h3>重点原段双语对照</h3>")
-        for idx, bp in enumerate(bi_paras[:4], 1):
-            tag_label = _esc(bp.get("tag") or f"段落 {idx}")
-            en_txt = _esc(bp.get("en") or "")
-            zh_txt = _esc(bp.get("zh") or "")
-            parts.append(f"<p><strong>{idx}. {tag_label}</strong></p>")
-            parts.append(f"<blockquote><p>{en_txt}</p></blockquote>")
-            parts.append(f"<p>{zh_txt}</p>")
+    # 3. 重点原段双语对照（单篇精读专属）
+    if not is_syn:
+        bi_paras = [
+            bp for bp in (digest.get("bilingual_paragraphs") or [])
+            if isinstance(bp, dict) and str(bp.get("en") or "").strip() and str(bp.get("zh") or "").strip()
+        ]
+        if bi_paras:
+            parts.append("<h3>重点原段双语对照</h3>")
+            for idx, bp in enumerate(bi_paras[:4], 1):
+                tag_label = _esc(bp.get("tag") or f"段落 {idx}")
+                en_txt = _esc(bp.get("en") or "")
+                zh_txt = _esc(bp.get("zh") or "")
+                parts.append(f"<p><strong>{idx}. {tag_label}</strong></p>")
+                parts.append(f"<blockquote><p>{en_txt}</p></blockquote>")
+                parts.append(f"<p>{zh_txt}</p>")
 
     # 4. 保留意见
     reservation = _esc(digest.get("reservation") or "")
     if reservation:
-        parts.append("<h3>保留意见</h3>")
+        parts.append(f"<h3>{'本期的保留意见' if is_syn else '保留意见'}</h3>")
         parts.append(f"<p>{reservation}</p>")
 
-    # 5. 值得带走的表达（TE Weekly 同款四维拆解：功能 / 含义 / 例句与译文 / 用法提示）
-    exprs = [
-        ex for ex in (digest.get("expressions") or [])
-        if isinstance(ex, dict) and str(ex.get("phrase") or "").strip()
+    # 5. 值得继续观察的事 / 观察线索（TE Weekly 前瞻可证伪信号）
+    watch_list = [
+        str(w).strip() for w in (digest.get("what_to_watch") or [])
+        if str(w or "").strip()
     ]
-    if exprs:
-        parts.append("<h3>值得带走的表达</h3>")
-        for idx, ex in enumerate(exprs[:5], 1):
-            phrase = _esc(ex.get("phrase") or "")
-            func = _esc(ex.get("function") or "")
-            meaning = _esc(ex.get("meaning") or "")
-            ex_en = _esc(ex.get("example_en") or "")
-            ex_zh = _esc(ex.get("example_zh") or "")
-            usage = _esc(ex.get("usage_note") or "")
+    if watch_list:
+        watch_heading = f"值得继续观察的 {len(watch_list)} 件事" if is_syn else "值得继续观察的线索"
+        parts.append(f"<h3>{watch_heading}</h3>")
+        parts.append("<ul>")
+        for w in watch_list[:5]:
+            parts.append(f"<li>{_esc(w)}</li>")
+        parts.append("</ul>")
 
-            parts.append(f"<h4>{idx}. {phrase}</h4>")
-            meta_lines = []
-            if func:
-                meta_lines.append(f"<strong>功能</strong>：{func.removeprefix('功能：').removeprefix('功能:')}")
-            if meaning:
-                meta_lines.append(f"<strong>含义</strong>：{meaning.removeprefix('含义：').removeprefix('含义:')}")
-            if meta_lines:
-                parts.append("<p>" + "<br/>".join(meta_lines) + "</p>")
-            if ex_en:
-                quote_inner = f"<p><em>{ex_en}</em>"
-                if ex_zh:
-                    quote_inner += f"<br/>{ex_zh}"
-                quote_inner += "</p>"
-                parts.append(f"<blockquote>{quote_inner}</blockquote>")
-            if usage:
-                parts.append(f"<p>{usage.removeprefix('搭配与分寸：').removeprefix('用法提示：')}</p>")
+    # 6. 值得带走的表达 + 把表达放回论证里
+    parts.extend(_render_language_loop_html(digest, is_synthesis=is_syn))
 
     # 播客外部链接保留
     ext_links = item.get("ext_links") or []
@@ -130,12 +195,42 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
         parts.append("</ul>")
 
     parts.append("<hr/>")
-    parts.append(
-        f'<p><em>以下为原文全文：《{orig_title}》（<a href="{link}">打开原网页</a>）</em></p>'
-    )
-    parts.append(item.get("clean_html") or f"<p>{_esc(item.get('plain_text') or '')}</p>")
+    if is_syn:
+        members = item.get("member_articles") or []
+        if members:
+            parts.append("<h3>本期串联的原文清单</h3><ul>")
+            for m in members:
+                m_src = _esc(m.get("source") or "")
+                m_zh = _esc(m.get("zh_title") or m.get("original_title") or "")
+                m_orig = _esc(m.get("original_title") or "")
+                m_link = _esc(m.get("link") or "")
+                m_claim = _esc(m.get("central_claim") or "")
+                parts.append(
+                    f'<li><strong>[{m_src}]</strong> <a href="{m_link}">{m_zh}</a>'
+                    f'（<em>{m_orig}</em>）<br/>{m_claim}</li>'
+                )
+            parts.append("</ul>")
+    else:
+        parts.append(
+            f'<p><em>以下为原文全文：《{orig_title}》（<a href="{link}">打开原网页</a>）</em></p>'
+        )
+        parts.append(item.get("clean_html") or f"<p>{_esc(item.get('plain_text') or '')}</p>")
 
     return "\n".join(parts)
+
+
+def format_item_display_title(item: dict[str, Any]) -> str:
+    item_type = item.get("item_type") or ("passthrough" if item.get("passthrough") else "close_reading")
+    if item_type == "passthrough":
+        return f"【TE Weekly】{item['original_title']}"
+    digest = item["digest"]
+    zh_title = digest.get("zh_title") or item["original_title"]
+    if item_type == "synthesis":
+        n_ref = len(item.get("member_articles") or [])
+        suffix = f" · {n_ref}篇合参" if n_ref else ""
+        return f"【跨刊主线{suffix}】{zh_title}"
+    score = float(digest.get("score", 0.0))
+    return f"【{item['source']} · {score:.1f}】{zh_title}"
 
 
 def _cdata(content: str) -> str:
@@ -171,16 +266,15 @@ def build_rss_xml(
         xml_lines.append(atom_self.rstrip("\n"))
 
     for item in items:
-        if item.get("passthrough"):
+        item_type = item.get("item_type") or ("passthrough" if item.get("passthrough") else "close_reading")
+        if item_type == "passthrough":
             cat = "原味专栏"
-            display_title = f"【TE Weekly】{item['original_title']}"
+        elif item_type == "synthesis":
+            cat = "跨刊主线"
         else:
-            digest = item["digest"]
-            score = float(digest.get("score", 0.0))
-            cat = digest.get("category") or "精选"
-            zh_title = digest.get("zh_title") or item["original_title"]
-            display_title = f"【{item['source']} · {score:.1f}】{zh_title}"
+            cat = item["digest"].get("category") or "精选"
 
+        display_title = format_item_display_title(item)
         ts = float(item.get("published_ts") or datetime.now(timezone.utc).timestamp())
         pub_rfc = format_datetime(datetime.fromtimestamp(ts, tz=timezone.utc))
         body_html = render_capy_item_html(item)
@@ -188,7 +282,7 @@ def build_rss_xml(
         xml_lines.append("    <item>")
         xml_lines.append(f"      <title>{_esc(display_title)}</title>")
         xml_lines.append(f"      <link>{_esc(item['link'])}</link>")
-        xml_lines.append(f'      <guid isPermaLink="false">ai-capy-v5-{_esc(item["id"])}</guid>')
+        xml_lines.append(f'      <guid isPermaLink="false">ai-capy-v6-{_esc(item["id"])}</guid>')
         xml_lines.append(f"      <pubDate>{pub_rfc}</pubDate>")
         xml_lines.append(f"      <category>{_esc(cat)}</category>")
         if item.get("audio_enclosure"):
@@ -209,16 +303,20 @@ def build_index_html(
     items: list[dict[str, Any]],
     feed_title: str,
     feed_description: str,
+    total_expressions: int = 0,
 ) -> str:
     updated_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     cards_html: list[str] = []
 
-    for item in items[:25]:
-        if item.get("passthrough"):
-            excerpt = _esc((item.get("plain_text") or "")[:200])
+    for item in items[:30]:
+        item_type = item.get("item_type") or ("passthrough" if item.get("passthrough") else "close_reading")
+        anchor_id = f"item-{_esc(item['id'])}"
+
+        if item_type == "passthrough":
+            excerpt = _esc((item.get("plain_text") or "")[:210])
             cards_html.append(f"""
-            <article class="card">
-              <div class="meta">TE Weekly · 原文全文直达</div>
+            <article class="card" id="{anchor_id}">
+              <div class="meta"><span class="pill pill-te">TE Weekly 原味直达</span></div>
               <h2><a href="{_esc(item['link'])}" target="_blank" rel="noopener">{_esc(item['original_title'])}</a></h2>
               <p class="lead">{excerpt}……</p>
             </article>
@@ -226,6 +324,7 @@ def build_index_html(
             continue
 
         d = item["digest"]
+        is_syn = item_type == "synthesis"
         score = float(d.get("score", 0.0))
         lead = _esc(d.get("lead_scene") or "")
         claim = _esc(d.get("central_claim") or d.get("one_liner") or "")
@@ -234,20 +333,60 @@ def build_index_html(
             for i, s in enumerate(d.get("sections") or [], 1)
             if isinstance(s, dict)
         )
-        res_html = f'<div class="res"><strong>保留意见：</strong>{_esc(d.get("reservation"))}</div>' if d.get("reservation") else ""
+        res_html = (
+            f'<div class="res"><strong>{"本期的保留意见" if is_syn else "保留意见"}：</strong>{_esc(d.get("reservation"))}</div>'
+            if d.get("reservation")
+            else ""
+        )
+        watch_items = [str(w).strip() for w in (d.get("what_to_watch") or []) if str(w or "").strip()]
+        watch_html = (
+            '<div class="res"><strong>值得继续观察：</strong><ul>'
+            + "".join(f"<li>{_esc(w)}</li>" for w in watch_items[:4])
+            + "</ul></div>"
+            if watch_items
+            else ""
+        )
 
+        syn_block = d.get("expression_synthesis")
+        practice_html = ""
+        if isinstance(syn_block, dict) and str(syn_block.get("paragraph_en") or "").strip():
+            p_en = _esc_with_bold(syn_block.get("paragraph_en") or "")
+            p_zh = _esc(syn_block.get("paragraph_zh") or "")
+            p_note = _esc_with_bold(syn_block.get("logic_note") or "")
+            practice_html = (
+                f'<div class="practice"><strong>把表达放回论证里：</strong>'
+                f'<blockquote><p>{p_en}</p><p class="zh">{p_zh}</p></blockquote>'
+                f'<p class="note">{p_note}</p></div>'
+            )
+
+        if is_syn:
+            en_sub = f" · {_esc(d.get('en_subtitle'))}" if d.get("en_subtitle") else ""
+            n_ref = len(item.get("member_articles") or [])
+            badge_html = f'<span class="pill pill-syn">跨刊主线综述 · {n_ref} 篇合参</span>{en_sub}'
+            title_inner = _esc(d.get("zh_title") or item["original_title"])
+        else:
+            badge_html = (
+                f"{_esc(item['source'])} · {_esc(d.get('category'))} · {score:.1f} 分 · "
+                f"原文约 {int(d.get('reading_minutes', 5))} 分钟"
+            )
+            title_inner = f'<a href="{_esc(item["link"])}" target="_blank" rel="noopener">{_esc(d.get("zh_title") or item["original_title"])}</a>'
+
+        card_cls = "card card-syn" if is_syn else "card"
         cards_html.append(f"""
-        <article class="card">
-          <div class="meta">{_esc(item['source'])} · {_esc(d.get('category'))} · {score:.1f} 分 · 原文约 {int(d.get('reading_minutes', 5))} 分钟</div>
-          <h2><a href="{_esc(item['link'])}" target="_blank" rel="noopener">{_esc(d.get('zh_title') or item['original_title'])}</a></h2>
+        <article class="{card_cls}" id="{anchor_id}">
+          <div class="meta">{badge_html}</div>
+          <h2>{title_inner}</h2>
           <p class="lead">{lead}</p>
           <p class="claim">{claim}</p>
           {secs_html}
           {res_html}
+          {watch_html}
+          {practice_html}
         </article>
         """)
 
     cards_joined = "\n".join(cards_html) or "<p>暂无已生成的精读文章，等待运行。</p>"
+    expr_label = f"可迁移表达功能库（{total_expressions} 条）" if total_expressions else "可迁移表达功能库"
 
     return f"""<!doctype html>
 <html lang="zh-CN">
@@ -257,37 +396,49 @@ def build_index_html(
   <title>{_esc(feed_title)}</title>
   <link rel="alternate" type="application/rss+xml" title="{_esc(feed_title)}" href="./feed.xml" />
   <style>
-    :root {{ color-scheme: light dark; --bg: #f7f7f5; --card: #ffffff; --fg: #1c221f; --muted: #5e6963; --accent: #2d5f4c; --border: #e2e6e3; }}
+    :root {{ color-scheme: light dark; --bg: #f7f7f5; --card: #ffffff; --fg: #1c221f; --muted: #5e6963; --accent: #2d5f4c; --accent-soft: #eaf2ee; --border: #e2e6e3; }}
     @media (prefers-color-scheme: dark) {{
-      :root {{ --bg: #121614; --card: #1a201d; --fg: #e7ede9; --muted: #99a69f; --accent: #78c2a3; --border: #2b3530; }}
+      :root {{ --bg: #121614; --card: #1a201d; --fg: #e7ede9; --muted: #99a69f; --accent: #78c2a3; --accent-soft: #1f2e28; --border: #2b3530; }}
     }}
-    body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--fg); margin: 0; padding: 24px 16px 64px; line-height: 1.72; }}
-    .wrap {{ max-width: 700px; margin: 0 auto; }}
+    body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--fg); margin: 0; padding: 24px 16px 64px; line-height: 1.74; }}
+    .wrap {{ max-width: 720px; margin: 0 auto; }}
     header {{ background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 20px; }}
-    h1 {{ font-size: 1.3rem; margin: 0 0 8px; }}
+    h1 {{ font-size: 1.32rem; margin: 0 0 8px; }}
     .desc {{ color: var(--muted); font-size: 0.91rem; margin: 0 0 16px; }}
     .btn-row {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }}
-    button, .rss-link {{ background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 9px 15px; font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none; }}
+    button, .rss-link, .sec-link {{ background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 9px 15px; font-size: 0.89rem; font-weight: 600; cursor: pointer; text-decoration: none; }}
+    .sec-link {{ background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); }}
     @media (prefers-color-scheme: dark) {{ button, .rss-link {{ color: #0e1613; }} }}
     .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin-bottom: 16px; }}
-    .meta {{ font-size: 0.81rem; color: var(--muted); margin-bottom: 6px; }}
-    .card h2 {{ font-size: 1.15rem; margin: 0 0 12px; }}
+    .card-syn {{ border-color: var(--accent); border-width: 1.5px; }}
+    .meta {{ font-size: 0.81rem; color: var(--muted); margin-bottom: 8px; }}
+    .pill {{ display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; }}
+    .pill-syn {{ background: var(--accent-soft); color: var(--accent); }}
+    .pill-te {{ background: var(--accent-soft); color: var(--muted); }}
+    .card h2 {{ font-size: 1.16rem; margin: 0 0 12px; }}
     .card h2 a {{ color: var(--fg); text-decoration: none; }}
     .lead {{ font-size: 0.94rem; margin: 0 0 10px; }}
     .claim {{ font-weight: 600; border-left: 3px solid var(--accent); padding-left: 12px; margin: 10px 0 14px; font-size: 0.95rem; }}
     .sec {{ margin-top: 12px; font-size: 0.92rem; }}
     .sec p {{ margin: 4px 0 0; }}
     .res {{ margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--muted); }}
+    .res ul {{ margin: 6px 0 0; padding-left: 18px; }}
+    .practice {{ margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.89rem; }}
+    .practice blockquote {{ margin: 8px 0; padding: 10px 14px; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 6px; }}
+    .practice blockquote p {{ margin: 0 0 6px; }}
+    .practice blockquote p.zh {{ margin: 0; color: var(--muted); font-size: 0.87rem; }}
+    .practice .note {{ margin: 6px 0 0; color: var(--muted); font-size: 0.85rem; }}
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <h1>{_esc(feed_title)}</h1>
-      <p class="desc">{_esc(feed_description)}<br/><small>最近更新：{updated_str}（保留最近 {len(items)} 篇精读）</small></p>
+      <p class="desc">{_esc(feed_description)}<br/><small>最近更新：{updated_str}（当前归档 {len(items)} 篇跨刊综述与单篇精读）</small></p>
       <div class="btn-row">
         <button onclick="copyRss(this)">复制 Capy Reader 订阅链接</button>
         <a class="rss-link" href="./feed.xml">打开 feed.xml</a>
+        <a class="sec-link" href="./expressions.html">{_esc(expr_label)}</a>
       </div>
     </header>
     {cards_joined}
