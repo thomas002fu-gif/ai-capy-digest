@@ -1,11 +1,9 @@
 """
 生成专为 Capy Reader 原生深浅色排版定制的 RSS 2.0 (docs/feed.xml) 与可视化主页 (docs/index.html)
-深度应用 evanbio/The_Economist (TE Weekly) 全套编辑与语言闭环设计，并支持《另辟西径》『本期外刊』双层来源标记：
-1. 支持三种内容层级：
-   - 【跨刊主线】：串联当批多篇跨学科文章的共同论点综述（TE Weekly Review 同款）
-   - 【TE Weekly】：原作者全文无损直达
-   - 【单篇精读】（含《另辟西径》本期外刊专属溯源标记）：来源标记 + 开篇具体场景 + 核心判断 + 机制/约束分节 + 重点原段双语对照 + 保留意见 + 值得继续观察的线索 + 全新例句表达拆解 + 『把表达放回论证里』微论证实战段落 + 分隔线下方纯净原文
-2. 主页顶部无缝联动『可迁移表达功能库（expressions.html）』与 RSS 一键订阅。
+采用干净克制的无装饰纯语义排版，零第三方品牌/播客引用：
+1. 支持跨篇主线综述与单篇深度精读；
+2. 专题选文自动标注原刊出处（如 LinkedIn / Brainz Magazine / Welcome to the Jungle / Simply Psychology）与专题期次；
+3. 主页顶部无缝联动『可迁移表达功能库（expressions.html）』与 RSS 一键订阅。
 """
 from __future__ import annotations
 
@@ -27,7 +25,7 @@ def _esc_with_bold(text: Any) -> str:
 
 
 def _render_language_loop_html(digest: dict[str, Any], is_synthesis: bool = False) -> list[str]:
-    """渲染 TE Weekly 同款『值得带走的表达 + 把表达放回论证里』完整语言闭环。"""
+    """渲染『值得带走的表达 + 把表达放回论证里』语言学习闭环。"""
     parts: list[str] = []
     exprs = [
         ex for ex in (digest.get("expressions") or [])
@@ -89,7 +87,7 @@ def _render_language_loop_html(digest: dict[str, Any], is_synthesis: bool = Fals
 
 
 def render_capy_item_html(item: dict[str, Any]) -> str:
-    """使用纯语义 HTML 渲染 TE Weekly 同款排版（完美适配 Capy Reader 日间 / 夜间 / OLED 纯黑模式）。"""
+    """使用纯语义 HTML 渲染精读排版（完美适配 Capy Reader 日间 / 夜间 / OLED 纯黑模式）。"""
     source = _esc(item.get("source") or "")
     orig_title = _esc(item.get("original_title") or "")
     link = _esc(item.get("link") or "")
@@ -97,7 +95,7 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
 
     if item_type == "passthrough":
         return "\n".join([
-            f'<p><em>{source} · 原文全文直达 ｜ <a href="{link}">打开原网页</a></em></p>',
+            f'<p><em>{source} · 原文直达 ｜ <a href="{link}">打开原网页</a></em></p>',
             "<hr/>",
             item.get("clean_html") or f"<p>{_esc(item.get('plain_text') or '')}</p>",
         ])
@@ -105,7 +103,7 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
     digest = item["digest"]
     is_syn = item_type == "synthesis"
     score = float(digest.get("score", 0.0))
-    cat = _esc(digest.get("category") or ("跨刊主线" if is_syn else "精选"))
+    cat = _esc(digest.get("category") or ("跨篇主线" if is_syn else "精选"))
     mins = int(digest.get("reading_minutes") or (4 if is_syn else 5))
     prov = item.get("provenance") if isinstance(item.get("provenance"), dict) else None
 
@@ -114,7 +112,7 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
         sub_en = _esc(digest.get("en_subtitle") or "")
         sub_str = f" · {sub_en}" if sub_en else ""
         ref_count = len(item.get("member_articles") or [])
-        syn_tag = _esc(item.get("synthesis_scope_label") or "跨刊主线综述")
+        syn_tag = _esc(item.get("synthesis_scope_label") or "跨篇主线综述")
         parts.append(
             f"<p><em>{syn_tag} · 串联本期 {ref_count} 篇深度文章{sub_str} · 预计阅读 {mins} 分钟</em></p>"
         )
@@ -125,19 +123,15 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
             f"<p><em>{source} · {cat} · 评分 {score:.1f} · 原文约 {mins} 分钟</em></p>"
         )
         if prov:
-            p_pod = _esc(prov.get("podcast_name") or "另辟西径")
-            p_title = _esc(prov.get("episode_title") or "")
-            p_url = _esc(prov.get("episode_url") or "")
+            p_tag = _esc(prov.get("issue_tag") or prov.get("episode_vol") or "专题")
             p_pub = _esc(prov.get("origin_pub") or "")
-            p_date = _esc(prov.get("episode_date") or "")
+            p_date = _esc(prov.get("issue_date") or prov.get("episode_date") or "")
             date_note = f"（{p_date}）" if p_date else ""
             parts.append(
-                f'<blockquote><p><strong>来源标记</strong>：选自小宇宙播客《{p_pod}》'
-                f'<a href="{p_url}">{p_title}</a>{date_note}「本期外刊」<br/>'
-                f'<strong>原刊出处</strong>：{p_pub} · <a href="{link}"><em>{orig_title}</em></a></p></blockquote>'
+                f'<blockquote><p><strong>来源标记</strong>：专题延伸外刊 · {p_tag}{date_note}<br/>'
+                f'<strong>原刊出处</strong>：{p_pub} — <a href="{link}"><em>{orig_title}</em></a></p></blockquote>'
             )
 
-    # 1. 开篇具体场景 + 核心判断
     lead = _esc(digest.get("lead_scene") or "")
     claim = _esc(digest.get("central_claim") or digest.get("one_liner") or "")
     if lead:
@@ -145,7 +139,6 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
     if claim:
         parts.append(f"<p><strong>{claim}</strong></p>")
 
-    # 2. 编号命题章节展开
     sections = digest.get("sections") or []
     if sections:
         for idx, sec in enumerate(sections, 1):
@@ -162,7 +155,6 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
         for idx, kp in enumerate(digest["key_points"], 1):
             parts.append(f"<p>{idx}. {_esc(kp)}</p>")
 
-    # 3. 重点原段双语对照（单篇精读专属）
     if not is_syn:
         bi_paras = [
             bp for bp in (digest.get("bilingual_paragraphs") or [])
@@ -178,13 +170,11 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
                 parts.append(f"<blockquote><p>{en_txt}</p></blockquote>")
                 parts.append(f"<p>{zh_txt}</p>")
 
-    # 4. 保留意见
     reservation = _esc(digest.get("reservation") or "")
     if reservation:
         parts.append(f"<h3>{'本期的保留意见' if is_syn else '保留意见'}</h3>")
         parts.append(f"<p>{reservation}</p>")
 
-    # 5. 值得继续观察的事 / 观察线索
     watch_list = [
         str(w).strip() for w in (digest.get("what_to_watch") or [])
         if str(w or "").strip()
@@ -197,16 +187,7 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
             parts.append(f"<li>{_esc(w)}</li>")
         parts.append("</ul>")
 
-    # 6. 值得带走的表达 + 把表达放回论证里
     parts.extend(_render_language_loop_html(digest, is_synthesis=is_syn))
-
-    # 播客外部链接保留
-    ext_links = item.get("ext_links") or []
-    if ext_links and ("播客" in cat or item.get("audio_enclosure")):
-        parts.append("<h3>本期提及延伸阅读</h3><ul>")
-        for ext in ext_links[:6]:
-            parts.append(f'<li><a href="{_esc(ext["url"])}">{_esc(ext["text"])}</a></li>')
-        parts.append("</ul>")
 
     parts.append("<hr/>")
     if is_syn:
@@ -219,20 +200,14 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
                 m_orig = _esc(m.get("original_title") or "")
                 m_link = _esc(m.get("link") or "")
                 m_claim = _esc(m.get("central_claim") or "")
-                ep_note = ""
-                if m.get("episode_url") and m.get("episode_title"):
-                    ep_note = f' ｜ <a href="{_esc(m["episode_url"])}">播客原集：{_esc(m["episode_title"])}</a>'
                 parts.append(
                     f'<li><strong>[{m_src}]</strong> <a href="{m_link}">{m_zh}</a>'
-                    f'（<em>{m_orig}</em>）{ep_note}<br/>{m_claim}</li>'
+                    f'（<em>{m_orig}</em>）<br/>{m_claim}</li>'
                 )
             parts.append("</ul>")
     else:
-        prov_tail = ""
-        if prov and prov.get("episode_url"):
-            prov_tail = f' ｜ <a href="{_esc(prov["episode_url"])}">收听《{_esc(prov.get("podcast_name","另辟西径"))}》{_esc(prov.get("episode_vol",""))} 原节目</a>'
         parts.append(
-            f'<p><em>以下为原文全文：《{orig_title}》（<a href="{link}">打开原网页</a>{prov_tail}）</em></p>'
+            f'<p><em>以下为原文全文：《{orig_title}》（<a href="{link}">打开原网页</a>）</em></p>'
         )
         parts.append(item.get("clean_html") or f"<p>{_esc(item.get('plain_text') or '')}</p>")
 
@@ -242,21 +217,20 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
 def format_item_display_title(item: dict[str, Any]) -> str:
     item_type = item.get("item_type") or ("passthrough" if item.get("passthrough") else "close_reading")
     if item_type == "passthrough":
-        return f"【TE Weekly】{item['original_title']}"
+        return f"【原文直达】{item['original_title']}"
     digest = item["digest"]
     zh_title = digest.get("zh_title") or item["original_title"]
     if item_type == "synthesis":
         n_ref = len(item.get("member_articles") or [])
-        scope = item.get("synthesis_scope_short") or "跨刊主线"
+        scope = item.get("synthesis_scope_short") or "跨篇主线"
         suffix = f" · {n_ref}篇合参" if n_ref else ""
         return f"【{scope}{suffix}】{zh_title}"
     score = float(digest.get("score", 0.0))
     prov = item.get("provenance") if isinstance(item.get("provenance"), dict) else None
     if prov:
-        pod = prov.get("podcast_name") or "另辟西径"
-        vol = prov.get("episode_vol") or ""
+        tag = prov.get("issue_tag") or prov.get("episode_vol") or "专题"
         pub = prov.get("origin_pub") or item["source"]
-        return f"【{pod}{vol}外刊｜{pub} · {score:.1f}】{zh_title}"
+        return f"【专题外刊 {tag}｜{pub} · {score:.1f}】{zh_title}"
     return f"【{item['source']} · {score:.1f}】{zh_title}"
 
 
@@ -295,11 +269,11 @@ def build_rss_xml(
     for item in items:
         item_type = item.get("item_type") or ("passthrough" if item.get("passthrough") else "close_reading")
         if item_type == "passthrough":
-            cat = "原味专栏"
+            cat = "原文直达"
         elif item_type == "synthesis":
-            cat = "跨刊主线"
+            cat = "跨篇主线"
         elif item.get("provenance"):
-            cat = f"另辟西径外刊"
+            cat = "专题外刊"
         else:
             cat = item["digest"].get("category") or "精选"
 
@@ -311,7 +285,7 @@ def build_rss_xml(
         xml_lines.append("    <item>")
         xml_lines.append(f"      <title>{_esc(display_title)}</title>")
         xml_lines.append(f"      <link>{_esc(item['link'])}</link>")
-        xml_lines.append(f'      <guid isPermaLink="false">ai-capy-v6-{_esc(item["id"])}</guid>')
+        xml_lines.append(f'      <guid isPermaLink="false">ai-capy-v7-{_esc(item["id"])}</guid>')
         xml_lines.append(f"      <pubDate>{pub_rfc}</pubDate>")
         xml_lines.append(f"      <category>{_esc(cat)}</category>")
         if item.get("audio_enclosure"):
@@ -337,7 +311,7 @@ def build_index_html(
     updated_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     cards_html: list[str] = []
 
-    for item in items[:35]:
+    for item in items[:30]:
         item_type = item.get("item_type") or ("passthrough" if item.get("passthrough") else "close_reading")
         anchor_id = f"item-{_esc(item['id'])}"
 
@@ -345,7 +319,7 @@ def build_index_html(
             excerpt = _esc((item.get("plain_text") or "")[:210])
             cards_html.append(f"""
             <article class="card" id="{anchor_id}">
-              <div class="meta"><span class="pill pill-te">TE Weekly 原味直达</span></div>
+              <div class="meta"><span class="pill pill-te">原文直达</span></div>
               <h2><a href="{_esc(item['link'])}" target="_blank" rel="noopener">{_esc(item['original_title'])}</a></h2>
               <p class="lead">{excerpt}……</p>
             </article>
@@ -394,22 +368,19 @@ def build_index_html(
         if is_syn:
             en_sub = f" · {_esc(d.get('en_subtitle'))}" if d.get("en_subtitle") else ""
             n_ref = len(item.get("member_articles") or [])
-            scope_lbl = _esc(item.get("synthesis_scope_label") or "跨刊主线综述")
+            scope_lbl = _esc(item.get("synthesis_scope_label") or "跨篇主线综述")
             badge_html = f'<span class="pill pill-syn">{scope_lbl} · {n_ref} 篇合参</span>{en_sub}'
             title_inner = _esc(d.get("zh_title") or item["original_title"])
         elif prov:
-            p_pod = _esc(prov.get("podcast_name") or "另辟西径")
-            p_vol = _esc(prov.get("episode_vol") or "")
+            p_tag = _esc(prov.get("issue_tag") or prov.get("episode_vol") or "专题")
             p_pub = _esc(prov.get("origin_pub") or "")
-            p_ep_title = _esc(prov.get("episode_title") or "")
-            p_ep_url = _esc(prov.get("episode_url") or "")
             badge_html = (
-                f'<span class="pill pill-syn">{p_pod} {p_vol} 本期外刊</span> · '
+                f'<span class="pill pill-syn">专题外刊 · {p_tag}</span> · '
                 f'原刊：{p_pub} · {score:.1f} 分 · 原文约 {int(d.get("reading_minutes", 5))} 分钟'
             )
             prov_banner = (
-                f'<div class="prov">来源节目：<a href="{p_ep_url}" target="_blank" rel="noopener">《{p_pod}》{p_ep_title}</a>'
-                f' ｜ 英文原题：<a href="{_esc(item["link"])}" target="_blank" rel="noopener"><em>{_esc(item["original_title"])}</em></a></div>'
+                f'<div class="prov">原刊出处：<strong>{p_pub}</strong> — '
+                f'<a href="{_esc(item["link"])}" target="_blank" rel="noopener"><em>{_esc(item["original_title"])}</em></a></div>'
             )
             title_inner = f'<a href="{_esc(item["link"])}" target="_blank" rel="noopener">{_esc(d.get("zh_title") or item["original_title"])}</a>'
         else:
@@ -485,7 +456,7 @@ def build_index_html(
   <div class="wrap">
     <header>
       <h1>{_esc(feed_title)}</h1>
-      <p class="desc">{_esc(feed_description)}<br/><small>最近更新：{updated_str}（当前归档 {len(items)} 篇跨刊综述与单篇精读）</small></p>
+      <p class="desc">{_esc(feed_description)}<br/><small>最近更新：{updated_str}（当前精选归档 {len(items)} 篇）</small></p>
       <div class="btn-row">
         <button onclick="copyRss(this)">复制 Capy Reader 订阅链接</button>
         <a class="rss-link" href="./feed.xml">打开 feed.xml</a>

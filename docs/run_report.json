@@ -1,27 +1,9 @@
 {
-  "version": "v6.1-xiaoyuzhou-foreign-articles",
-  "provider": "deepseek",
-  "primary_model": "deepseek-chat",
-  "models_used": [
-    "deepseek-chat"
-  ],
-  "xiaoyuzhou_foreign_found": 5,
-  "xiaoyuzhou_skipped_restricted": [
-    {
-      "episode": "另辟西径 VOL72",
-      "episode_title": "VOL72 从心想到事成：比显化更重要的是建立自我效能感",
-      "episode_url": "https://www.xiaoyuzhoufm.com/episode/6afd3eccfe62f8f52c4cfb98",
-      "origin_pub": "APA",
-      "url": "https://www.apa.org/research-practice/conduct-research/self-efficacy-human-agency",
-      "reason": "antibot_challenge (HTTP 200)"
-    }
-  ],
-  "candidates_found": 11,
-  "attempted": 13,
-  "newly_accepted": 13,
-  "synthesis_created": true,
-  "total_in_feed": 22,
-  "total_expressions_in_vault": 63,
-  "readme_synced": true,
+  "version": "v7-lean-deidentified",
+  "schedule": "every_2_days_0700_BJT",
+  "min_score_to_publish": 8.2,
+  "max_new_articles_per_run": 3,
+  "total_in_feed": 10,
+  "total_expressions_in_vault": 36,
   "error_samples": []
 }

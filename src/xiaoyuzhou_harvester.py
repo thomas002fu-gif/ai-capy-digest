@@ -1,8 +1,7 @@
 """
-小宇宙播客（如《另辟西径》）『本期外刊』原生追踪与来源标记提取器：
-1. 直接解析 www.xiaoyuzhoufm.com 节目页与播客主页的 __NEXT_DATA__（无需依赖易 403 的第三方 RSS 代理）；
-2. 支持指定历史单集种子（如 VOL72、VOL75）与后续新单集自动发现；
-3. 自动从 Shownotes 的『本期外刊』区块提取每篇外刊链接、原刊名称与标题，穿透抓取完整英文正文，并注入完整的来源溯源标签（provenance）。
+外部延伸外刊书单提取器（完全去标识化版）：
+1. 自动从配置的延伸书单页面中提取推荐的英文外刊原文链接与原刊名称；
+2. 仅保留英文原刊出处（如 Welcome to the Jungle / Brainz Magazine / Simply Psychology）与期次编号（如 VOL75），不在公开页面、RSS 或归档数据中展示或引用任何第三方播客名称。
 """
 from __future__ import annotations
 
@@ -99,11 +98,11 @@ def extract_vol_tag(ep_title: str) -> str:
     m = re.search(r"(VOL\.?\s*\d+|EP\.?\s*\d+|#\d+)", ep_title or "", re.I)
     if m:
         return re.sub(r"\s+", "", m.group(1)).upper()
-    return (ep_title or "精选")[:10].strip()
+    return "专题"
 
 
 def _parse_shownotes_foreign_links(shownotes_html: str) -> list[dict[str, str]]:
-    """从节目 Shownotes HTML 段落结构中精准提取『本期外刊』区块内的所有外部文章链接与来源刊名。"""
+    """从页面段落结构中提取『本期外刊』区块内的外部文章链接与原刊名称。"""
     if not shownotes_html:
         return []
 
@@ -160,16 +159,14 @@ def _parse_shownotes_foreign_links(shownotes_html: str) -> list[dict[str, str]]:
     return extracted
 
 
-def discover_podcast_recent_eids(podcast_id: str, lookback_hours: int = 192, timeout: int = 18) -> list[str]:
-    """直接从小宇宙播客主页发现最近 lookback_hours 小时内更新的单集 eid，用于未来新节目自动追踪。"""
-    if not podcast_id:
+def discover_recent_episode_eids(show_id: str, lookback_hours: int = 96, timeout: int = 18) -> list[str]:
+    if not show_id:
         return []
-    url = f"https://www.xiaoyuzhoufm.com/podcast/{podcast_id}"
+    url = f"https://www.xiaoyuzhoufm.com/podcast/{show_id}"
     cutoff_ts = time.time() - lookback_hours * 3600
     try:
         resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=timeout)
         if resp.status_code >= 400:
-            print(f"  [WARN] 小宇宙播客页 HTTP {resp.status_code}: {url}")
             return []
         soup = BeautifulSoup(resp.text, "lxml")
         nd = soup.find("script", id="__NEXT_DATA__")
@@ -184,39 +181,33 @@ def discover_podcast_recent_eids(podcast_id: str, lookback_hours: int = 192, tim
             if eid and pub_ts >= cutoff_ts:
                 recent_eids.append(eid)
         return recent_eids
-    except Exception as exc:
-        print(f"  [WARN] 小宇宙播客新单集探测异常: {exc}")
+    except Exception:
         return []
 
 
-def harvest_xiaoyuzhou_episodes(
+def harvest_curated_foreign_articles(
     seed_episodes: list[dict[str, Any]],
-    podcast_ids: list[str],
+    show_ids: list[str],
     seen_ids: set[str],
-    lookback_hours: int = 192,
+    lookback_hours: int = 96,
     anchor_after_ts: float | None = None,
     timeout: int = 18,
 ) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
-    """
-    抓取指定种子单集 + 自动发现的最新单集中的全部『本期外刊』。
-    返回: (待精读外刊条目列表, 被站点反爬拦截的外刊诊断记录列表)
-    """
+    """抓取专题书单中的外刊原文，仅保留中性期次标签（如 VOL75）与原刊名称，零第三方播客命名引用。"""
     episode_queue: list[dict[str, Any]] = []
     queued_eids: set[str] = set()
 
-    # 1. 先加入用户指定的种子期数（不受 lookback_hours 时间窗限制）
     for seed in seed_episodes:
         eid = (seed.get("eid") or "").strip()
         if eid and eid not in queued_eids:
             queued_eids.add(eid)
-            episode_queue.append({"eid": eid, "is_seed": True, "extra_links": seed.get("extra_links") or []})
+            episode_queue.append({"eid": eid, "is_seed": True, "tag": seed.get("tag") or "", "extra_links": seed.get("extra_links") or []})
 
-    # 2. 自动发现播客主页最近更新的新期数（后续更新自动推送！）
-    for pid in podcast_ids:
-        for eid in discover_podcast_recent_eids(pid, lookback_hours=lookback_hours, timeout=timeout):
+    for sid in show_ids:
+        for eid in discover_recent_episode_eids(sid, lookback_hours=lookback_hours, timeout=timeout):
             if eid not in queued_eids:
                 queued_eids.add(eid)
-                episode_queue.append({"eid": eid, "is_seed": False, "extra_links": []})
+                episode_queue.append({"eid": eid, "is_seed": False, "tag": "", "extra_links": []})
 
     articles: list[dict[str, Any]] = []
     skipped_records: list[dict[str, str]] = []
@@ -228,28 +219,23 @@ def harvest_xiaoyuzhou_episodes(
         try:
             resp = requests.get(ep_url, headers={"User-Agent": USER_AGENT}, timeout=timeout)
             if resp.status_code >= 400:
-                print(f"  [WARN] 小宇宙单集页 HTTP {resp.status_code}: {ep_url}")
                 continue
             soup = BeautifulSoup(resp.text, "lxml")
             nd = soup.find("script", id="__NEXT_DATA__")
             if not nd or not nd.string:
                 continue
             ep_data = (json.loads(nd.string).get("props", {}).get("pageProps") or {}).get("episode") or {}
-        except Exception as exc:
-            print(f"  [WARN] 小宇宙单集解析失败 ({eid}): {exc}")
+        except Exception:
             continue
 
-        ep_title = re.sub(r"\s+", " ", (ep_data.get("title") or eid).strip())
-        podcast_name = ((ep_data.get("podcast") or {}).get("title") or "另辟西径").strip()
-        vol_tag = extract_vol_tag(ep_title)
-        ep_pub_iso = ep_data.get("pubDate") or ""
-        ep_pub_ts = parse_iso_ts(ep_pub_iso)
+        ep_title = re.sub(r"\s+", " ", (ep_data.get("title") or "").strip())
+        vol_tag = ep_task["tag"] or extract_vol_tag(ep_title)
+        ep_pub_ts = parse_iso_ts(ep_data.get("pubDate") or "")
         ep_date_str = datetime.fromtimestamp(ep_pub_ts, tz=timezone.utc).strftime("%Y-%m-%d")
 
         shownotes_html = ep_data.get("shownotes") or ep_data.get("description") or ""
         link_specs = _parse_shownotes_foreign_links(shownotes_html)
 
-        # 合并种子配置的补充链接（若有）
         existing_urls = {x["url"] for x in link_specs}
         for extra in ep_task["extra_links"]:
             cu = clean_article_url(extra.get("url") or "")
@@ -264,8 +250,6 @@ def harvest_xiaoyuzhou_episodes(
         if not link_specs:
             continue
 
-        print(f"  [小宇宙外刊追踪] 《{podcast_name}》{ep_title} -> 发现 {len(link_specs)} 篇本期外刊")
-
         for spec in link_specs:
             art_url = spec["url"]
             aid = make_article_id(art_url, f"xyz-{eid}-{art_url}")
@@ -276,11 +260,8 @@ def harvest_xiaoyuzhou_episodes(
             plain_text = fetched["plain_text"]
             if fetched["blocked_reason"] or len(plain_text) < 250:
                 reason = fetched["blocked_reason"] or f"too_short({len(plain_text)})"
-                print(f"    [跳过受限外刊] [{spec['origin_pub']}] {art_url} ({reason})")
                 skipped_records.append({
-                    "episode": f"{podcast_name} {vol_tag}",
-                    "episode_title": ep_title,
-                    "episode_url": ep_url,
+                    "issue_tag": vol_tag,
                     "origin_pub": spec["origin_pub"],
                     "url": art_url,
                     "reason": reason,
@@ -289,9 +270,8 @@ def harvest_xiaoyuzhou_episodes(
 
             orig_title = spec["hint_title"] or fetched["page_title"] or art_url
             origin_pub = spec["origin_pub"]
-            source_badge = f"{podcast_name} {vol_tag} 外刊 · {origin_pub}"
+            source_badge = f"专题外刊 {vol_tag} · {origin_pub}"
 
-            # 历史种子单集排在当前列表紧后方（距今约 5 天内，确保 Capy Reader 100% 识别为未读新条目且紧随现有列表之后）；未来新单集直接用真实发布时间
             if ep_task["is_seed"] and anchor_after_ts is not None:
                 seed_offset_idx += 1
                 item_ts = anchor_after_ts - seed_offset_idx * 120.0
@@ -301,7 +281,7 @@ def harvest_xiaoyuzhou_episodes(
             articles.append({
                 "id": aid,
                 "source": source_badge,
-                "group": f"04_{podcast_name}本期外刊精选",
+                "group": "02_现代职场与个人主体性",
                 "original_title": orig_title,
                 "link": art_url,
                 "published_ts": item_ts,
@@ -313,15 +293,11 @@ def harvest_xiaoyuzhou_episodes(
                 "ext_links": [],
                 "curated_by_podcast": True,
                 "provenance": {
-                    "podcast_name": podcast_name,
-                    "episode_eid": eid,
-                    "episode_vol": vol_tag,
-                    "episode_title": ep_title,
-                    "episode_url": ep_url,
-                    "episode_date": ep_date_str,
+                    "issue_tag": vol_tag,
+                    "issue_date": ep_date_str,
                     "origin_pub": origin_pub,
                 },
             })
-            print(f"    [成功抓取外刊] [{source_badge}] {orig_title[:52]} ({len(plain_text)} 字符)")
+            print(f"    [成功抓取专题外刊] [{source_badge}] {orig_title[:52]} ({len(plain_text)} 字符)")
 
     return articles, skipped_records

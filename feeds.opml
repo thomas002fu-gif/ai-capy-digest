@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <opml version="2.0">
   <head>
-    <title>AI Capy Digest · 严选输入源清单</title>
+    <title>外刊与深度阅读内参 · 输入源清单</title>
   </head>
   <body>
-    <outline text="01_心理科学与自我觉察" title="01_心理科学与自我觉察">
+    <outline text="01_心理科学与行为研究" title="01_心理科学与行为研究">
       <outline type="rss" text="Psyche by Aeon" title="Psyche" xmlUrl="https://psyche.co/feed.rss" htmlUrl="https://psyche.co" />
       <outline type="rss" text="Ness Labs" title="Ness Labs" xmlUrl="https://nesslabs.com/feed" htmlUrl="https://nesslabs.com" />
       <outline type="rss" text="Greater Good Magazine (UC Berkeley)" title="Greater Good Magazine" xmlUrl="https://greatergood.berkeley.edu/site/rss/articles" htmlUrl="https://greatergood.berkeley.edu" />
@@ -13,7 +13,7 @@
       <outline type="rss" text="Simply Psychology" title="Simply Psychology" xmlUrl="https://www.simplypsychology.org/feed" htmlUrl="https://www.simplypsychology.org" />
     </outline>
 
-    <outline text="02_职场校准与反好学生思维" title="02_职场校准与反好学生思维">
+    <outline text="02_现代职场与个人主体性" title="02_现代职场与个人主体性">
       <outline type="rss" text="Wes Kao's Newsletter" title="Wes Kao's Newsletter" xmlUrl="https://newsletter.weskao.com/feed" htmlUrl="https://newsletter.weskao.com" />
       <outline type="rss" text="Perspectives by Deb Liu" title="Perspectives by Deb Liu" xmlUrl="https://debliu.substack.com/feed" htmlUrl="https://debliu.substack.com" />
       <outline type="rss" text="The Looking Glass (Julie Zhuo)" title="The Looking Glass" xmlUrl="https://lg.substack.com/feed" htmlUrl="https://lg.substack.com" />
@@ -24,7 +24,7 @@
       <outline type="rss" text="Charter Works" title="Charter Works" xmlUrl="https://www.charterworks.com/feed/" htmlUrl="https://www.charterworks.com" />
     </outline>
 
-    <outline text="03_独立思考与跨学科心智" title="03_独立思考与跨学科心智">
+    <outline text="03_独立思考与跨学科长文" title="03_独立思考与跨学科长文">
       <outline type="rss" text="Ozan Varol" title="Ozan Varol" xmlUrl="https://ozanvarol.com/feed/" htmlUrl="https://ozanvarol.com" />
       <outline type="rss" text="Scott H. Young" title="Scott H. Young" xmlUrl="https://www.scotthyoung.com/blog/feed/" htmlUrl="https://www.scotthyoung.com/blog/" />
       <outline type="rss" text="Cal Newport" title="Cal Newport" xmlUrl="https://calnewport.com/feed/" htmlUrl="https://calnewport.com" />
@@ -34,11 +34,7 @@
       <outline type="rss" text="Aeon Essays" title="Aeon" xmlUrl="https://aeon.co/feed.rss" htmlUrl="https://aeon.co" />
     </outline>
 
-    <outline text="04_中文深度外刊串讲与播客清单" title="04_中文深度外刊串讲与播客清单">
-      <outline type="rss" text="TE Weekly (经济学人每周主线深度精读+地道表达)" title="TE Weekly · 经济学人精读" xmlUrl="https://blog.evanzhou.org/zh/feed.xml" htmlUrl="https://blog.evanzhou.org/zh/series/te-weekly" />
-      <outline type="rss" text="另辟西径" title="另辟西径" xmlUrl="https://feed.xyzfm.space/knk4lhd4duwr" htmlUrl="https://www.xiaoyuzhoufm.com" />
-      <outline type="rss" text="纵横四海" title="纵横四海" xmlUrl="https://www.ximalaya.com/album/67531569.xml" htmlUrl="https://www.ximalaya.com/album/67531569" />
-      <outline type="rss" text="枫言枫语" title="枫言枫语" xmlUrl="https://justinyan.me/feed" htmlUrl="https://justinyan.me" />
+    <outline text="04_中文科技与人文长文" title="04_中文科技与人文长文">
       <outline type="rss" text="阮一峰的网络日志" title="阮一峰的网络日志" xmlUrl="https://www.ruanyifeng.com/blog/atom.xml" htmlUrl="https://www.ruanyifeng.com/blog/" />
     </outline>
   </body>

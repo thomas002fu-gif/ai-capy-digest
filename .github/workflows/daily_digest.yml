@@ -1,4 +1,4 @@
-name: Daily AI Capy Reader Digest
+name: Personal Deep Reading Digest
 
 on:
   push:
@@ -7,10 +7,9 @@ on:
       - 'docs/**'
       - 'README.md'
   schedule:
-    # 每天北京时间 07:00 与 18:30 各自动运行一次（对应早晚通勤碎片阅读！）
-    - cron: '0 23 * * *'
-    - cron: '30 10 * * *'
-  workflow_dispatch: # 支持在 GitHub Actions 页面随时手动点按钮立即运行
+    # 隔日推送一次（每两天北京时间早 07:00 运行，对应 UTC 前一日 23:00），宁缺毋滥，拒绝噪音
+    - cron: '0 23 */2 * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -38,7 +37,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run AI Deep Reading & Build Capy RSS
+      - name: Run High-Signal Deep Reading & Build Capy RSS
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || '' }}
@@ -57,7 +56,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "没有新文章状态变更，无需提交。"
           else
-            git commit -m "chore(digest): sync Capy RSS, expression roundup & README archive [skip ci]"
+            git commit -m "chore(digest): update curated reading feed & archive [skip ci]"
             git push
           fi
 

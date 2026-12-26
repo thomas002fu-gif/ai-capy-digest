@@ -1,14 +1,13 @@
 """
-借鉴 evanbio/The_Economist (scripts/sync-issue-archive.mjs + Language Roundup) 的知识沉淀层：
-1. 维护跨周期持久化的可迁移英文表达库 (docs/expressions_vault.json)，不受 RSS 60 篇滚动窗口限制；
+知识沉淀与目录自动同步层（零第三方引用版）：
+1. 维护跨周期持久化的可迁移英文表达库 (docs/expressions_vault.json)；
 2. 输出带 schemaVersion 的静态数据接口 (docs/api/archive.json 与 docs/api/expressions.json)；
-3. 生成按『六大论证功能』组织并收录『把表达放回论证里』微论证范本的独立页面 (docs/expressions.html)；
-4. 幂等同步仓库首页 README.md 中的 <!-- BEGIN:latest-digest --> 与 <!-- BEGIN:digest-archive --> 归档目录表。
+3. 生成按『六大论证功能』组织并收录『把表达放回论证里』微论证段落的独立页面 (docs/expressions.html)；
+4. 幂等同步仓库首页 README.md 中的最新精选卡片与往期归档目录表。
 """
 from __future__ import annotations
 
 import html
-import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -80,7 +79,6 @@ def update_expression_vault(
         if pid:
             practice_map[pid] = old_pr
 
-    # 按时间正序吸收，让更新的精读覆盖同短语旧记录
     chronological = sorted(items, key=lambda x: float(x.get("published_ts") or 0))
     for item in chronological:
         if item.get("passthrough"):
@@ -169,7 +167,7 @@ def build_archive_api_payload(
             "date": iso_date,
             "type": itype,
             "source": it.get("source"),
-            "category": d.get("category") or ("原味专栏" if itype == "passthrough" else "精选"),
+            "category": d.get("category") or ("原文直达" if itype == "passthrough" else "精选"),
             "score": round(float(d.get("score", 0.0)), 1),
             "zhTitle": d.get("zh_title") or it.get("original_title"),
             "enSubtitle": d.get("en_subtitle") or (it.get("original_title") if itype != "passthrough" else ""),
@@ -193,7 +191,7 @@ def build_archive_api_payload(
 
 
 def build_expressions_html(vault: dict[str, Any], feed_title: str) -> str:
-    """生成 TE Weekly『Language Roundup』同款可迁移表达功能库页面。"""
+    """生成按论证功能组织的可迁移表达库页面。"""
     exprs: list[dict[str, Any]] = vault.get("expressions") or []
     practices: list[dict[str, Any]] = vault.get("practices") or []
     updated_str = vault.get("updatedAt") or ""
@@ -241,7 +239,7 @@ def build_expressions_html(vault: dict[str, Any], feed_title: str) -> str:
             <p class="zh">{ex_zh}</p>
           </blockquote>
           <p class="usage">{usage}</p>
-          <div class="emeta">{dt} · 选自 {src}《<a href="{art_link}" target="_blank" rel="noopener">{art_title}</a>》</div>
+          <div class="emeta">{dt} · 出处：{src}《<a href="{art_link}" target="_blank" rel="noopener">{art_title}</a>》</div>
         </article>
         """)
 
@@ -265,7 +263,7 @@ def build_expressions_html(vault: dict[str, Any], feed_title: str) -> str:
         </article>
         """)
 
-    expr_joined = "\n".join(expr_cards) or "<p>暂无收录的英文表达，等待首次云端精读运行。</p>"
+    expr_joined = "\n".join(expr_cards) or "<p>暂无收录的英文表达。</p>"
     practice_joined = "\n".join(practice_cards) or "<p>暂无微论证段落记录。</p>"
 
     return f"""<!doctype html>
@@ -308,11 +306,11 @@ def build_expressions_html(vault: dict[str, Any], feed_title: str) -> str:
 <body>
   <div class="wrap">
     <header>
-      <h1>可迁移表达功能库（Language Roundup）</h1>
-      <p class="desc">借鉴《TE Weekly》语言汇总方法：不按孤立词典释义堆砌，而按表达在论证中承担的六类功能归档。所有例句均为脱敏新写，便于直接迁移到写作与讨论中。<br/><small>最近同步：{_esc(updated_str)} · 累计沉淀 {len(exprs)} 条表达、{len(practices)} 段微论证实战</small></p>
+      <h1>可迁移表达功能库</h1>
+      <p class="desc">按英文表达在议论与分析中承担的六类功能分类归档。例句均为独立编写的通用语境句，便于直接迁移至日常写作与表达。<br/><small>最近同步：{_esc(updated_str)} · 累计沉淀 {len(exprs)} 条表达、{len(practices)} 段微论证练习</small></p>
       <div class="nav-row">
         <a class="nav-link" href="./index.html">← 返回精读主页</a>
-        <a class="nav-link" href="#practices">跳转『把表达放回论证里』实战库</a>
+        <a class="nav-link" href="#practices">跳转『把表达放回论证里』段落库</a>
         <a class="nav-link" href="./feed.xml">RSS 订阅 (feed.xml)</a>
       </div>
       <input class="search-box" id="q" type="search" placeholder="搜索英文短语、论证功能、中文释义或例句…" oninput="applyFilter()" />
@@ -323,7 +321,7 @@ def build_expressions_html(vault: dict[str, Any], feed_title: str) -> str:
       {expr_joined}
     </section>
 
-    <h2 class="sec-title" id="practices">把表达放回论证里 · 近期微论证段落库</h2>
+    <h2 class="sec-title" id="practices">把表达放回论证里 · 微论证段落库</h2>
     <section>
       {practice_joined}
     </section>
@@ -363,7 +361,7 @@ def sync_readme_archive(
     readme_path: Path,
     archive_payload: dict[str, Any],
 ) -> bool:
-    """幂等刷新 README.md 的最新一期导览块与往期归档目录表（借鉴 sync-issue-archive.mjs）。"""
+    """幂等刷新 README.md 的最新精选导览块与往期归档目录表。"""
     if not readme_path.exists():
         return False
 
@@ -374,14 +372,13 @@ def sync_readme_archive(
     total_exprs = int(archive_payload.get("totalExpressions") or 0)
     today_cn = datetime.now(timezone.utc).strftime("%Y 年 %m 月 %d 日")
 
-    # 1. 构造顶部最新导览块
     featured = next((x for x in items if x.get("type") == "synthesis"), items[0] if items else None)
     if featured:
         f_title = featured.get("zhTitle") or ""
         f_en = f" (*{featured['enSubtitle']}*)" if featured.get("type") == "synthesis" and featured.get("enSubtitle") else ""
-        f_link = featured.get("portalAnchor") if featured.get("type") == "synthesis" else (featured.get("link") or site_url)
+        f_link = featured.get("portalAnchor") or site_url
         f_summary = featured.get("summary") or ""
-        f_label = "最新跨刊主线综述" if featured.get("type") == "synthesis" else f"最新精读（{featured.get('source','')}）"
+        f_label = "最新跨篇主线" if featured.get("type") == "synthesis" else f"最新精选（{featured.get('source','')}）"
         latest_md = "\n".join([
             "> [!NOTE]",
             f"> **{f_label}：** [{_esc_md_cell(f_title)}]({f_link}){f_en}",
@@ -398,7 +395,6 @@ def sync_readme_archive(
             f"> **状态：** 等待云端首次生成归档。",
         ])
 
-    # 2. 构造按年份分组的往期归档表
     by_year: dict[str, list[dict[str, Any]]] = {}
     for it in items:
         d_str = str(it.get("date") or "")
@@ -410,23 +406,23 @@ def sync_readme_archive(
         rows = [
             f"### {year}",
             "",
-            "| 日期 | 栏目 / 来源 | 命题标题 | 分类 · 评分 | 表达 |",
+            "| 日期 | 来源 | 命题标题 | 分类 · 评分 | 表达 |",
             "| --- | --- | --- | --- | ---: |",
         ]
-        for it in by_year[year][:45]:
+        for it in by_year[year][:35]:
             d_str = str(it.get("date") or "")
             mm_dd = d_str[5:] if len(d_str) >= 10 else d_str
             itype = it.get("type")
             title_cell = _esc_md_cell(it.get("zhTitle") or "")
             if itype == "synthesis":
-                src_cell = "**跨刊主线**"
+                src_cell = "**跨篇主线**"
                 link_target = it.get("portalAnchor") or site_url
                 title_md = f"[**{title_cell}**]({link_target})"
-                cat_cell = "跨刊合参"
+                cat_cell = "跨篇合参"
             elif itype == "passthrough":
-                src_cell = "TE Weekly"
+                src_cell = _esc_md_cell(it.get("source") or "原文")
                 title_md = f"[{title_cell}]({it.get('link')})"
-                cat_cell = "原味直达"
+                cat_cell = "原文直达"
             else:
                 src_cell = _esc_md_cell(it.get("source") or "")
                 portal_link = it.get("portalAnchor") or site_url
