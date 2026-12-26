@@ -1,87 +1,96 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>另辟西径同频 · AI 外刊深度精读内参（含重点双语对照）</title>
+    <title>另辟西径同频 · 外刊深度精读内参</title>
     <link>https://thomas002fu-gif.github.io/ai-capy-digest</link>
-    <description>每日自动抓取严选心理科学、反好学生思维、高主体性职场、独立思考与 TE Weekly 经济学人串讲，AI 先过滤噪音并生成中文精读卡 + 重点段落中英双语对照，下方直附纯净原文，专为 Capy Reader 定制。</description>
+    <description>每日自动抓取严选心理科学、现代职场、独立思考外刊（由 DeepSeek 生成清澈书面语导读与重点段落双语精读），并原味直达 TE Weekly 经济学人周度精读全文。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 26 Dec 2026 00:11:47 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:49:11 +0000</lastBuildDate>
     <atom:link href="https://thomas002fu-gif.github.io/ai-capy-digest/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>【⭐8.8｜心理与情绪 | 生活怎么过】减肥针能管住体重，但管不住你（Brainz Magazine）</title>
+      <title>【⭐8.2｜心理与自我】租来的控制力与停药之后（Brainz Magazine）</title>
       <link>https://www.brainzmagazine.com/post/control-you-rent-isn-t-control-you-own-and-what-happens-when-the-weight-loss-jab-stops</link>
       <guid isPermaLink="false">ai-capy-38c7a22ed8b3cb54</guid>
       <pubDate>Sat, 26 Dec 2026 00:00:08 +0000</pubDate>
-      <category>心理与情绪 | 生活怎么过</category>
-      <description><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐⭐⭐ <strong>8.8/10</strong> ｜ 📂 心理与情绪 | 生活怎么过 ｜ ⏱️ 原文约 5 分钟 ｜ 📰 <em>Brainz Magazine</em></p>
-<blockquote><p><strong>💬 这篇在聊啥：</strong>现在打减肥针的人越来越多，但很少有人想过停药后会怎么样。文章指出，靠药物帮你管住嘴只是“租来的控制权”，药一停生活马上打回原形。真正的控制力得从脑袋入手，把饮食背后的心理心瘾和生活习惯理顺，这才是你自个儿真正能攥在手里的本事。</p></blockquote>
-<h3>📌 三个最值得看的点</h3><ul>
-<li><strong>减肥针管得了一时，管不了一世：</strong>临床试验早就证明了，不管用的是哪种热门减肥药，只要一停药，体重呼呼往回涨，血压血糖也跟着反弹。药能帮你把脑子里的“想吃信号”关掉，但它改不掉你生活里的老习惯和压力情绪。药停了，租来的控制权也就到期了。</li>
-<li><strong>租来的控制权 vs 自个儿的控制权：</strong>靠外力（比如药物或极端节食）压住食欲，就像租房子，看着是你在住，其实房东随时能收回。真正的控制权得从里往外长——你得搞清楚自己每天晚上非得吃块饼干到底是为了解馋、解压还是找安全感。把这个心结解开，这本事才真正长在你身上。</li>
-<li><strong>把脑子放第一位，盘子放第二位：</strong>大多数减肥方法一上来就折腾吃什么，结果总失败。作者建议换个顺序：先找规律，看看自己在什么情况下会暴饮暴食；再找出食物对你来说究竟在顶什么包（是当安慰剂还是当解压阀）；最后慢慢练出新反应。把头脑理顺了，饮食和运动自然能坚持下来。</li>
+      <category>心理与自我</category>
+      <description><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐⭐ <strong>8.2/10</strong> ｜ 📂 心理与自我 ｜ ⏱️ 原文约 5 分钟 ｜ 📰 <em>Brainz Magazine</em></p>
+<blockquote><p><strong>📌 核心论点：</strong>文章借减肥针停药后体重反弹的临床数据，提出“租来的控制力”与“自己拥有的控制力”之别：药物能暂时压住食欲，却无法改变行为模式与心理诱因；真正的控制力需从认知与习惯内部重建。</p></blockquote>
+<h3>🧭 论证脉络与看点</h3><ul>
+<li><strong>停药即反弹的临床证据：</strong>STEP 1 延伸试验显示，停用司美格鲁肽一年内体重反弹约三分之二，血压、血糖与胆固醇的改善也回落至起点；SURMOUNT-4 中改用安慰剂者一年内体重回升 14%。研究者结论是需持续用药才能维持效果，说明控制力只是“租来的”。</li>
+<li><strong>租用与拥有的本质区别：</strong>租来的控制力靠外部因素压住冲动，食物杂念减弱、食量缩小，但压力、晚间奖励与“周一重新开始”的自我叙事原封未动，停止“付租”便悉数回归；自己拥有的控制力则来自理解触发点、识别食物承担的心理功能，并通过反复练习形成自动化的新反应。</li>
+<li><strong>从“头”开始的行为重建路径：</strong>作者反对从餐盘入手，主张先找出反复重启的模式并命名，再理解食物在填补何种需求（安慰、奖励、喘息、掌控感），随后练习新反应直至自动化，最后才调整饮食与运动。药物可以是短期桥梁，但若没有退出策略与同步的行为建设，就只是永无止境的租金。</li>
 </ul>
-<h3>📖 重点段落双语对照</h3>
-<p><strong>1. 【租来的控制权】</strong></p>
+<h3>📖 重点段落双语精读</h3>
+<p><strong>1. 【租来的控制力】</strong></p>
 <blockquote><p>Rented control is when something outside you quietens the urge. The food noise drops, the portions shrink, and it feels like you’ve finally cracked it. But nothing about why you ate that way has changed. The stress, the evening reward, the “I’ll start again Monday” story are all still there, just turned down. Stop paying the rent and they come straight back.</p></blockquote>
-<p><strong>译：</strong>所谓“租来的控制权”，就是靠外在的东西把你想吃的念头给压下去。这时候脑子不叫了，饭量也小了，你会觉得“我终于把减肥这事儿拿下了”。但实际上，你为啥暴饮暴食的根本原因一点没变。压力、晚上犒劳自己的夜宵、每次发誓“周一重新开始”的老剧本全都在，只不过被声音调小了而已。只要你不再交租子，这些老毛病马上卷土重来。</p>
-<p><em>🔑 点拨：顺手学个地道表达：“Food noise”这个词在讲饮食心理时很常见，字面是食物的噪音，其实就是指脑子里那种挥之不去、老琢磨着吃什么的强迫性念头。</em></p>
-<p><strong>2. 【真正的掌控感】</strong></p>
+<p><strong>译文：</strong>所谓“租来的控制力”，是指借助外力暂时压住内心的冲动：脑海中关于食物的杂念消停了，食量随之缩小，让人误以为自己终于攻克了难题。然而，当初那样进食的深层原因分毫未变。压力、晚间的那份犒赏、“周一重新开始”的自我叙事，全都还在，只是音量被调低了。一旦停止“付租”，它们便原样返回。</p>
+<p><em>💡 表达与句法：“cracked it”是地道口语，意为“终于搞定”，此处用“攻克了难题”既保留轻松感又不失书面分寸；“turned down”以音量作喻，与“food noise”形成呼应，译文用“音量被调低”保留这一听觉隐喻。</em></p>
+<p><strong>2. 【拥有的控制力】</strong></p>
 <blockquote><p>Owned control is built from the inside. You understand your triggers. You know what the 9 pm biscuit is really doing for you. You have new responses that have been practised until they’re automatic. Nobody can take that away, because it doesn’t live in a pen. It lives in you.</p></blockquote>
-<p><strong>译：</strong>而“你自个儿的控制权”是打心眼儿里长出来的。你清楚自己的敏感点在哪，也知道晚上九点非得吃块饼干究竟是在满足什么情绪。你练出了新的应对招式，直到它们变成身体的本能。这本事谁也拿不走，因为它不在药瓶子里，它就在你自个儿身上。</p>
-<p><em>🔑 点拨：顺手学个地道表达：“Trigger”在这里不是扳机，而是指让你情绪失控或忍不住想吃东西的“导火索”或“诱因”。</em></p>
-<p><strong>3. 【不一样的解题思路】</strong></p>
-<blockquote><p>Most diets start with your plate. They fix the last link in the chain first, which is why they don’t last. I work the other way round: head first, then your plate.</p></blockquote>
-<p><strong>译：</strong>绝大多数减肥法一上来就盯着你的餐盘。它们先去改链条上的最后一步，难怪最后都坚持不下去。我的做法正好相反：先搞定脑子，再去管你的盘子。</p>
-<p><em>🔑 点拨：顺手学个地道表达：“Head first”意思是不假思索、一头扎进去，这里被作者反过来用，指先把心理和脑子（head）理顺，而不是直接从行动（plate）下手。</em></p>
-<p><strong>✨ 原文金句：</strong><em>“Relying on a drug to be in control is being out of control.” —— 靠吃药来维持自控，本质上其实是失控的。</em></p>
-<p><strong>🌱 今天就能试的小事：</strong>今天吃零食或夜宵前停三秒，别急着自责，在心里问一句：“我这会儿到底是饿了，还是今天过得太累，想找个东西安抚一下自己？”</p>
-<p><strong>👀 要不要往下读原文：</strong>大实话省时建议：如果你正在考虑要不要打减肥针，或者用过减肥药但一停药就反弹正苦恼，建议仔细读读原文；如果只是想知道“外力减肥靠不靠谱”，看完上面的大白话就足够啦。</p>
+<p><strong>译文：</strong>自己拥有的控制力则从内部建立。你了解自己的触发点，明白晚上九点那块饼干究竟在替你承担什么。你拥有经过反复练习、已近乎自动的新反应。没有人能把它拿走，因为它不寄居在一支注射笔里，而是长在你身上。</p>
+<p><em>💡 表达与句法：“what the 9 pm biscuit is really doing for you”以具体物件追问心理功能，译文用“替你承担什么”保留这一追问的力度；“doesn’t live in a pen. It lives in you”是简洁的对仗，译文以“不寄居……而是长在……”保留对比节奏。</em></p>
+<p><strong>3. 【药物作为桥梁】</strong></p>
+<blockquote><p>For some people, a small dose for a short, planned period, agreed with their doctor, can be a sensible bridge. It can quieten things down enough to do the real work. Used that way, alongside changing your habits, it’s closer to taking back control than handing it over. The difference is the plan. A jab with an exit strategy, where you’re building owned control the whole time, is a tool. A jab as the whole strategy is rent, and rent never stops being due.</p></blockquote>
+<p><strong>译文：</strong>对某些人而言，在医生同意下短期、有计划地使用小剂量，可以是一座合理的桥梁。它足以让内心的喧嚣暂时平息，从而腾出空间去做真正的工作。若以这种方式使用，并同步改变习惯，它就更接近收回控制权，而非交出控制权。差别在于计划。有退出策略、且全程都在建设“自己拥有的控制力”的注射，是工具；把注射当作全部策略，则是租金——而租金永远有到期之日。</p>
+<p><em>💡 表达与句法：“bridge”与“tool/rent”构成一组递进隐喻，译文保留“桥梁”“工具”“租金”的意象链；“rent never stops being due”中“due”兼有“到期”与“应缴”之意，译文“永远有到期之日”兼顾两层含义。</em></p>
+<p><strong>4. 【先从头开始】</strong></p>
+<blockquote><p>Most diets start with your plate. They fix the last link in the chain first, which is why they don’t last. I work the other way round: head first, then your plate. Find the pattern. Most people who keep restarting aren’t lazy or weak. They’re stuck in a pattern: the all-or-nothing week, the weekend undo, the deal you make with yourself at 4 pm. Name it and it loses half its power.</p></blockquote>
+<p><strong>译文：</strong>多数节食方案从餐盘入手，先修理链条的最后一环，这正是它们难以持久的原因。我的做法相反：先从头开始，再谈餐盘。找出模式。反复重启的人大多既不懒惰也不软弱，他们只是困在某种模式里：全有或全无的一周、周末的“前功尽弃”、下午四点与自己达成的交易。一旦为它命名，它的威力便减去一半。</p>
+<p><em>💡 表达与句法：“fix the last link in the chain first”以链条比喻因果次序，译文保留“最后一环”；“the deal you make with yourself at 4 pm”是极生动的自我谈判场景，译文用“与自己达成的交易”保留其契约隐喻。</em></p>
+<p><strong>✨ 原文金句：</strong><em>“Relying on a drug to be in control is being out of control.” —— 依赖药物来获得控制，本身就是失控。</em></p>
+<p><strong>🔍 延伸启发：</strong>不妨自问：在试图改变某个长期习惯时，我是在租用外部约束（打卡、监督、短期激励），还是在建设一套停药后仍能运转的内在反应？若答案是前者，下一步该补上哪一块“自己拥有的控制力”？</p>
+<p><strong>🎯 阅读建议：</strong>全文约五分钟，结构清晰：先以两项临床试验数据立论，再区分“租用”与“拥有”的控制力，最后给出四步行为重建路径。最值得细读的是“租来的控制力”与“拥有的控制力”两段对比，以及“先从头开始”一节的具体方法。</p>
 <hr/>
 <p><em>👇 以下为完整原文正文：《Control You Rent Isn’t Control You Own and What Happens When the Weight Loss Jab Stops》（<a href="https://www.brainzmagazine.com/post/control-you-rent-isn-t-control-you-own-and-what-happens-when-the-weight-loss-jab-stops">直达原网页</a>）</em></p>
 <p><strong>Written by </strong><a href="https://www.brainzmagazine.com/executive-contributor/darren-tebbenham"><strong>Darren Tebbenham, Metabolic &amp; Mental Health Expert</strong></a></p><p>Darren Tebbenham is a metabolic and mental health expert known for the idea that metabolic health is mental health. A former university lecturer in exercise psychology, he co-founded Gloo Fitness, authored two books, has trained more than 3,000 health professionals from 30+ countries &amp; now speaks to organisations on energy, wellbeing &amp; performance.</p> <a href="https://www.brainzmagazine.com/executive-contributor/darren-tebbenham"><img alt="Executive Contributor Darren Tebbenham Brainz Magazine" src="https://www.brainzmagazine.com/_media/194202_d61074bf427e424c993d38aabf713f6e~mv2.png/v1/fill/w_49,h_6,al_c,q_85,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/194202_d61074bf427e424c993d38aabf713f6e~mv2.png"/></a><p><strong>Weight loss jabs can change the number on the scale. They can’t change who’s in charge. Behaviour change scientist Darren Tebbenham on the question almost nobody is asking. He explores what happens when weight loss medication stops, the distinction between rented and owned control, and the role of behavioural change in sustainable weight management.</strong></p><br/><img alt="Close-up of a person holding a key necklace; ad text reads Weight loss jabs: Control your rent isn't control you own." src="https://www.brainzmagazine.com/_media/194202_517a041114c840489ea6cef330065450~mv2.jpg/v1/fill/w_147,h_77,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/194202_517a041114c840489ea6cef330065450~mv2.jpg"/><br/><h2>The question nobody asks</h2><br/><p>I watched The Ozempic Effect and one thought stayed with me long after it finished. Everyone was asking how much weight the jab takes off. Almost nobody was asking what happens to the person when it stops.</p><br/><p>Let me say this first, and clearly: I don’t judge anyone who has used a weight loss jab. Many of the women I work with have tried everything, for years. When something finally makes the noise in your head go quiet, of course you want it.</p><br/><p>But after years in behaviour change, as a university lecturer, as a trainer of more than 3,000 coaches in over 30 countries, and in my own studio, I believe we are making a mistake as a nation. We are treating a problem of feeling out of control with a drug that does the controlling for you.</p><br/><p>Relying on a drug to be in control is being out of control.</p><br/><h2>What happens when the jab stops</h2><br/><p>The research on this is clear, and it comes from the drug trials themselves.</p><br/><p>In the <a href="https://pubmed.ncbi.nlm.nih.gov/35441470/">STEP 1 trial extension</a>, people who stopped semaglutide (the drug in Wegovy and Ozempic) regained two-thirds of the weight they had lost within a year. The improvements in blood pressure, blood sugar and cholesterol drifted back towards where they started.</p><br/><p>In <a href="https://jamanetwork.com/journals/jama/fullarticle/2812936">SURMOUNT-4</a>, people who switched from tirzepatide (the drug in Mounjaro) to a placebo regained 14% of their body weight over the following year. Those who stayed on it kept losing.</p><br/><p>The researchers’ own conclusion is that ongoing treatment is needed to hold the results. In other words, the control was never yours. It was on loan.</p><br/><h2>Rented control vs. Owned control</h2><br/><p>Here’s the distinction I keep coming back to.</p><br/><p>Rented control is when something outside you quietens the urge. The food noise drops, the portions shrink, and it feels like you’ve finally cracked it. But nothing about why you ate that way has changed. The stress, the evening reward, the “I’ll start again Monday” story are all still there, just turned down. Stop paying the rent and they come straight back.</p><br/><p>Owned control is built from the inside. You understand your triggers. You know what the 9 pm biscuit is really doing for you. You have new responses that have been practised until they’re automatic. Nobody can take that away, because it doesn’t live in a pen. It lives in you.</p><br/><p>The jab changes your appetite. It doesn’t change your habits, your patterns or the story you tell yourself about food. That’s why the weight comes back. It’s why so many of the women I meet feel worse the second time round: now it feels like proof that they can’t do it without help.</p><br/><p>They can. They were just never shown how.</p><br/><h2>Where a jab can make sense</h2><br/><p>I’m not anti-medicine, and this isn’t black and white.</p><br/><p>For some people, a small dose for a short, planned period, agreed with their doctor, can be a sensible bridge. It can quieten things down enough to do the real work. Used that way, alongside changing your habits, it’s closer to taking back control than handing it over.</p><br/><p>The difference is the plan. A jab with an exit strategy, where you’re building owned control the whole time, is a tool. A jab as the whole strategy is rent, and rent never stops being due.</p><br/><p>If you’re on one now, or thinking about coming off, please don’t change anything without speaking to your GP or prescriber. My point isn’t about the medicine. It’s about what you build while you’re taking it.</p><br/><h2>Head first: How you build control you own</h2><br/><p>Most diets start with your plate. They fix the last link in the chain first, which is why they don’t last. I work the other way round: head first, then your plate.</p><br/><ol><li><p>Find the pattern. Most people who keep restarting aren’t lazy or weak. They’re stuck in a pattern: the all-or-nothing week, the weekend undo, the deal you make with yourself at 4 pm. Name it and it loses half its power.</p></li><li><p>Understand what the food is doing for you. Comfort, reward, a break, a bit of control in a day with none. Until you meet that need another way, willpower is just a countdown.</p></li><li><p>Practise new responses until they’re automatic. This is the part a jab can’t do for you. Every time you choose differently, you’re not just skipping a snack. You’re rewiring the habit, and becoming someone who doesn’t need the old one.</p></li><li><p>Then speed up fat burning, and protect your muscle. Once your head is on side, the food and movement changes stick, because they’re no longer a fight.</p></li></ol><br/><p>That’s control you own. It doesn’t run out when the prescription does, and it doesn’t need a refill.</p><br/><h2>A better question</h2><br/><p>So here’s the question I’d love more people to ask, whether they’re on a jab, thinking about one, or holding out against one: Not “how much can I lose?” but “who’s in control when I do?”</p><br/><p>If the honest answer is “the pen”, that’s not a failure. It’s a starting point. The weight was never really the problem. The control was. Control is something you can learn.</p><br/><p>If this resonates, I’ve set out what I believe about weight loss, jabs and taking back control <a href="https://www.dt.coach/what-i-believe/">here</a>.</p><br/><p><strong>Visit my </strong><a href="https://www.dt.coach"><strong>website</strong></a><strong> for more info!</strong></p><p><strong>Read more from </strong><a href="https://www.brainzmagazine.com/executive-contributor/darren-tebbenham"><strong>Darren Tebbenham</strong></a></p> <p><strong>Darren Tebbenham, </strong><strong>Metabolic &amp; Mental Health Expert</strong></p><p>Darren Tebbenham is a leader in metabolic and mental health, behaviour change, and human performance. A former university lecturer in sport and exercise psychology, he grew frustrated that knowing what to do rarely helped people actually do it, so he left the lecture hall to build methods that change behaviour from the inside out. He has since dedicated his career to helping people and organisations transform their health, energy and performance, having trained over 3,000 professionals across 30+ countries and co-founded Gloo Fitness. His mission is simple: metabolic health is mental health. Body and mind are inextricably linked, and both perform at their best only when we treat them as one.</p>]]></description>
-      <content:encoded><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐⭐⭐ <strong>8.8/10</strong> ｜ 📂 心理与情绪 | 生活怎么过 ｜ ⏱️ 原文约 5 分钟 ｜ 📰 <em>Brainz Magazine</em></p>
-<blockquote><p><strong>💬 这篇在聊啥：</strong>现在打减肥针的人越来越多，但很少有人想过停药后会怎么样。文章指出，靠药物帮你管住嘴只是“租来的控制权”，药一停生活马上打回原形。真正的控制力得从脑袋入手，把饮食背后的心理心瘾和生活习惯理顺，这才是你自个儿真正能攥在手里的本事。</p></blockquote>
-<h3>📌 三个最值得看的点</h3><ul>
-<li><strong>减肥针管得了一时，管不了一世：</strong>临床试验早就证明了，不管用的是哪种热门减肥药，只要一停药，体重呼呼往回涨，血压血糖也跟着反弹。药能帮你把脑子里的“想吃信号”关掉，但它改不掉你生活里的老习惯和压力情绪。药停了，租来的控制权也就到期了。</li>
-<li><strong>租来的控制权 vs 自个儿的控制权：</strong>靠外力（比如药物或极端节食）压住食欲，就像租房子，看着是你在住，其实房东随时能收回。真正的控制权得从里往外长——你得搞清楚自己每天晚上非得吃块饼干到底是为了解馋、解压还是找安全感。把这个心结解开，这本事才真正长在你身上。</li>
-<li><strong>把脑子放第一位，盘子放第二位：</strong>大多数减肥方法一上来就折腾吃什么，结果总失败。作者建议换个顺序：先找规律，看看自己在什么情况下会暴饮暴食；再找出食物对你来说究竟在顶什么包（是当安慰剂还是当解压阀）；最后慢慢练出新反应。把头脑理顺了，饮食和运动自然能坚持下来。</li>
+      <content:encoded><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐⭐ <strong>8.2/10</strong> ｜ 📂 心理与自我 ｜ ⏱️ 原文约 5 分钟 ｜ 📰 <em>Brainz Magazine</em></p>
+<blockquote><p><strong>📌 核心论点：</strong>文章借减肥针停药后体重反弹的临床数据，提出“租来的控制力”与“自己拥有的控制力”之别：药物能暂时压住食欲，却无法改变行为模式与心理诱因；真正的控制力需从认知与习惯内部重建。</p></blockquote>
+<h3>🧭 论证脉络与看点</h3><ul>
+<li><strong>停药即反弹的临床证据：</strong>STEP 1 延伸试验显示，停用司美格鲁肽一年内体重反弹约三分之二，血压、血糖与胆固醇的改善也回落至起点；SURMOUNT-4 中改用安慰剂者一年内体重回升 14%。研究者结论是需持续用药才能维持效果，说明控制力只是“租来的”。</li>
+<li><strong>租用与拥有的本质区别：</strong>租来的控制力靠外部因素压住冲动，食物杂念减弱、食量缩小，但压力、晚间奖励与“周一重新开始”的自我叙事原封未动，停止“付租”便悉数回归；自己拥有的控制力则来自理解触发点、识别食物承担的心理功能，并通过反复练习形成自动化的新反应。</li>
+<li><strong>从“头”开始的行为重建路径：</strong>作者反对从餐盘入手，主张先找出反复重启的模式并命名，再理解食物在填补何种需求（安慰、奖励、喘息、掌控感），随后练习新反应直至自动化，最后才调整饮食与运动。药物可以是短期桥梁，但若没有退出策略与同步的行为建设，就只是永无止境的租金。</li>
 </ul>
-<h3>📖 重点段落双语对照</h3>
-<p><strong>1. 【租来的控制权】</strong></p>
+<h3>📖 重点段落双语精读</h3>
+<p><strong>1. 【租来的控制力】</strong></p>
 <blockquote><p>Rented control is when something outside you quietens the urge. The food noise drops, the portions shrink, and it feels like you’ve finally cracked it. But nothing about why you ate that way has changed. The stress, the evening reward, the “I’ll start again Monday” story are all still there, just turned down. Stop paying the rent and they come straight back.</p></blockquote>
-<p><strong>译：</strong>所谓“租来的控制权”，就是靠外在的东西把你想吃的念头给压下去。这时候脑子不叫了，饭量也小了，你会觉得“我终于把减肥这事儿拿下了”。但实际上，你为啥暴饮暴食的根本原因一点没变。压力、晚上犒劳自己的夜宵、每次发誓“周一重新开始”的老剧本全都在，只不过被声音调小了而已。只要你不再交租子，这些老毛病马上卷土重来。</p>
-<p><em>🔑 点拨：顺手学个地道表达：“Food noise”这个词在讲饮食心理时很常见，字面是食物的噪音，其实就是指脑子里那种挥之不去、老琢磨着吃什么的强迫性念头。</em></p>
-<p><strong>2. 【真正的掌控感】</strong></p>
+<p><strong>译文：</strong>所谓“租来的控制力”，是指借助外力暂时压住内心的冲动：脑海中关于食物的杂念消停了，食量随之缩小，让人误以为自己终于攻克了难题。然而，当初那样进食的深层原因分毫未变。压力、晚间的那份犒赏、“周一重新开始”的自我叙事，全都还在，只是音量被调低了。一旦停止“付租”，它们便原样返回。</p>
+<p><em>💡 表达与句法：“cracked it”是地道口语，意为“终于搞定”，此处用“攻克了难题”既保留轻松感又不失书面分寸；“turned down”以音量作喻，与“food noise”形成呼应，译文用“音量被调低”保留这一听觉隐喻。</em></p>
+<p><strong>2. 【拥有的控制力】</strong></p>
 <blockquote><p>Owned control is built from the inside. You understand your triggers. You know what the 9 pm biscuit is really doing for you. You have new responses that have been practised until they’re automatic. Nobody can take that away, because it doesn’t live in a pen. It lives in you.</p></blockquote>
-<p><strong>译：</strong>而“你自个儿的控制权”是打心眼儿里长出来的。你清楚自己的敏感点在哪，也知道晚上九点非得吃块饼干究竟是在满足什么情绪。你练出了新的应对招式，直到它们变成身体的本能。这本事谁也拿不走，因为它不在药瓶子里，它就在你自个儿身上。</p>
-<p><em>🔑 点拨：顺手学个地道表达：“Trigger”在这里不是扳机，而是指让你情绪失控或忍不住想吃东西的“导火索”或“诱因”。</em></p>
-<p><strong>3. 【不一样的解题思路】</strong></p>
-<blockquote><p>Most diets start with your plate. They fix the last link in the chain first, which is why they don’t last. I work the other way round: head first, then your plate.</p></blockquote>
-<p><strong>译：</strong>绝大多数减肥法一上来就盯着你的餐盘。它们先去改链条上的最后一步，难怪最后都坚持不下去。我的做法正好相反：先搞定脑子，再去管你的盘子。</p>
-<p><em>🔑 点拨：顺手学个地道表达：“Head first”意思是不假思索、一头扎进去，这里被作者反过来用，指先把心理和脑子（head）理顺，而不是直接从行动（plate）下手。</em></p>
-<p><strong>✨ 原文金句：</strong><em>“Relying on a drug to be in control is being out of control.” —— 靠吃药来维持自控，本质上其实是失控的。</em></p>
-<p><strong>🌱 今天就能试的小事：</strong>今天吃零食或夜宵前停三秒，别急着自责，在心里问一句：“我这会儿到底是饿了，还是今天过得太累，想找个东西安抚一下自己？”</p>
-<p><strong>👀 要不要往下读原文：</strong>大实话省时建议：如果你正在考虑要不要打减肥针，或者用过减肥药但一停药就反弹正苦恼，建议仔细读读原文；如果只是想知道“外力减肥靠不靠谱”，看完上面的大白话就足够啦。</p>
+<p><strong>译文：</strong>自己拥有的控制力则从内部建立。你了解自己的触发点，明白晚上九点那块饼干究竟在替你承担什么。你拥有经过反复练习、已近乎自动的新反应。没有人能把它拿走，因为它不寄居在一支注射笔里，而是长在你身上。</p>
+<p><em>💡 表达与句法：“what the 9 pm biscuit is really doing for you”以具体物件追问心理功能，译文用“替你承担什么”保留这一追问的力度；“doesn’t live in a pen. It lives in you”是简洁的对仗，译文以“不寄居……而是长在……”保留对比节奏。</em></p>
+<p><strong>3. 【药物作为桥梁】</strong></p>
+<blockquote><p>For some people, a small dose for a short, planned period, agreed with their doctor, can be a sensible bridge. It can quieten things down enough to do the real work. Used that way, alongside changing your habits, it’s closer to taking back control than handing it over. The difference is the plan. A jab with an exit strategy, where you’re building owned control the whole time, is a tool. A jab as the whole strategy is rent, and rent never stops being due.</p></blockquote>
+<p><strong>译文：</strong>对某些人而言，在医生同意下短期、有计划地使用小剂量，可以是一座合理的桥梁。它足以让内心的喧嚣暂时平息，从而腾出空间去做真正的工作。若以这种方式使用，并同步改变习惯，它就更接近收回控制权，而非交出控制权。差别在于计划。有退出策略、且全程都在建设“自己拥有的控制力”的注射，是工具；把注射当作全部策略，则是租金——而租金永远有到期之日。</p>
+<p><em>💡 表达与句法：“bridge”与“tool/rent”构成一组递进隐喻，译文保留“桥梁”“工具”“租金”的意象链；“rent never stops being due”中“due”兼有“到期”与“应缴”之意，译文“永远有到期之日”兼顾两层含义。</em></p>
+<p><strong>4. 【先从头开始】</strong></p>
+<blockquote><p>Most diets start with your plate. They fix the last link in the chain first, which is why they don’t last. I work the other way round: head first, then your plate. Find the pattern. Most people who keep restarting aren’t lazy or weak. They’re stuck in a pattern: the all-or-nothing week, the weekend undo, the deal you make with yourself at 4 pm. Name it and it loses half its power.</p></blockquote>
+<p><strong>译文：</strong>多数节食方案从餐盘入手，先修理链条的最后一环，这正是它们难以持久的原因。我的做法相反：先从头开始，再谈餐盘。找出模式。反复重启的人大多既不懒惰也不软弱，他们只是困在某种模式里：全有或全无的一周、周末的“前功尽弃”、下午四点与自己达成的交易。一旦为它命名，它的威力便减去一半。</p>
+<p><em>💡 表达与句法：“fix the last link in the chain first”以链条比喻因果次序，译文保留“最后一环”；“the deal you make with yourself at 4 pm”是极生动的自我谈判场景，译文用“与自己达成的交易”保留其契约隐喻。</em></p>
+<p><strong>✨ 原文金句：</strong><em>“Relying on a drug to be in control is being out of control.” —— 依赖药物来获得控制，本身就是失控。</em></p>
+<p><strong>🔍 延伸启发：</strong>不妨自问：在试图改变某个长期习惯时，我是在租用外部约束（打卡、监督、短期激励），还是在建设一套停药后仍能运转的内在反应？若答案是前者，下一步该补上哪一块“自己拥有的控制力”？</p>
+<p><strong>🎯 阅读建议：</strong>全文约五分钟，结构清晰：先以两项临床试验数据立论，再区分“租用”与“拥有”的控制力，最后给出四步行为重建路径。最值得细读的是“租来的控制力”与“拥有的控制力”两段对比，以及“先从头开始”一节的具体方法。</p>
 <hr/>
 <p><em>👇 以下为完整原文正文：《Control You Rent Isn’t Control You Own and What Happens When the Weight Loss Jab Stops》（<a href="https://www.brainzmagazine.com/post/control-you-rent-isn-t-control-you-own-and-what-happens-when-the-weight-loss-jab-stops">直达原网页</a>）</em></p>
 <p><strong>Written by </strong><a href="https://www.brainzmagazine.com/executive-contributor/darren-tebbenham"><strong>Darren Tebbenham, Metabolic &amp; Mental Health Expert</strong></a></p><p>Darren Tebbenham is a metabolic and mental health expert known for the idea that metabolic health is mental health. A former university lecturer in exercise psychology, he co-founded Gloo Fitness, authored two books, has trained more than 3,000 health professionals from 30+ countries &amp; now speaks to organisations on energy, wellbeing &amp; performance.</p> <a href="https://www.brainzmagazine.com/executive-contributor/darren-tebbenham"><img alt="Executive Contributor Darren Tebbenham Brainz Magazine" src="https://www.brainzmagazine.com/_media/194202_d61074bf427e424c993d38aabf713f6e~mv2.png/v1/fill/w_49,h_6,al_c,q_85,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/194202_d61074bf427e424c993d38aabf713f6e~mv2.png"/></a><p><strong>Weight loss jabs can change the number on the scale. They can’t change who’s in charge. Behaviour change scientist Darren Tebbenham on the question almost nobody is asking. He explores what happens when weight loss medication stops, the distinction between rented and owned control, and the role of behavioural change in sustainable weight management.</strong></p><br/><img alt="Close-up of a person holding a key necklace; ad text reads Weight loss jabs: Control your rent isn't control you own." src="https://www.brainzmagazine.com/_media/194202_517a041114c840489ea6cef330065450~mv2.jpg/v1/fill/w_147,h_77,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/194202_517a041114c840489ea6cef330065450~mv2.jpg"/><br/><h2>The question nobody asks</h2><br/><p>I watched The Ozempic Effect and one thought stayed with me long after it finished. Everyone was asking how much weight the jab takes off. Almost nobody was asking what happens to the person when it stops.</p><br/><p>Let me say this first, and clearly: I don’t judge anyone who has used a weight loss jab. Many of the women I work with have tried everything, for years. When something finally makes the noise in your head go quiet, of course you want it.</p><br/><p>But after years in behaviour change, as a university lecturer, as a trainer of more than 3,000 coaches in over 30 countries, and in my own studio, I believe we are making a mistake as a nation. We are treating a problem of feeling out of control with a drug that does the controlling for you.</p><br/><p>Relying on a drug to be in control is being out of control.</p><br/><h2>What happens when the jab stops</h2><br/><p>The research on this is clear, and it comes from the drug trials themselves.</p><br/><p>In the <a href="https://pubmed.ncbi.nlm.nih.gov/35441470/">STEP 1 trial extension</a>, people who stopped semaglutide (the drug in Wegovy and Ozempic) regained two-thirds of the weight they had lost within a year. The improvements in blood pressure, blood sugar and cholesterol drifted back towards where they started.</p><br/><p>In <a href="https://jamanetwork.com/journals/jama/fullarticle/2812936">SURMOUNT-4</a>, people who switched from tirzepatide (the drug in Mounjaro) to a placebo regained 14% of their body weight over the following year. Those who stayed on it kept losing.</p><br/><p>The researchers’ own conclusion is that ongoing treatment is needed to hold the results. In other words, the control was never yours. It was on loan.</p><br/><h2>Rented control vs. Owned control</h2><br/><p>Here’s the distinction I keep coming back to.</p><br/><p>Rented control is when something outside you quietens the urge. The food noise drops, the portions shrink, and it feels like you’ve finally cracked it. But nothing about why you ate that way has changed. The stress, the evening reward, the “I’ll start again Monday” story are all still there, just turned down. Stop paying the rent and they come straight back.</p><br/><p>Owned control is built from the inside. You understand your triggers. You know what the 9 pm biscuit is really doing for you. You have new responses that have been practised until they’re automatic. Nobody can take that away, because it doesn’t live in a pen. It lives in you.</p><br/><p>The jab changes your appetite. It doesn’t change your habits, your patterns or the story you tell yourself about food. That’s why the weight comes back. It’s why so many of the women I meet feel worse the second time round: now it feels like proof that they can’t do it without help.</p><br/><p>They can. They were just never shown how.</p><br/><h2>Where a jab can make sense</h2><br/><p>I’m not anti-medicine, and this isn’t black and white.</p><br/><p>For some people, a small dose for a short, planned period, agreed with their doctor, can be a sensible bridge. It can quieten things down enough to do the real work. Used that way, alongside changing your habits, it’s closer to taking back control than handing it over.</p><br/><p>The difference is the plan. A jab with an exit strategy, where you’re building owned control the whole time, is a tool. A jab as the whole strategy is rent, and rent never stops being due.</p><br/><p>If you’re on one now, or thinking about coming off, please don’t change anything without speaking to your GP or prescriber. My point isn’t about the medicine. It’s about what you build while you’re taking it.</p><br/><h2>Head first: How you build control you own</h2><br/><p>Most diets start with your plate. They fix the last link in the chain first, which is why they don’t last. I work the other way round: head first, then your plate.</p><br/><ol><li><p>Find the pattern. Most people who keep restarting aren’t lazy or weak. They’re stuck in a pattern: the all-or-nothing week, the weekend undo, the deal you make with yourself at 4 pm. Name it and it loses half its power.</p></li><li><p>Understand what the food is doing for you. Comfort, reward, a break, a bit of control in a day with none. Until you meet that need another way, willpower is just a countdown.</p></li><li><p>Practise new responses until they’re automatic. This is the part a jab can’t do for you. Every time you choose differently, you’re not just skipping a snack. You’re rewiring the habit, and becoming someone who doesn’t need the old one.</p></li><li><p>Then speed up fat burning, and protect your muscle. Once your head is on side, the food and movement changes stick, because they’re no longer a fight.</p></li></ol><br/><p>That’s control you own. It doesn’t run out when the prescription does, and it doesn’t need a refill.</p><br/><h2>A better question</h2><br/><p>So here’s the question I’d love more people to ask, whether they’re on a jab, thinking about one, or holding out against one: Not “how much can I lose?” but “who’s in control when I do?”</p><br/><p>If the honest answer is “the pen”, that’s not a failure. It’s a starting point. The weight was never really the problem. The control was. Control is something you can learn.</p><br/><p>If this resonates, I’ve set out what I believe about weight loss, jabs and taking back control <a href="https://www.dt.coach/what-i-believe/">here</a>.</p><br/><p><strong>Visit my </strong><a href="https://www.dt.coach"><strong>website</strong></a><strong> for more info!</strong></p><p><strong>Read more from </strong><a href="https://www.brainzmagazine.com/executive-contributor/darren-tebbenham"><strong>Darren Tebbenham</strong></a></p> <p><strong>Darren Tebbenham, </strong><strong>Metabolic &amp; Mental Health Expert</strong></p><p>Darren Tebbenham is a leader in metabolic and mental health, behaviour change, and human performance. A former university lecturer in sport and exercise psychology, he grew frustrated that knowing what to do rarely helped people actually do it, so he left the lecture hall to build methods that change behaviour from the inside out. He has since dedicated his career to helping people and organisations transform their health, energy and performance, having trained over 3,000 professionals across 30+ countries and co-founded Gloo Fitness. His mission is simple: metabolic health is mental health. Body and mind are inextricably linked, and both perform at their best only when we treat them as one.</p>]]></content:encoded>
     </item>
     <item>
-      <title>【⭐8.8｜全球视野】AI扫荡数学难题，围棋之后轮到数学了吗（阮一峰的网络日志）</title>
+      <title>【⭐7.4｜独立思考】当AI解完所有数学难题，数学还剩下什么（阮一峰的网络日志）</title>
       <link>http://www.ruanyifeng.com/blog/2026/12/weekly-issue-425.html</link>
       <guid isPermaLink="false">ai-capy-a5fb6793d4911168</guid>
       <pubDate>Fri, 25 Dec 2026 00:21:46 +0000</pubDate>
-      <category>全球视野</category>
-      <description><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐⭐⭐ <strong>8.8/10</strong> ｜ 📂 全球视野 ｜ ⏱️ 原文约 17 分钟 ｜ 📰 <em>阮一峰的网络日志</em></p>
-<blockquote><p><strong>💬 这篇在聊啥：</strong>这期周刊最震撼的视角是“数学末日”：AI在一年里靠自己扫荡了近五十道人类最难的数学题。不仅数学界评奖和招人的那一套老规矩快玩不转了，软件版本管理、手艺人的饭碗也都在被AI飞速重塑。</p></blockquote>
-<h3>📌 三个最值得看的点</h3><ul>
-<li><strong>数学末日真的要来了：</strong>网上的“数学末日”追踪网站显示，2026年人类没解开的100道顶级数学难题里，一年内被解决的46道里有45道是AI搞定的。排名前10的题已经拿下了7道。如果以后靠解难题评职称、发奖项的路子走不通了，数学界该怎么招新人才？</li>
-<li><strong>软件版本管理和手艺人面临洗牌：</strong>作者提到代码升级不再需要像以前那样精打细算，语义化版本号可能要死掉，以后直接用日期标记最新版就行；但另一边，独立开发者辛苦搞了五年的赛车游戏，被别人用AI二十分钟就克隆出来，手艺人的生存空间被无限挤压。</li>
-<li><strong>稀奇古怪的科技花絮：</strong>除了硬核AI，这期还有不少好玩的：英国宜家商场办了场室内马拉松，冠军在家具堆里跑了3小时17分；电影里拍雪花从最初的棉花、致癌石棉，演变到后来的肥皂泡加风机，也是一段科技和脑洞结合的进化史。</li>
+      <category>独立思考</category>
+      <description><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐ <strong>7.4/10</strong> ｜ 📂 独立思考 ｜ ⏱️ 原文约 17 分钟 ｜ 📰 <em>阮一峰的网络日志</em></p>
+<blockquote><p><strong>📌 核心论点：</strong>阮一峰以“数学末日”网站为引，讨论AI在一年内证明近半数未解数学难题后，以解题为核心的学术评价体系将难以为继；并延伸至语义化版本、开源许可证与AI时代个体创造者的处境，追问人类好奇心与价值标准何去何从。</p></blockquote>
+<h3>🧭 论证脉络与看点</h3><ul>
+<li><strong>数学末日的由来：</strong>一个追踪网站显示，2026年初人类未解的100道最难题中，已有46道被解决，其中45道由AI或AI与人类合作完成，仅1道为纯人类证明。作者据此推演，若所有难题被攻克，以“解题”为轴心的数学家评价、授奖与人才激励机制将失去支点。</li>
+<li><strong>围棋的前车之鉴：</strong>AlphaGo击败李世石十年后，围棋热度明显下降，追求棋艺不再被视为终生事业，更多回归智力游戏。作者以此类比数学：AI解决猜想不等于人类理解，好奇心不会消失，但以难题衡量价值的学术模式恐难维持。</li>
+<li><strong>AI改写软件维护逻辑：</strong>语义化版本（SemVer）之所以存在，是因为升级与维护成本高、需控制风险；AI使维护成本大幅降低，延迟升级反而累积安全风险，因此“始终升级到最新版”可能取代语义化版本，日期版本或成主流。</li>
+<li><strong>个体创造者的脆弱与态度表达：</strong>英国开发者五年制作的赛车游戏被AI在20分钟内克隆；作者建议中国开源项目采用“MIT + NO CLAUDE”许可证，以态度回应Anthropic的歧视性做法，同时承认其实际效用有限。</li>
 </ul>
-<p><strong>✨ 原文金句：</strong><em>追逐每个潮流并不会让你成为更优秀的工程师，也不会让你成为更好的人，但它绝对会让你更容易分心。 —— 摘自《错过的乐趣》</em></p>
-<p><strong>🌱 今天就能试的小事：</strong>今天面对铺天盖地的AI新工具和各种模型更新时，别急着每个都去追，挑一个能真正帮手头省时间的留下就行，别让自己被热闹给淹没了。</p>
-<p><strong>👀 要不要往下读原文：</strong>大实话省时建议：如果你平时就喜欢看各种前沿科技动态、想了解AI对数学界和程序员到底造成了多大冲击，建议点开链接细读；如果只是想知道本周科技圈发生了啥新鲜事，看完上面卡片就完全够了。</p>
+<p><strong>✨ 原文金句：</strong><em>“AI 解决了，不等于人类理解了，人类的好奇心是不会消失的。我想数学还是会继续发展，但以解决难题来衡量价值的学术模式应该是维持不下去了。”</em></p>
+<p><strong>🔍 延伸启发：</strong>不妨自问：如果“解题速度”不再是稀缺能力，你所在领域真正值得积累的是什么——是理解问题的深度、提出好问题的能力，还是把知识转化为他人可用之物的判断力？</p>
+<p><strong>🎯 阅读建议：</strong>全文约17分钟，属周刊体例，前半“数学末日”与“语义化版本已死”两节最具思辨密度，建议通读；后半工具与资源列表可快速浏览，文摘“电影的假雪花”与言论部分亦有可读之处。</p>
 <hr/>
 <p><em>👇 以下为完整原文正文：《科技爱好者周刊（第 425 期）：数学末日》（<a href="http://www.ruanyifeng.com/blog/2026/12/weekly-issue-425.html">直达原网页</a>）</em></p>
 <p>这里记录每周值得分享的科技内容，周五发布。</p>
@@ -268,16 +277,17 @@
 <li>版权声明：自由转载-非商用-非衍生-保持署名（<a href="http://creativecommons.org/licenses/by-nc-nd/3.0/deed.zh">创意共享3.0许可证</a>）</li>
 <li>发表日期： 2026年12月25日</li>
 </ul>]]></description>
-      <content:encoded><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐⭐⭐ <strong>8.8/10</strong> ｜ 📂 全球视野 ｜ ⏱️ 原文约 17 分钟 ｜ 📰 <em>阮一峰的网络日志</em></p>
-<blockquote><p><strong>💬 这篇在聊啥：</strong>这期周刊最震撼的视角是“数学末日”：AI在一年里靠自己扫荡了近五十道人类最难的数学题。不仅数学界评奖和招人的那一套老规矩快玩不转了，软件版本管理、手艺人的饭碗也都在被AI飞速重塑。</p></blockquote>
-<h3>📌 三个最值得看的点</h3><ul>
-<li><strong>数学末日真的要来了：</strong>网上的“数学末日”追踪网站显示，2026年人类没解开的100道顶级数学难题里，一年内被解决的46道里有45道是AI搞定的。排名前10的题已经拿下了7道。如果以后靠解难题评职称、发奖项的路子走不通了，数学界该怎么招新人才？</li>
-<li><strong>软件版本管理和手艺人面临洗牌：</strong>作者提到代码升级不再需要像以前那样精打细算，语义化版本号可能要死掉，以后直接用日期标记最新版就行；但另一边，独立开发者辛苦搞了五年的赛车游戏，被别人用AI二十分钟就克隆出来，手艺人的生存空间被无限挤压。</li>
-<li><strong>稀奇古怪的科技花絮：</strong>除了硬核AI，这期还有不少好玩的：英国宜家商场办了场室内马拉松，冠军在家具堆里跑了3小时17分；电影里拍雪花从最初的棉花、致癌石棉，演变到后来的肥皂泡加风机，也是一段科技和脑洞结合的进化史。</li>
+      <content:encoded><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐ <strong>7.4/10</strong> ｜ 📂 独立思考 ｜ ⏱️ 原文约 17 分钟 ｜ 📰 <em>阮一峰的网络日志</em></p>
+<blockquote><p><strong>📌 核心论点：</strong>阮一峰以“数学末日”网站为引，讨论AI在一年内证明近半数未解数学难题后，以解题为核心的学术评价体系将难以为继；并延伸至语义化版本、开源许可证与AI时代个体创造者的处境，追问人类好奇心与价值标准何去何从。</p></blockquote>
+<h3>🧭 论证脉络与看点</h3><ul>
+<li><strong>数学末日的由来：</strong>一个追踪网站显示，2026年初人类未解的100道最难题中，已有46道被解决，其中45道由AI或AI与人类合作完成，仅1道为纯人类证明。作者据此推演，若所有难题被攻克，以“解题”为轴心的数学家评价、授奖与人才激励机制将失去支点。</li>
+<li><strong>围棋的前车之鉴：</strong>AlphaGo击败李世石十年后，围棋热度明显下降，追求棋艺不再被视为终生事业，更多回归智力游戏。作者以此类比数学：AI解决猜想不等于人类理解，好奇心不会消失，但以难题衡量价值的学术模式恐难维持。</li>
+<li><strong>AI改写软件维护逻辑：</strong>语义化版本（SemVer）之所以存在，是因为升级与维护成本高、需控制风险；AI使维护成本大幅降低，延迟升级反而累积安全风险，因此“始终升级到最新版”可能取代语义化版本，日期版本或成主流。</li>
+<li><strong>个体创造者的脆弱与态度表达：</strong>英国开发者五年制作的赛车游戏被AI在20分钟内克隆；作者建议中国开源项目采用“MIT + NO CLAUDE”许可证，以态度回应Anthropic的歧视性做法，同时承认其实际效用有限。</li>
 </ul>
-<p><strong>✨ 原文金句：</strong><em>追逐每个潮流并不会让你成为更优秀的工程师，也不会让你成为更好的人，但它绝对会让你更容易分心。 —— 摘自《错过的乐趣》</em></p>
-<p><strong>🌱 今天就能试的小事：</strong>今天面对铺天盖地的AI新工具和各种模型更新时，别急着每个都去追，挑一个能真正帮手头省时间的留下就行，别让自己被热闹给淹没了。</p>
-<p><strong>👀 要不要往下读原文：</strong>大实话省时建议：如果你平时就喜欢看各种前沿科技动态、想了解AI对数学界和程序员到底造成了多大冲击，建议点开链接细读；如果只是想知道本周科技圈发生了啥新鲜事，看完上面卡片就完全够了。</p>
+<p><strong>✨ 原文金句：</strong><em>“AI 解决了，不等于人类理解了，人类的好奇心是不会消失的。我想数学还是会继续发展，但以解决难题来衡量价值的学术模式应该是维持不下去了。”</em></p>
+<p><strong>🔍 延伸启发：</strong>不妨自问：如果“解题速度”不再是稀缺能力，你所在领域真正值得积累的是什么——是理解问题的深度、提出好问题的能力，还是把知识转化为他人可用之物的判断力？</p>
+<p><strong>🎯 阅读建议：</strong>全文约17分钟，属周刊体例，前半“数学末日”与“语义化版本已死”两节最具思辨密度，建议通读；后半工具与资源列表可快速浏览，文摘“电影的假雪花”与言论部分亦有可读之处。</p>
 <hr/>
 <p><em>👇 以下为完整原文正文：《科技爱好者周刊（第 425 期）：数学末日》（<a href="http://www.ruanyifeng.com/blog/2026/12/weekly-issue-425.html">直达原网页</a>）</em></p>
 <p>这里记录每周值得分享的科技内容，周五发布。</p>
@@ -466,95 +476,92 @@
 </ul>]]></content:encoded>
     </item>
     <item>
-      <title>【⭐7.8｜生活怎么过】在鳄鱼农场长大的姐弟，怎么面对长大（Aeon）</title>
+      <title>【⭐7.4｜生活哲学】鳄鱼庇护所里的成长寓言（Aeon）</title>
       <link>https://aeon.co/videos/on-an-alligator-sanctuary-two-siblings-feel-the-pangs-of-growing-up</link>
       <guid isPermaLink="false">ai-capy-2eafec9360e6569f</guid>
       <pubDate>Thu, 24 Dec 2026 11:01:00 +0000</pubDate>
-      <category>生活怎么过</category>
-      <description><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐⭐ <strong>7.8/10</strong> ｜ 📂 生活怎么过 ｜ ⏱️ 原文约 2 分钟 ｜ 📰 <em>Aeon</em></p>
-<blockquote><p><strong>💬 这篇在聊啥：</strong>科罗拉多州的荒野里有一座鳄鱼庇护所，住在这里的一对姐弟正迎着童年的尾声长大。纪录片镜头记录下姐姐跨入青春期后，两人的关系开始悄悄拉开距离，也让我们看见，不管你在哪长大，和谁一起疯过，接受自己会变成不同的人，都是长大的必经之路。</p></blockquote>
-<h3>📌 三个最值得看的点</h3><ul>
-<li><strong>童年的奇特背景：</strong>这对姐弟的家非常酷，父母在偏远的科罗拉多州开了一家鳄鱼庇护所。除了满池子的鳄鱼，日常陪着他们长大的还有鸸鹋和变色龙，这种神仙童年简直是无数人梦寐以求的冒险乐园。</li>
-<li><strong>长大意味着渐行渐远：</strong>随着姐姐步入青春期，导演敏锐地捕捉到了姐弟俩之间那种微妙的变化。曾经形影不离的两个人，开始有了各自的小心思，曾经并肩疯玩的日子正在慢慢变成回不去的过去。</li>
-<li><strong>故乡悄悄塑造成现在的你：</strong>不管你的童年是在高楼林立的大都市，还是在荒凉偏僻的鳄鱼农场，我们最终长成什么样，骨子里都深深扎根在我们的来处。那些陪着你长大的地方和人，都在暗中写下了你的底色。</li>
+      <category>生活哲学</category>
+      <description><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐ <strong>7.4/10</strong> ｜ 📂 生活哲学 ｜ ⏱️ 原文约 2 分钟 ｜ 📰 <em>Aeon</em></p>
+<blockquote><p><strong>📌 核心论点：</strong>文章介绍了一部记录科罗拉多偏远鳄鱼庇护所中姐弟成长的短片，探讨在独特环境中成长的普遍性：无论身处何地，成长与自我认知的课题都相似，而我们的来处塑造了我们的所是。</p></blockquote>
+<h3>🧭 论证脉络与看点</h3><ul>
+<li><strong>独特环境中的普遍成长：</strong>影片追踪了生活在鳄鱼庇护所的姐弟莉莉和博迪，尽管环境奇特，但他们经历的身份探索与成长困惑，与任何地方的青少年并无二致。</li>
+<li><strong>青春期与距离的显现：</strong>导演捕捉了姐姐莉莉进入青春期这一关键时刻，姐弟之间原本紧密的纽带开始出现距离，这种变化是成长过程中不可避免的。</li>
+<li><strong>来处与所是的关联：</strong>影片通过庇护所生活的影像与姐弟的反思交织，强调了我们成为什么样的人，深深植根于我们来自哪里，环境塑造了身份。</li>
 </ul>
-<h3>📖 重点段落双语对照</h3>
-<p><strong>1. 【人是会变の】</strong></p>
-<blockquote><p>‘You’re not one person forever.’ Gatorville traces the intertwined lives of the siblings Lily and Bodhi, who live on their parents’ alligator sanctuary in a remote stretch of Colorado.</p></blockquote>
-<p><strong>译：</strong>“你不可能一辈子只当同一个人。”短片《鳄鱼小镇》记录了莉莉和博迪这对姐弟的生活，他们俩跟着父母住在科罗拉多州一个偏僻角落的鳄鱼庇护所里，两人的命运就这样紧紧缠绕在一起。</p>
-<p><em>🔑 点拨：intertwined 这个词特别形象，本义是藤蔓那样缠绕在一起，用来形容两个人的生活、经历密不可分、难舍难分，画面感极强。</em></p>
-<p><strong>2. 【奇妙的童年搭子】</strong></p>
+<h3>📖 重点段落双语精读</h3>
+<p><strong>1. 【独特环境中的普遍成长】</strong></p>
 <blockquote><p>It’s an unusual childhood – an emu and a chameleon make cameos alongside the titular gators. Nevertheless, in this peculiar place, the business of growing up and figuring out who you are is much the same as it is anywhere else.</p></blockquote>
-<p><strong>译：</strong>这绝对是个不同寻常的童年：除了当主角的鳄鱼，一只鸸鹋和变色龙也来客串露脸。不过话说回来，在这个奇奇怪怪的地方，琢磨着怎么长大、搞清楚自己到底是个什么样的人，其实跟世界上任何地方都一个样。</p>
-<p><em>🔑 点拨：make cameos 是个很有意思的影视梗，本来指大明星在电影里客串个几秒钟的小角色，这里用来形容动物们偶然出镜，俏皮又生动。</em></p>
-<p><strong>3. 【长大的必修课】</strong></p>
-<blockquote><p>Gluck weaves their clear-eyed reflections on their bond, their unique upbringing and the growing distance between them with striking images of their life on the sanctuary, emphasising the ways in which who we become is rooted in where我们’re from.</p></blockquote>
-<p><strong>译：</strong>导演巧妙地把姐弟俩清醒的自我剖白串联起来——他们聊彼此的羁绊、奇特的成长经历，以及两人之间渐渐拉开的距离；同时配上庇护所里震撼的画面，反复印证着一个道理：我们最后能成为什么样的人，根子都在我们从哪儿来。</p>
-<p><em>🔑 点拨：clear-eyed 这个词用来形容人看事情特别通透、不盲目、不带滤镜，就像你看老朋友时那种一眼看穿却依然包容的眼神。</em></p>
-<p><strong>✨ 原文金句：</strong><em>“‘You’re not one person forever.’ —— 你不可能一辈子只当同一个人。”</em></p>
-<p><strong>🌱 今天就能试的小事：</strong>今天花五分钟翻翻老照片或者想想小时候最好的玩伴，看看你们现在变成了多大差别的两个人，顺便对现在的自己说声谢谢。</p>
-<p><strong>👀 要不要往下读原文：</strong>如果你正面临生活环境的改变、或者和某个老朋友渐行渐远有点感伤，花两分钟看完这段介绍就够了，短片本身是个特别治愈的视觉小品。</p>
+<p><strong>译文：</strong>这是一段不同寻常的童年——鸸鹋和变色龙与片名中的鳄鱼一同客串出场。然而，在这个奇特的地方，成长与认清自我的课题，与任何其他地方并无二致。</p>
+<p><em>💡 表达与句法：“make cameos”原指电影中的客串，此处活用为动物在影片中短暂露面，生动而克制；“the business of growing up”将成长称为一项“事务”，平实中带出郑重感。</em></p>
+<p><strong>2. 【青春期与距离的显现】</strong></p>
+<blockquote><p>The US filmmaker Freddie Gluck’s intimate, atmospheric portrait captures the pair at a moment when the older Lily has entered adolescence. Gluck weaves their clear-eyed reflections on their bond, their unique upbringing and the growing distance between them with striking images of their life on the sanctuary, emphasising the ways in which who we become is rooted in where we’re from.</p></blockquote>
+<p><strong>译文：</strong>美国导演弗雷迪·格鲁克的这部私密而富有氛围感的肖像作品，捕捉了姐弟俩在年长的莉莉步入青春期时的状态。格鲁克将他们关于彼此纽带、独特成长经历以及日渐疏远的清醒反思，与庇护所生活的醒目影像交织在一起，强调了我们成为什么样的人，深深植根于我们来自哪里。</p>
+<p><em>💡 表达与句法：“clear-eyed reflections”指清醒而不带感伤的反思，分寸感极佳；“weaves...with...”的搭配将抽象反思与具象影像并置，句法紧凑而富有节奏。</em></p>
+<p><strong>✨ 原文金句：</strong><em>“You’re not one person forever.” —— 你永远不会始终是同一个人。</em></p>
+<p><strong>🔍 延伸启发：</strong>不妨回想：你成长的环境在哪些细微处塑造了今天的你？当生活进入新阶段，哪些旧有的纽带正在自然松动，而你又能如何清醒地看待这种变化？</p>
+<p><strong>🎯 阅读建议：</strong>全文为短片介绍，篇幅极短，适合对成长叙事、身份认同与影像表达感兴趣的读者。其中关于青春期姐弟关系变化的描述最值得细读，可结合短片观看。</p>
 <hr/>
 <p><em>👇 以下为完整原文正文：《Gatorville》（<a href="https://aeon.co/videos/on-an-alligator-sanctuary-two-siblings-feel-the-pangs-of-growing-up">直达原网页</a>）</em></p>
 <p>‘You’re not one person forever.’</p>
 <p><em>Gatorville</em> traces the intertwined lives of the siblings Lily and Bodhi, who live on their parents’ alligator sanctuary in a remote stretch of Colorado. It’s an unusual childhood – an emu and a chameleon make cameos alongside the titular gators. Nevertheless, in this peculiar place, the business of growing up and figuring out who you are is much the same as it is anywhere else. The US filmmaker Freddie Gluck’s intimate, atmospheric portrait captures the pair at a moment when the older Lily has entered adolescence. Gluck weaves their clear-eyed reflections on their bond, their unique upbringing and the growing distance between them with striking images of their life on the sanctuary, emphasising the ways in which who we become is rooted in where we’re from.</p>]]></description>
-      <content:encoded><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐⭐ <strong>7.8/10</strong> ｜ 📂 生活怎么过 ｜ ⏱️ 原文约 2 分钟 ｜ 📰 <em>Aeon</em></p>
-<blockquote><p><strong>💬 这篇在聊啥：</strong>科罗拉多州的荒野里有一座鳄鱼庇护所，住在这里的一对姐弟正迎着童年的尾声长大。纪录片镜头记录下姐姐跨入青春期后，两人的关系开始悄悄拉开距离，也让我们看见，不管你在哪长大，和谁一起疯过，接受自己会变成不同的人，都是长大的必经之路。</p></blockquote>
-<h3>📌 三个最值得看的点</h3><ul>
-<li><strong>童年的奇特背景：</strong>这对姐弟的家非常酷，父母在偏远的科罗拉多州开了一家鳄鱼庇护所。除了满池子的鳄鱼，日常陪着他们长大的还有鸸鹋和变色龙，这种神仙童年简直是无数人梦寐以求的冒险乐园。</li>
-<li><strong>长大意味着渐行渐远：</strong>随着姐姐步入青春期，导演敏锐地捕捉到了姐弟俩之间那种微妙的变化。曾经形影不离的两个人，开始有了各自的小心思，曾经并肩疯玩的日子正在慢慢变成回不去的过去。</li>
-<li><strong>故乡悄悄塑造成现在的你：</strong>不管你的童年是在高楼林立的大都市，还是在荒凉偏僻的鳄鱼农场，我们最终长成什么样，骨子里都深深扎根在我们的来处。那些陪着你长大的地方和人，都在暗中写下了你的底色。</li>
+      <content:encoded><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐ <strong>7.4/10</strong> ｜ 📂 生活哲学 ｜ ⏱️ 原文约 2 分钟 ｜ 📰 <em>Aeon</em></p>
+<blockquote><p><strong>📌 核心论点：</strong>文章介绍了一部记录科罗拉多偏远鳄鱼庇护所中姐弟成长的短片，探讨在独特环境中成长的普遍性：无论身处何地，成长与自我认知的课题都相似，而我们的来处塑造了我们的所是。</p></blockquote>
+<h3>🧭 论证脉络与看点</h3><ul>
+<li><strong>独特环境中的普遍成长：</strong>影片追踪了生活在鳄鱼庇护所的姐弟莉莉和博迪，尽管环境奇特，但他们经历的身份探索与成长困惑，与任何地方的青少年并无二致。</li>
+<li><strong>青春期与距离的显现：</strong>导演捕捉了姐姐莉莉进入青春期这一关键时刻，姐弟之间原本紧密的纽带开始出现距离，这种变化是成长过程中不可避免的。</li>
+<li><strong>来处与所是的关联：</strong>影片通过庇护所生活的影像与姐弟的反思交织，强调了我们成为什么样的人，深深植根于我们来自哪里，环境塑造了身份。</li>
 </ul>
-<h3>📖 重点段落双语对照</h3>
-<p><strong>1. 【人是会变の】</strong></p>
-<blockquote><p>‘You’re not one person forever.’ Gatorville traces the intertwined lives of the siblings Lily and Bodhi, who live on their parents’ alligator sanctuary in a remote stretch of Colorado.</p></blockquote>
-<p><strong>译：</strong>“你不可能一辈子只当同一个人。”短片《鳄鱼小镇》记录了莉莉和博迪这对姐弟的生活，他们俩跟着父母住在科罗拉多州一个偏僻角落的鳄鱼庇护所里，两人的命运就这样紧紧缠绕在一起。</p>
-<p><em>🔑 点拨：intertwined 这个词特别形象，本义是藤蔓那样缠绕在一起，用来形容两个人的生活、经历密不可分、难舍难分，画面感极强。</em></p>
-<p><strong>2. 【奇妙的童年搭子】</strong></p>
+<h3>📖 重点段落双语精读</h3>
+<p><strong>1. 【独特环境中的普遍成长】</strong></p>
 <blockquote><p>It’s an unusual childhood – an emu and a chameleon make cameos alongside the titular gators. Nevertheless, in this peculiar place, the business of growing up and figuring out who you are is much the same as it is anywhere else.</p></blockquote>
-<p><strong>译：</strong>这绝对是个不同寻常的童年：除了当主角的鳄鱼，一只鸸鹋和变色龙也来客串露脸。不过话说回来，在这个奇奇怪怪的地方，琢磨着怎么长大、搞清楚自己到底是个什么样的人，其实跟世界上任何地方都一个样。</p>
-<p><em>🔑 点拨：make cameos 是个很有意思的影视梗，本来指大明星在电影里客串个几秒钟的小角色，这里用来形容动物们偶然出镜，俏皮又生动。</em></p>
-<p><strong>3. 【长大的必修课】</strong></p>
-<blockquote><p>Gluck weaves their clear-eyed reflections on their bond, their unique upbringing and the growing distance between them with striking images of their life on the sanctuary, emphasising the ways in which who we become is rooted in where我们’re from.</p></blockquote>
-<p><strong>译：</strong>导演巧妙地把姐弟俩清醒的自我剖白串联起来——他们聊彼此的羁绊、奇特的成长经历，以及两人之间渐渐拉开的距离；同时配上庇护所里震撼的画面，反复印证着一个道理：我们最后能成为什么样的人，根子都在我们从哪儿来。</p>
-<p><em>🔑 点拨：clear-eyed 这个词用来形容人看事情特别通透、不盲目、不带滤镜，就像你看老朋友时那种一眼看穿却依然包容的眼神。</em></p>
-<p><strong>✨ 原文金句：</strong><em>“‘You’re not one person forever.’ —— 你不可能一辈子只当同一个人。”</em></p>
-<p><strong>🌱 今天就能试的小事：</strong>今天花五分钟翻翻老照片或者想想小时候最好的玩伴，看看你们现在变成了多大差别的两个人，顺便对现在的自己说声谢谢。</p>
-<p><strong>👀 要不要往下读原文：</strong>如果你正面临生活环境的改变、或者和某个老朋友渐行渐远有点感伤，花两分钟看完这段介绍就够了，短片本身是个特别治愈的视觉小品。</p>
+<p><strong>译文：</strong>这是一段不同寻常的童年——鸸鹋和变色龙与片名中的鳄鱼一同客串出场。然而，在这个奇特的地方，成长与认清自我的课题，与任何其他地方并无二致。</p>
+<p><em>💡 表达与句法：“make cameos”原指电影中的客串，此处活用为动物在影片中短暂露面，生动而克制；“the business of growing up”将成长称为一项“事务”，平实中带出郑重感。</em></p>
+<p><strong>2. 【青春期与距离的显现】</strong></p>
+<blockquote><p>The US filmmaker Freddie Gluck’s intimate, atmospheric portrait captures the pair at a moment when the older Lily has entered adolescence. Gluck weaves their clear-eyed reflections on their bond, their unique upbringing and the growing distance between them with striking images of their life on the sanctuary, emphasising the ways in which who we become is rooted in where we’re from.</p></blockquote>
+<p><strong>译文：</strong>美国导演弗雷迪·格鲁克的这部私密而富有氛围感的肖像作品，捕捉了姐弟俩在年长的莉莉步入青春期时的状态。格鲁克将他们关于彼此纽带、独特成长经历以及日渐疏远的清醒反思，与庇护所生活的醒目影像交织在一起，强调了我们成为什么样的人，深深植根于我们来自哪里。</p>
+<p><em>💡 表达与句法：“clear-eyed reflections”指清醒而不带感伤的反思，分寸感极佳；“weaves...with...”的搭配将抽象反思与具象影像并置，句法紧凑而富有节奏。</em></p>
+<p><strong>✨ 原文金句：</strong><em>“You’re not one person forever.” —— 你永远不会始终是同一个人。</em></p>
+<p><strong>🔍 延伸启发：</strong>不妨回想：你成长的环境在哪些细微处塑造了今天的你？当生活进入新阶段，哪些旧有的纽带正在自然松动，而你又能如何清醒地看待这种变化？</p>
+<p><strong>🎯 阅读建议：</strong>全文为短片介绍，篇幅极短，适合对成长叙事、身份认同与影像表达感兴趣的读者。其中关于青春期姐弟关系变化的描述最值得细读，可结合短片观看。</p>
 <hr/>
 <p><em>👇 以下为完整原文正文：《Gatorville》（<a href="https://aeon.co/videos/on-an-alligator-sanctuary-two-siblings-feel-the-pangs-of-growing-up">直达原网页</a>）</em></p>
 <p>‘You’re not one person forever.’</p>
 <p><em>Gatorville</em> traces the intertwined lives of the siblings Lily and Bodhi, who live on their parents’ alligator sanctuary in a remote stretch of Colorado. It’s an unusual childhood – an emu and a chameleon make cameos alongside the titular gators. Nevertheless, in this peculiar place, the business of growing up and figuring out who you are is much the same as it is anywhere else. The US filmmaker Freddie Gluck’s intimate, atmospheric portrait captures the pair at a moment when the older Lily has entered adolescence. Gluck weaves their clear-eyed reflections on their bond, their unique upbringing and the growing distance between them with striking images of their life on the sanctuary, emphasising the ways in which who we become is rooted in where we’re from.</p>]]></content:encoded>
     </item>
     <item>
-      <title>【⭐8.8｜换个脑子想问题】滑板手眼里的世界，为什么跟普通人完全不一样？（Psyche）</title>
+      <title>【⭐8.7｜认知与学习】滑板者的眼睛：技能如何重塑感知（Psyche）</title>
       <link>https://psyche.co/ideas/what-does-it-take-to-see-the-world-with-a-skaters-eye</link>
       <guid isPermaLink="false">ai-capy-76ac2be3803c4a5f</guid>
       <pubDate>Thu, 24 Dec 2026 11:00:00 +0000</pubDate>
-      <category>换个脑子想问题</category>
-      <description><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐⭐⭐ <strong>8.8/10</strong> ｜ 📂 换个脑子想问题 ｜ ⏱️ 原文约 6 分钟 ｜ 📰 <em>Psyche</em></p>
-<blockquote><p><strong>💬 这篇在聊啥：</strong>建筑师看到的是房子，雕塑家看到的是石头，而滑板手看啥都是能拿来玩的花样。这文章其实在说：你经历过什么、吃过多少苦、跟谁一块玩，决定了你看世界的视角。行家和外行眼里，压根就不是同一个世界。</p></blockquote>
-<h3>📌 三个最值得看的点</h3><ul>
-<li><strong>行家眼里没“死物”：</strong>同样站在纽约的广场上，建筑师眼里全是 neoclassical 建筑，雕塑家盯着黑 granite 的质感，而滑板手眼里，那些台阶、栏杆全成了能拿来练招的玩具。专业眼光就是这么被日常习惯和技能硬生生练出来的。</li>
-<li><strong>本事是拿真摔真风险换来的：</strong>滑板手眼里能玩的东西，可不是凭空想象出来的，是一次次去陌生地方试错、甚至冒着受伤的风险硬生生磨出来的。没有真实的风险和摸爬滚打，根本培养不出这种独特的“职业直觉”。</li>
-<li><strong>看世界的眼光是个“社交小玩意”：</strong>这不只是个人的事，就像学认字一样，滑板手也是看着别人怎么玩、模仿着慢慢上道的。不管是老猎人认野菜，还是建筑师看楼房，这种特殊的洞察力其实都是文化和社交喂出来的脑力升级包。</li>
+      <category>认知与学习</category>
+      <description><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐⭐ <strong>8.7/10</strong> ｜ 📂 认知与学习 ｜ ⏱️ 原文约 6 分钟 ｜ 📰 <em>Psyche</em></p>
+<blockquote><p><strong>📌 核心论点：</strong>文章以建筑师、雕塑家和滑板者面对同一城市景观的不同感知为例，提出“滑板者的眼睛”这一概念，论证感知并非被动接收，而是由身体技能、风险承担与社会学习共同塑造的主动能力。</p></blockquote>
+<h3>🧭 论证脉络与看点</h3><ul>
+<li><strong>感知的个体差异：</strong>面对同一组建筑与雕塑，建筑师看到新古典主义空间，雕塑家看到花岗岩的雕刻可能，滑板者则看到可供滑行的表面与动作机会。三种“眼睛”表明，视觉经验的内容取决于观察者所拥有的技能储备。</li>
+<li><strong>可供性（affordance）与技能细化：</strong>滑板者将环境中的特征识别为滑行的“可供性”，即环境提供的行动可能。随着技能提升，其感知内容愈发精细，能察觉初学者无法辨识的细微差别；风险承担与技能可靠性同步增长，缺了风险，技能便无法真正习得。</li>
+<li><strong>社会学习与认知工具：</strong>滑板者的眼睛是一种“认知工具”（cognitive gadget），由文化演化塑造、经社会学习编程。如同识字需要持续的教学与反馈，习得滑板者的眼睛也依赖模仿他人与身体实践，而非单纯观看或想象。</li>
+<li><strong>具身认知的延伸：</strong>滑板者的认知活动与身体姿态、感觉运动技能及所处环境不可分割，甚至延伸至滑板本身。真正的滑板者之眼只能通过真实环境中的身体经验、风险与社会学习获得，任何捷径都只是拙劣的模仿。</li>
 </ul>
-<h3>📖 重点段落双语对照</h3>
-<p><strong>1. 【带眼光看世界】</strong></p>
-<blockquote><p>The skateboarder’s experience is at least as rich as the skilled perception of her companions. It is an experience tied to her possessing a unique collection of bodily skills constitutive of her identity as a skater. The skater sees the various features of Foley Square around the sculpture and features of the buildings as affording opportunities for skateboarding.</p></blockquote>
-<p><strong>译：</strong>滑板手眼里的世界，可一点不比旁边那俩专业人士差。她的这种感知力，全靠她身上那一套玩滑板的硬本事撑着——正因为她是滑板手，广场上的角角落落、建筑物的边边角角，在她眼里就全变成了能拿来踩着滑的现成道具。</p>
-<p><em>🔑 点拨：affording opportunities 这个词组用得真妙。它不是说建筑本来是干嘛用的，而是指“在特定的人眼里，这东西能拿来干点啥顺手的事”。</em></p>
-<p><strong>2. 【真摔才有真本事】</strong></p>
-<blockquote><p>Learning to actually ride the skateboard and execute manoeuvres involves performing increasingly more complex types of actions that involve taking greater risks. As one progresses further by developing new skills, there is still greater risk of injury. If one attempts a manoeuvre for the first time or tries a manoeuvre they can normally execute in an unfamiliar place or on a novel surface, then they are taking risks that result in their skill set becoming more fine-tuned and reliable.</p></blockquote>
-<p><strong>译：</strong>想真正学会骑滑板、玩出花样，就得硬着头皮挑战越来越难的动作，风险自然也越来越大。随着你不断解锁新技能，受伤的可能其实也在变高。但只要你敢在没去过的地方、或者从没试过的路面上，咬牙把新招式使出来，你的本事就是在这种担惊受怕里变得越来越靠谱、越来越精细的。</p>
-<p><em>🔑 点拨：fine-tuned 这个词常用来形容“调音”或“精细化调整”，用在这里特别生动，意思是你的技能像乐器一样，在一次次试错里被调得越来越准。</em></p>
-<p><strong>3. 【手艺是社交喂出来的】</strong></p>
-<blockquote><p>Training the skater’s eye to see a handrail as skateable is a lot like training the mind to read a book. Both learning to read and learning to see the world as a skater are socially embedded activities. The skater’s eye may thus be best modelled as a ‘cognitive gadget’.</p></blockquote>
-<p><strong>译：</strong>训练滑板手的眼光，让他们一眼看出楼梯扶手能不能拿来玩，其实跟教小孩子认字差不多。不管是学认字还是用滑板视角看世界，都离不开一群人一块儿泡着的社交环境。所以，这种独特眼光说白了就是一个靠文化熏陶出来的‘脑力升级包’。</p>
-<p><em>🔑 点拨：cognitive gadget 这个说法把复杂的心理学概念说得很接地气—— gadget 本来指各种随身小玩意，这里借来形容脑子里装的、靠文化和环境装配出来的小工具。</em></p>
-<p><strong>✨ 原文金句：</strong><em>“The authentic skater’s eye is acquired and programmed by bodily experiences in real environments involving genuine risk and social learning. Anything less than this is an imitation, and not a very good one at that.” —— 真正内行的眼光，只能在真实环境里冒着风险、靠着手把手的社交带教一点点砸出来；少了这个底子，别的都只是东施效颦，学得四不像而已。</em></p>
-<p><strong>🌱 今天就能试的小事：</strong>今天出门路上，试着挑一个你平时最熟、天天走的路口或建筑，换个职业同行（比如交警、外卖小哥或盲人）的脑子去瞅瞅，看看你能发现平时漏掉的什么新细节。</p>
-<p><strong>👀 要不要往下读原文：</strong>如果你最近对死气沉沉的日常有点审美疲劳，总觉得生活没啥新花样，建议滑到上面看看这篇；如果只想知道结论，看刚才那两句大白话就足够啦。</p>
+<h3>📖 重点段落双语精读</h3>
+<p><strong>1. 【三种眼睛】</strong></p>
+<blockquote><p>While they each see the same things, their experiences are not uniform. The architect is drawn to the buildings, seeing them as examples of neoclassical architecture. Never having set foot in either building, she can anticipate what it would feel like to enter those spaces. The architect’s way of seeing the courthouses we can identify as the architect’s eye. The sculptor can see that the sculpture is black granite and has a sense of what it would feel like to sculpt that medium to appear as it does. The sculptor possesses the sculptor’s eye.</p></blockquote>
+<p><strong>译文：</strong>尽管三人看到的是同样的景物，他们的体验却并不相同。建筑师被建筑吸引，将其视为新古典主义建筑的范例；她从未踏足这两座大楼，却能预想步入其中会是何种感受。建筑师观看法院大楼的这种方式，可称为“建筑师之眼”。雕塑家则能看出那件雕塑由黑色花岗岩雕成，并体会将这种材料雕琢成眼前模样会是何种手感。雕塑家拥有的是“雕塑家之眼”。</p>
+<p><em>💡 表达与句法：“drawn to”写出注意力的自然偏向，“anticipate what it would feel like”以虚拟语气呈现未至之地的身体预判，简洁而准确。</em></p>
+<p><strong>2. 【可供性与风险】</strong></p>
+<blockquote><p>Regarding risk-taking, programming the skater’s eye involves acquiring a bodily skill that results from exercising agency on a skateboard. Simply stepping on a skateboard involves taking a risk, even if minimal. Learning to actually ride the skateboard and execute manoeuvres involves performing increasingly more complex types of actions that involve taking greater risks. As one progresses further by developing new skills, there is still greater risk of injury. If one attempts a manoeuvre for the first time or tries a manoeuvre they can normally execute in an unfamiliar place or on a novel surface, then they are taking risks that result in their skill set becoming more fine-tuned and reliable. Absent the risk, the skill will never be acquired nor be reliable.</p></blockquote>
+<p><strong>译文：</strong>就风险承担而言，训练滑板者之眼意味着习得一种身体技能，而这种技能源自人在滑板上的主动作为。仅仅踏上滑板就已包含风险，哪怕微乎其微。学会真正滑行并完成动作，则要执行日益复杂的动作类型，承担更大的风险。随着新技能的不断开发，受伤的风险也随之上升。若首次尝试某个动作，或在陌生场地、新表面上尝试平时能完成的动作，所承担的风险会使技能组合变得更加精细、可靠。没有风险，技能便永远无法习得，也无法可靠。</p>
+<p><em>💡 表达与句法：“programming the skater’s eye”将感知训练比作编程，与后文“cognitive gadget”呼应；“Absent the risk”以介词短语作条件，干净有力。</em></p>
+<p><strong>3. 【认知工具】</strong></p>
+<blockquote><p>This brings us to the role of social learning. Training the skater’s eye to see a handrail as skateable is a lot like training the mind to read a book. Both learning to read and learning to see the world as a skater are socially embedded activities. The skater’s eye may thus be best modelled as a ‘cognitive gadget’. The psychologist Cecilia Heyes introduced the concept of a cognitive gadget as part of a larger theory of specialised cognition. Cognitive gadgets are mechanisms that are products of cultural evolution. These specialised mechanisms build upon more domain-general mechanisms shaped by genetic evolution. Cognitive gadgets are the ‘mills’ that process our minds’ ‘grist’ (what we do and create). These mechanisms are shaped and programmed by social learning.</p></blockquote>
+<p><strong>译文：</strong>这就引出了社会学习的作用。训练滑板者之眼把扶手看作可滑行的对象，与训练心智阅读一本书颇为相似。学习阅读与学习以滑板者的方式看世界，都是嵌入社会之中的活动。因此，滑板者之眼或许最适合被建模为一种“认知工具”。心理学家塞西莉亚·海斯提出“认知工具”概念，作为其专门认知理论的一部分。认知工具是文化演化的产物，这些专门机制建立在由基因演化塑造的、更具领域一般性的机制之上。认知工具是加工心智“原料”（我们所做与所创之物）的“磨坊”。这些机制由社会学习塑造和编程。</p>
+<p><em>💡 表达与句法：“socially embedded”与“mills/grist”的比喻相映成趣，前者点明社会性，后者以磨坊加工原料的意象说明认知工具的功能。</em></p>
+<p><strong>4. 【具身认知】</strong></p>
+<blockquote><p>Given the central role of skill acquisition via bodily activity in specific types of environments when programming the skater’s eye, reflection on the skater’s eye provides reason for accepting a version of the embodied cognition hypothesis. The skater’s cognitive activity is inseparable from and shaped by how they are embodied (again, including their stance), the sensorimotor skills they possess, and the environment in which they are embedded. The cognitive activity constitutive of manifesting the skater’s eye can, further, be understood as extending into a skater’s environment. Just consider how the skateboard acts as an extension of the skater or how affordances in the skater’s real-world environment make imaginative activity possible. The authentic skater’s eye is acquired and programmed by bodily experiences in real environments involving genuine risk and social learning. Anything less than this is an imitation, and not a very good one at that.</p></blockquote>
+<p><strong>译文：</strong>鉴于通过特定环境中的身体活动习得技能在训练滑板者之眼中居于核心地位，对滑板者之眼的反思为接受某种版本的具身认知假说提供了理由。滑板者的认知活动与其身体存在方式（同样包括站姿）、所拥有的感觉运动技能以及所处环境密不可分，并受其塑造。体现滑板者之眼的认知活动，还可被理解为延伸至滑板者的环境之中。只需想想滑板如何充当滑板者的延伸，或真实环境中的可供性如何使想象活动成为可能。真正的滑板者之眼，是在包含真实风险与社会学习的真实环境中，通过身体经验获得和编程的。任何不及此者都只是模仿，而且算不上高明的模仿。</p>
+<p><em>💡 表达与句法：“inseparable from and shaped by”以并列结构强调具身认知的双重约束；“Anything less than this is an imitation”收束全段，判断干脆，不留余地。</em></p>
+<p><strong>✨ 原文金句：</strong><em>“Absent the risk, the skill will never be acquired nor be reliable.” —— 没有风险，技能便永远无法习得，也无法可靠。</em></p>
+<p><strong>🔍 延伸启发：</strong>不妨自问：在自己熟悉的领域里，是否也有一双被技能重塑的“眼睛”？它让你看见了哪些旁人忽略的机会，又是否因回避风险而停滞在粗糙的初级阶段？</p>
+<p><strong>🎯 阅读建议：</strong>全文约六分钟，论证从三种“眼睛”的对比切入，经可供性、风险承担、社会学习与认知工具，最终落到具身认知。第三、四段关于风险与技能可靠性的分析最值得细读原文。</p>
 <hr/>
 <p><em>👇 以下为完整原文正文：《What does it take to see the world with a skater’s eye?》（<a href="https://psyche.co/ideas/what-does-it-take-to-see-the-world-with-a-skaters-eye">直达原网页</a>）</em></p>
 <p>Imagine that an architect, a sculptor and a skateboarder are visiting Manhattan. They find themselves in Foley Square, facing Centre Street. They are all sighted. In each one’s respective field of vision lies the New York County Courthouse and the Thurgood Marshall United States Courthouse, with Lorenzo Pace’s sculpture, <em>Triumph of the Human Spirit</em> (2000),<em> </em>in front of both. They are all having visual experiences of the same objects occupying this slice of the cityscape.</p>
@@ -573,29 +580,34 @@
 <p>The skater’s cognitive activity is inseparable from and shaped by how they are embodied</p>
 <p>This brings us to the role of social learning. Training the skater’s eye to see a handrail as skateable is a lot like training the mind to read a book. Both learning to read and learning to see the world as a skater are socially embedded activities. The skater’s eye may thus be best modelled as a ‘cognitive gadget’. The psychologist Cecilia Heyes introduced the concept of a <a href="https://aeon.co/essays/how-culture-works-with-evolution-to-produce-human-cognition">cognitive gadget</a> as part of a larger theory of specialised cognition. Cognitive gadgets are mechanisms that are products of cultural evolution. These specialised mechanisms build upon more domain-general mechanisms shaped by genetic evolution. Cognitive gadgets are the ‘mills’ that process our minds’ ‘grist’ (what we do and create). These mechanisms are shaped and programmed by social learning. Just as learning to read is an ability that can be neither simulated nor implanted, acquiring the skater’s eye requires continual doses of social and physical learning experiences. Thus, programming the skater’s eye, like learning to read, is labour intensive, requiring many hours of instruction and feedback.</p><p>Continuing the comparison between learning to read and learning to skate, the general mechanisms that the skater’s eye builds upon may be similar to those deployed when becoming literate, specifically mechanisms that enable us to recognise patterns. This capacity for pattern-recognition is goal-directed and may have witnessed its most early socially trained manifestations in early humans <a href="https://nationalhumanitiescenter.org/on-the-human/2010/08/the-evolved-apprentice/">acquiring</a> a forager’s eye. Consider, for instance, the difficulty of finding nutritive and safe plants and fruit without the support of collaborators guiding the intensive social learning to ‘see’ what they look like, or at least what looks like a fertile ecology for their growth. For example, few would suspect that the highly desirable matsutake mushrooms grow best in ‘clear-cut’ de-forested ecologies where emerging trees form symbiotic entanglements with these fungal nets and skeins.</p><p>By contrast, simply telling stories or showing examples of already foraged safe food is clearly insufficient to learn how to forage them in a clime of hostile imitators or seemingly dysbiotic ecologies. So too, even if a gamer were adept at playing The Legend of Zelda: Tears of the Kingdom, where foraging for digital health bonuses is common, it wouldn’t give them any capacity to forage for real food. One must actually be active in the process of real foraging to acquire the constitutive skilled capacity to see objects in one’s environment as food sources. Programming the forager’s eye involves bodily activity in a specific type of environment. The same is true of programming the literate eye and, in turn, the skater’s eye, as well as those of the architect and the sculptor.</p>
 <p>Given the central role of skill acquisition via bodily activity in specific types of environments when programming the skater’s eye, reflection on the skater’s eye provides reason for accepting a version of the embodied cognition hypothesis. The skater’s cognitive activity is inseparable from and shaped by how they are embodied (again, including their stance), the sensorimotor skills they possess, and the environment in which they are embedded. The cognitive activity constitutive of manifesting the skater’s eye can, further, be understood as extending into a skater’s environment. Just consider how the skateboard acts as an extension of the skater or how affordances in the skater’s real-world environment make imaginative activity possible. The authentic skater’s eye is acquired and programmed by bodily experiences in real environments involving genuine risk and social learning. Anything less than this is an imitation, and not a very good one at that.</p>]]></description>
-      <content:encoded><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐⭐⭐ <strong>8.8/10</strong> ｜ 📂 换个脑子想问题 ｜ ⏱️ 原文约 6 分钟 ｜ 📰 <em>Psyche</em></p>
-<blockquote><p><strong>💬 这篇在聊啥：</strong>建筑师看到的是房子，雕塑家看到的是石头，而滑板手看啥都是能拿来玩的花样。这文章其实在说：你经历过什么、吃过多少苦、跟谁一块玩，决定了你看世界的视角。行家和外行眼里，压根就不是同一个世界。</p></blockquote>
-<h3>📌 三个最值得看的点</h3><ul>
-<li><strong>行家眼里没“死物”：</strong>同样站在纽约的广场上，建筑师眼里全是 neoclassical 建筑，雕塑家盯着黑 granite 的质感，而滑板手眼里，那些台阶、栏杆全成了能拿来练招的玩具。专业眼光就是这么被日常习惯和技能硬生生练出来的。</li>
-<li><strong>本事是拿真摔真风险换来的：</strong>滑板手眼里能玩的东西，可不是凭空想象出来的，是一次次去陌生地方试错、甚至冒着受伤的风险硬生生磨出来的。没有真实的风险和摸爬滚打，根本培养不出这种独特的“职业直觉”。</li>
-<li><strong>看世界的眼光是个“社交小玩意”：</strong>这不只是个人的事，就像学认字一样，滑板手也是看着别人怎么玩、模仿着慢慢上道的。不管是老猎人认野菜，还是建筑师看楼房，这种特殊的洞察力其实都是文化和社交喂出来的脑力升级包。</li>
+      <content:encoded><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐⭐ <strong>8.7/10</strong> ｜ 📂 认知与学习 ｜ ⏱️ 原文约 6 分钟 ｜ 📰 <em>Psyche</em></p>
+<blockquote><p><strong>📌 核心论点：</strong>文章以建筑师、雕塑家和滑板者面对同一城市景观的不同感知为例，提出“滑板者的眼睛”这一概念，论证感知并非被动接收，而是由身体技能、风险承担与社会学习共同塑造的主动能力。</p></blockquote>
+<h3>🧭 论证脉络与看点</h3><ul>
+<li><strong>感知的个体差异：</strong>面对同一组建筑与雕塑，建筑师看到新古典主义空间，雕塑家看到花岗岩的雕刻可能，滑板者则看到可供滑行的表面与动作机会。三种“眼睛”表明，视觉经验的内容取决于观察者所拥有的技能储备。</li>
+<li><strong>可供性（affordance）与技能细化：</strong>滑板者将环境中的特征识别为滑行的“可供性”，即环境提供的行动可能。随着技能提升，其感知内容愈发精细，能察觉初学者无法辨识的细微差别；风险承担与技能可靠性同步增长，缺了风险，技能便无法真正习得。</li>
+<li><strong>社会学习与认知工具：</strong>滑板者的眼睛是一种“认知工具”（cognitive gadget），由文化演化塑造、经社会学习编程。如同识字需要持续的教学与反馈，习得滑板者的眼睛也依赖模仿他人与身体实践，而非单纯观看或想象。</li>
+<li><strong>具身认知的延伸：</strong>滑板者的认知活动与身体姿态、感觉运动技能及所处环境不可分割，甚至延伸至滑板本身。真正的滑板者之眼只能通过真实环境中的身体经验、风险与社会学习获得，任何捷径都只是拙劣的模仿。</li>
 </ul>
-<h3>📖 重点段落双语对照</h3>
-<p><strong>1. 【带眼光看世界】</strong></p>
-<blockquote><p>The skateboarder’s experience is at least as rich as the skilled perception of her companions. It is an experience tied to her possessing a unique collection of bodily skills constitutive of her identity as a skater. The skater sees the various features of Foley Square around the sculpture and features of the buildings as affording opportunities for skateboarding.</p></blockquote>
-<p><strong>译：</strong>滑板手眼里的世界，可一点不比旁边那俩专业人士差。她的这种感知力，全靠她身上那一套玩滑板的硬本事撑着——正因为她是滑板手，广场上的角角落落、建筑物的边边角角，在她眼里就全变成了能拿来踩着滑的现成道具。</p>
-<p><em>🔑 点拨：affording opportunities 这个词组用得真妙。它不是说建筑本来是干嘛用的，而是指“在特定的人眼里，这东西能拿来干点啥顺手的事”。</em></p>
-<p><strong>2. 【真摔才有真本事】</strong></p>
-<blockquote><p>Learning to actually ride the skateboard and execute manoeuvres involves performing increasingly more complex types of actions that involve taking greater risks. As one progresses further by developing new skills, there is still greater risk of injury. If one attempts a manoeuvre for the first time or tries a manoeuvre they can normally execute in an unfamiliar place or on a novel surface, then they are taking risks that result in their skill set becoming more fine-tuned and reliable.</p></blockquote>
-<p><strong>译：</strong>想真正学会骑滑板、玩出花样，就得硬着头皮挑战越来越难的动作，风险自然也越来越大。随着你不断解锁新技能，受伤的可能其实也在变高。但只要你敢在没去过的地方、或者从没试过的路面上，咬牙把新招式使出来，你的本事就是在这种担惊受怕里变得越来越靠谱、越来越精细的。</p>
-<p><em>🔑 点拨：fine-tuned 这个词常用来形容“调音”或“精细化调整”，用在这里特别生动，意思是你的技能像乐器一样，在一次次试错里被调得越来越准。</em></p>
-<p><strong>3. 【手艺是社交喂出来的】</strong></p>
-<blockquote><p>Training the skater’s eye to see a handrail as skateable is a lot like training the mind to read a book. Both learning to read and learning to see the world as a skater are socially embedded activities. The skater’s eye may thus be best modelled as a ‘cognitive gadget’.</p></blockquote>
-<p><strong>译：</strong>训练滑板手的眼光，让他们一眼看出楼梯扶手能不能拿来玩，其实跟教小孩子认字差不多。不管是学认字还是用滑板视角看世界，都离不开一群人一块儿泡着的社交环境。所以，这种独特眼光说白了就是一个靠文化熏陶出来的‘脑力升级包’。</p>
-<p><em>🔑 点拨：cognitive gadget 这个说法把复杂的心理学概念说得很接地气—— gadget 本来指各种随身小玩意，这里借来形容脑子里装的、靠文化和环境装配出来的小工具。</em></p>
-<p><strong>✨ 原文金句：</strong><em>“The authentic skater’s eye is acquired and programmed by bodily experiences in real environments involving genuine risk and social learning. Anything less than this is an imitation, and not a very good one at that.” —— 真正内行的眼光，只能在真实环境里冒着风险、靠着手把手的社交带教一点点砸出来；少了这个底子，别的都只是东施效颦，学得四不像而已。</em></p>
-<p><strong>🌱 今天就能试的小事：</strong>今天出门路上，试着挑一个你平时最熟、天天走的路口或建筑，换个职业同行（比如交警、外卖小哥或盲人）的脑子去瞅瞅，看看你能发现平时漏掉的什么新细节。</p>
-<p><strong>👀 要不要往下读原文：</strong>如果你最近对死气沉沉的日常有点审美疲劳，总觉得生活没啥新花样，建议滑到上面看看这篇；如果只想知道结论，看刚才那两句大白话就足够啦。</p>
+<h3>📖 重点段落双语精读</h3>
+<p><strong>1. 【三种眼睛】</strong></p>
+<blockquote><p>While they each see the same things, their experiences are not uniform. The architect is drawn to the buildings, seeing them as examples of neoclassical architecture. Never having set foot in either building, she can anticipate what it would feel like to enter those spaces. The architect’s way of seeing the courthouses we can identify as the architect’s eye. The sculptor can see that the sculpture is black granite and has a sense of what it would feel like to sculpt that medium to appear as it does. The sculptor possesses the sculptor’s eye.</p></blockquote>
+<p><strong>译文：</strong>尽管三人看到的是同样的景物，他们的体验却并不相同。建筑师被建筑吸引，将其视为新古典主义建筑的范例；她从未踏足这两座大楼，却能预想步入其中会是何种感受。建筑师观看法院大楼的这种方式，可称为“建筑师之眼”。雕塑家则能看出那件雕塑由黑色花岗岩雕成，并体会将这种材料雕琢成眼前模样会是何种手感。雕塑家拥有的是“雕塑家之眼”。</p>
+<p><em>💡 表达与句法：“drawn to”写出注意力的自然偏向，“anticipate what it would feel like”以虚拟语气呈现未至之地的身体预判，简洁而准确。</em></p>
+<p><strong>2. 【可供性与风险】</strong></p>
+<blockquote><p>Regarding risk-taking, programming the skater’s eye involves acquiring a bodily skill that results from exercising agency on a skateboard. Simply stepping on a skateboard involves taking a risk, even if minimal. Learning to actually ride the skateboard and execute manoeuvres involves performing increasingly more complex types of actions that involve taking greater risks. As one progresses further by developing new skills, there is still greater risk of injury. If one attempts a manoeuvre for the first time or tries a manoeuvre they can normally execute in an unfamiliar place or on a novel surface, then they are taking risks that result in their skill set becoming more fine-tuned and reliable. Absent the risk, the skill will never be acquired nor be reliable.</p></blockquote>
+<p><strong>译文：</strong>就风险承担而言，训练滑板者之眼意味着习得一种身体技能，而这种技能源自人在滑板上的主动作为。仅仅踏上滑板就已包含风险，哪怕微乎其微。学会真正滑行并完成动作，则要执行日益复杂的动作类型，承担更大的风险。随着新技能的不断开发，受伤的风险也随之上升。若首次尝试某个动作，或在陌生场地、新表面上尝试平时能完成的动作，所承担的风险会使技能组合变得更加精细、可靠。没有风险，技能便永远无法习得，也无法可靠。</p>
+<p><em>💡 表达与句法：“programming the skater’s eye”将感知训练比作编程，与后文“cognitive gadget”呼应；“Absent the risk”以介词短语作条件，干净有力。</em></p>
+<p><strong>3. 【认知工具】</strong></p>
+<blockquote><p>This brings us to the role of social learning. Training the skater’s eye to see a handrail as skateable is a lot like training the mind to read a book. Both learning to read and learning to see the world as a skater are socially embedded activities. The skater’s eye may thus be best modelled as a ‘cognitive gadget’. The psychologist Cecilia Heyes introduced the concept of a cognitive gadget as part of a larger theory of specialised cognition. Cognitive gadgets are mechanisms that are products of cultural evolution. These specialised mechanisms build upon more domain-general mechanisms shaped by genetic evolution. Cognitive gadgets are the ‘mills’ that process our minds’ ‘grist’ (what we do and create). These mechanisms are shaped and programmed by social learning.</p></blockquote>
+<p><strong>译文：</strong>这就引出了社会学习的作用。训练滑板者之眼把扶手看作可滑行的对象，与训练心智阅读一本书颇为相似。学习阅读与学习以滑板者的方式看世界，都是嵌入社会之中的活动。因此，滑板者之眼或许最适合被建模为一种“认知工具”。心理学家塞西莉亚·海斯提出“认知工具”概念，作为其专门认知理论的一部分。认知工具是文化演化的产物，这些专门机制建立在由基因演化塑造的、更具领域一般性的机制之上。认知工具是加工心智“原料”（我们所做与所创之物）的“磨坊”。这些机制由社会学习塑造和编程。</p>
+<p><em>💡 表达与句法：“socially embedded”与“mills/grist”的比喻相映成趣，前者点明社会性，后者以磨坊加工原料的意象说明认知工具的功能。</em></p>
+<p><strong>4. 【具身认知】</strong></p>
+<blockquote><p>Given the central role of skill acquisition via bodily activity in specific types of environments when programming the skater’s eye, reflection on the skater’s eye provides reason for accepting a version of the embodied cognition hypothesis. The skater’s cognitive activity is inseparable from and shaped by how they are embodied (again, including their stance), the sensorimotor skills they possess, and the environment in which they are embedded. The cognitive activity constitutive of manifesting the skater’s eye can, further, be understood as extending into a skater’s environment. Just consider how the skateboard acts as an extension of the skater or how affordances in the skater’s real-world environment make imaginative activity possible. The authentic skater’s eye is acquired and programmed by bodily experiences in real environments involving genuine risk and social learning. Anything less than this is an imitation, and not a very good one at that.</p></blockquote>
+<p><strong>译文：</strong>鉴于通过特定环境中的身体活动习得技能在训练滑板者之眼中居于核心地位，对滑板者之眼的反思为接受某种版本的具身认知假说提供了理由。滑板者的认知活动与其身体存在方式（同样包括站姿）、所拥有的感觉运动技能以及所处环境密不可分，并受其塑造。体现滑板者之眼的认知活动，还可被理解为延伸至滑板者的环境之中。只需想想滑板如何充当滑板者的延伸，或真实环境中的可供性如何使想象活动成为可能。真正的滑板者之眼，是在包含真实风险与社会学习的真实环境中，通过身体经验获得和编程的。任何不及此者都只是模仿，而且算不上高明的模仿。</p>
+<p><em>💡 表达与句法：“inseparable from and shaped by”以并列结构强调具身认知的双重约束；“Anything less than this is an imitation”收束全段，判断干脆，不留余地。</em></p>
+<p><strong>✨ 原文金句：</strong><em>“Absent the risk, the skill will never be acquired nor be reliable.” —— 没有风险，技能便永远无法习得，也无法可靠。</em></p>
+<p><strong>🔍 延伸启发：</strong>不妨自问：在自己熟悉的领域里，是否也有一双被技能重塑的“眼睛”？它让你看见了哪些旁人忽略的机会，又是否因回避风险而停滞在粗糙的初级阶段？</p>
+<p><strong>🎯 阅读建议：</strong>全文约六分钟，论证从三种“眼睛”的对比切入，经可供性、风险承担、社会学习与认知工具，最终落到具身认知。第三、四段关于风险与技能可靠性的分析最值得细读原文。</p>
 <hr/>
 <p><em>👇 以下为完整原文正文：《What does it take to see the world with a skater’s eye?》（<a href="https://psyche.co/ideas/what-does-it-take-to-see-the-world-with-a-skaters-eye">直达原网页</a>）</em></p>
 <p>Imagine that an architect, a sculptor and a skateboarder are visiting Manhattan. They find themselves in Foley Square, facing Centre Street. They are all sighted. In each one’s respective field of vision lies the New York County Courthouse and the Thurgood Marshall United States Courthouse, with Lorenzo Pace’s sculpture, <em>Triumph of the Human Spirit</em> (2000),<em> </em>in front of both. They are all having visual experiences of the same objects occupying this slice of the cityscape.</p>
@@ -616,40 +628,277 @@
 <p>Given the central role of skill acquisition via bodily activity in specific types of environments when programming the skater’s eye, reflection on the skater’s eye provides reason for accepting a version of the embodied cognition hypothesis. The skater’s cognitive activity is inseparable from and shaped by how they are embodied (again, including their stance), the sensorimotor skills they possess, and the environment in which they are embedded. The cognitive activity constitutive of manifesting the skater’s eye can, further, be understood as extending into a skater’s environment. Just consider how the skateboard acts as an extension of the skater or how affordances in the skater’s real-world environment make imaginative activity possible. The authentic skater’s eye is acquired and programmed by bodily experiences in real environments involving genuine risk and social learning. Anything less than this is an imitation, and not a very good one at that.</p>]]></content:encoded>
     </item>
     <item>
-      <title>【⭐9.0｜全球视野】当技术越来越便宜，真正卡住我们的到底是什么？（TE Weekly · 经济学人精读）</title>
+      <title>【⭐8.7｜生活哲学】如何更好地坠入爱河：一份清醒着迷的指南（The Marginalian）</title>
+      <link>https://www.themarginalian.org/2026/12/23/love-enchantment/</link>
+      <guid isPermaLink="false">ai-capy-8da2aff0ef8f2f9c</guid>
+      <pubDate>Thu, 24 Dec 2026 02:11:18 +0000</pubDate>
+      <category>生活哲学</category>
+      <description><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐⭐ <strong>8.7/10</strong> ｜ 📂 生活哲学 ｜ ⏱️ 原文约 6 分钟 ｜ 📰 <em>The Marginalian</em></p>
+<blockquote><p><strong>📌 核心论点：</strong>文章借人类学家帕特里克·柯里的《艺术与着迷》辨析真爱与虚假着迷：真正的着迷无法被意志制造或占有，它发生在差异的缝隙之间，以惊奇而非掌控为底色。</p></blockquote>
+<h3>🧭 论证脉络与看点</h3><ul>
+<li><strong>着迷与意志的对立：</strong>柯里指出，着迷不是主动为之，而是发生在人身上的事。一旦试图制造某种结果、驱使他人或自己，或成为这种欲望的对象，着迷便已缺席，因为此时人处于投射与交易的心态之中。</li>
+<li><strong>差异而非相似是着迷的引擎：</strong>着迷的关系通常跨越一道差异的鸿沟，边界仍在，但被连接所超越。威廉·詹姆斯认为，深爱着普通人的杰克反而更接近真相，因为着迷的现实比日常现实与梦境都更真实。</li>
+<li><strong>不可占有才是真爱：</strong>柯里将真爱定义为“对他人不带占有欲的爱”，并以音乐家马丁·海斯与尼克·凯夫为例说明，真正的着迷是持续与对方的奥秘相遇，只能以惊奇之心持守，无法用言语或观念占有。</li>
+</ul>
+<h3>📖 重点段落双语精读</h3>
+<p><strong>1. 【着迷与意志的对立】</strong></p>
+<blockquote><p>Enchantment is not something you do; it’s something that happens to you. Its opposite is thus will and all its relations… When and where you are trying to make something happen, or make someone (including yourself) do something — or when you are the object of those desires — enchantment is absent.</p></blockquote>
+<p><strong>译文：</strong>着迷不是你去做的某件事，而是发生在你身上的事。因此，它的对立面是意志以及意志的一切关联……当你试图促成某件事，或驱使某人（包括你自己）去做某事——或者当你成为这类欲望的对象——着迷便不在场。</p>
+<p><em>💡 表达与句法：“not something you do; it’s something that happens to you”以极简对仗点明被动性；“the object of those desires”中的 object 兼有“对象”与“客体”的双关，中文以“对象”保留其分寸。</em></p>
+<p><strong>2. 【差异作为着迷的引擎】</strong></p>
+<blockquote><p>Paradoxically, the engine of enchantment is not similarity but complementarity, which implies difference. It is the hand that touches another across the abyss between us. A generation after Mary Oliver contemplated how differences bring couples closer together, Curry observes: Enchanted relationship takes place as an encounter, typically across a gap of difference. The boundaries remain, but in being bridged they cease to matter… transcended in connection.</p></blockquote>
+<p><strong>译文：</strong>悖论在于，着迷的引擎并非相似，而是互补，而互补意味着差异。它是越过你我之间深渊、伸向对方的那只手。玛丽·奥利弗曾思索差异如何让伴侣靠得更近，一代人之后，柯里写道：着迷的关系以相遇的方式发生，通常跨越一道差异的鸿沟。边界依然存在，但一旦被连接所跨越，便不再重要……在联结中被超越。</p>
+<p><em>💡 表达与句法：“the hand that touches another across the abyss between us”是全文最有力的意象，abyss 与 hand 形成张力；“cease to matter… transcended in connection”以短句收束，节奏干净。</em></p>
+<p><strong>3. 【着迷不可被命令】</strong></p>
+<blockquote><p>Because no one is in charge, enchantment is wild, unbiddable. That inconvenient truth means that although it can be invited, it cannot be created, commanded, or managed.</p></blockquote>
+<p><strong>译文：</strong>因为无人掌管，着迷是野性的、不听从号令的。这一令人不便的真相意味着：它可以被邀请，却无法被制造、命令或管理。</p>
+<p><em>💡 表达与句法：“wild, unbiddable”两个形容词并列，简洁有力；invited 与 created/commanded/managed 的动词梯度，精准划出“可邀请不可制造”的界线。</em></p>
+<p><strong>4. 【真爱是不带占有欲的相遇】</strong></p>
+<blockquote><p>In such love, “the movement starts with delight but exceeds it” — something it shares with music. The parallel is apt, for the etymology of the word itself — from the Latin, then Old French en chantment — means “to be in a song.” … Nick Cave — whose three-decade relationship with his wife Susie may be the truest love I know — echoes this in his breathtaking book-length love letter to her: Through the countless words I have written about Susie, in song and prose… Susie remains as much a mystery to me now as when I first saw her.</p></blockquote>
+<p><strong>译文：</strong>在这样的爱中，“运动始于愉悦，却超越愉悦”——这一点与音乐相通。这一类比恰如其分，因为着迷一词的词源——经由拉丁语与古法语 en chantment——本义正是“置身于一首歌中”。……尼克·凯夫与妻子苏西三十年的关系，或许是我所知最接近真爱的样子；他在那封令人屏息的书信体情书中呼应了这一点：尽管我在歌与散文中写过无数关于苏西的文字……她对我而言，仍如初见时一样是个谜。</p>
+<p><em>💡 表达与句法：“starts with delight but exceeds it”以 exceed 一词道出着迷的超越性；词源“to be in a song”把 enchantment 与音乐、与“被容纳而非占有”的体验连成一线。</em></p>
+<p><strong>✨ 原文金句：</strong><em>“All true enchantments fade in time… A false enchantment can all too easily last a lifetime.” —— 所有真正的着迷终将随时间淡去……而虚假的着迷，却太容易持续一生。</em></p>
+<p><strong>🔍 延伸启发：</strong>不妨自问：在亲密关系或热爱之事中，我是在邀请相遇，还是在试图制造结果、管理对方？把“想要拥有”换成“愿意惊奇”，或许是更清醒的靠近方式。</p>
+<p><strong>🎯 阅读建议：</strong>全文约六分钟，结构由奥登与托尔金的引语切入，经柯里的辨析推进至音乐与爱情案例。最值得通读的是“差异作为着迷引擎”与“不可占有”两节，可对照原文细读。</p>
+<hr/>
+<p><em>👇 以下为完整原文正文：《How to Fall in Love Better: A Field Guide to Enlightened Enchantment》（<a href="https://www.themarginalian.org/2026/12/23/love-enchantment/">直达原网页</a>）</em></p>
+<p><a href="https://www.amazon.com/Enchantment-Contemporary-Liminality-Patrick-Curry/dp/1032404671/?tag=braipick-20"><img alt="How to Fall in Love Better: A Field Guide to Enlightened Enchantment" src="https://www.themarginalian.org/wp-content/uploads/2026/09/artandenchantment_curry-320x483.avif"/></a></p><p>Enchantment, J.R.R. Tolkien believed, is <a href="https://www.themarginalian.org/2026/09/15/tolkien-faery/">“as necessary for the health and complete functioning of the Human as is sunlight for physical life.”</a> But enchantment is a story we tell ourselves that tells us back to ourselves, and like every story, it can be true or false. </p>
+<p>Love is the most powerful enchantment we know, the most transformative if true and the most dangerous if false.</p>
+<p>“When we are falsely enchanted, we desire either to possess the enchanting being or be possessed by it,” W.H. Auden observed in <a href="https://www.themarginalian.org/2016/05/10/w-h-auden-commonplace-book-doubt-truth-enchantment/">one of the most insightful things I have ever read</a>, adding the haunting admonition: “All true enchantments fade in time… A false enchantment can all too easily last a lifetime.”</p>
+<p>False enchantments are those we cast upon ourselves — by confusing love and longing, by mistaking the myths of our culture for our own truths, by replaying <a href="https://www.themarginalian.org/2021/10/20/love-chekhov-the-darling-saunders/">the patterns that keep breaking our hearts</a>. True enchantments come unbidden, take us by surprise, defy wish and will. True love, then, is a kind of enlightened enchantment — <a href="https://www.themarginalian.org/2019/02/25/love-and-saint-augustine-hannah-arendt/">haunted, yes, by the fundament of loss</a>, but redeemed by how it sharpens and magnifies our contact with life, how it allows us, paradoxically, to touch the bare skin of reality and tremble with bewilderment that such a wonder is possible.</p>
+<a href="https://www.themarginalian.org/2026/03/19/reweaving-the-rainbow/"><img alt="" src="https://i0.wp.com/www.themarginalian.org/wp-content/uploads/2026/09/poppy_MariaPopova.jpg?w=680&amp;ssl=1"/></a>Art from <a href="https://www.themarginalian.org/2026/03/19/reweaving-the-rainbow/"><em>Reweaving the Rainbow</em></a>
+<p>In <a href="https://www.amazon.com/Enchantment-Contemporary-Liminality-Patrick-Curry/dp/1032404671/?tag=braipick-20"><strong><em>Art and Enchantment: How Wonder Works</em></strong></a> (<a href="https://search.worldcat.org/title/1368315622"><em>public library</em></a>), anthropologist and ecological philosopher Patrick Curry offers a field guide to the difficult discernment of the true from the false, treating love as both a special case of and a fulcrum for our arts, both love and art being a way of “adding to, while partaking of, the creative processes of life itself.”</p>
+<p>In a sentiment that conjures up that lovely line from <em>The Velveteen Rabbit</em> — “Real isn’t how you are made… It’s a thing that happens to you.” — he writes:</p>
+<blockquote><p>Enchantment is not something you do; it’s something that happens to you. Its opposite is thus will and all its relations… When and where you are trying to make something happen, or make someone (including yourself) do something — or when you are the object of those desires — enchantment is absent.</p></blockquote>
+<p>It is absent because then you are in projection, in a transactional paradigm, exerting an effort in order to be repaid by a desired end. Curry writes:</p>
+<blockquote><p>Enchantment is fundamentally relational. It is wonder at, or enchantment by, another… Apprehending the enchanting other, one is apprehended by them.</p>
+<p>[…]</p>
+<p>The other party in this process can be anyone or anything: a human being, another animal, a plant, a place, a sight, sound, smell, taste, texture, or even an idea. But we are a particular kind of being — not random, infinitely variable or, in that self-flattering delusion, universal – so enchantment tends to happen in certain domains: principally love, art, religion, food and drink, learning, sport, humour, and nature.</p></blockquote>
+<p>Paradoxically, the engine of enchantment is not similarity but complementarity, which implies difference. It is the hand that touches another across <a href="https://www.themarginalian.org/2025/01/16/abyss/">the abyss between us</a>. A generation after Mary Oliver contemplated <a href="https://www.themarginalian.org/2015/09/10/mary-oliver-long-life-love-differences/">how differences bring couples closer together</a>, Curry observes:</p>
+<blockquote><p>Enchanted relationship takes place as an encounter, typically across a gap of difference. The boundaries remain, but in being bridged they cease to matter… transcended in connection. When that happens, you are in enchantment’s realm: the more-than-human, which includes but also exceeds the human. However, friendship — less showy than erotic love — can run just as deep, and is often more enduring.</p></blockquote>
+<p>With an eye to Wallace Stevens’s koan-like pronouncement that “in the presence of extraordinary actuality, consciousness takes the place of reality,” Curry reflects:</p>
+<blockquote><p><a href="https://themarginalian.org/tag/william-james">William James</a> once asked of a scenario where Jack is deeply in love with Jill, whom everyone else sees as perfectly ordinary: who sees her more as she truly is? He answered, surely it is Jack; he apprehends a truth about Jill which is inaccessible to the rest of us. That is why enchantment doesn’t have the qualities of a dream, or a spell, but rather of reality. Indeed, enchanted reality is more real than either ordinary reality or dreams, which are daylight reason’s inversion but not its opposite. In this sense, enchantment is our baseline natural condition while, as Stevens says, so-called realism “is a corruption of reality.”</p></blockquote>
+<p>This dreamlike quality also means that enchantment is impervious to the workings of the will, untouchable by the commands and petitions of our ordinary waking consciousness:</p>
+<blockquote><p>Because no one is in charge, enchantment is wild, unbiddable. That inconvenient truth means that although it can be invited, it cannot be created, commanded, or managed.</p></blockquote>
+<a href="https://www.themarginalian.org/2024/07/26/almanac-of-birds/"><img alt="" src="https://i0.wp.com/www.themarginalian.org/wp-content/uploads/2024/07/SnakeBird.jpg?resize=680%2C1052&amp;ssl=1"/></a>Art from <a href="https://www.themarginalian.org/2024/07/26/almanac-of-birds/"><em>An Almanac of Birds: Divinations for Uncertain Days</em></a>. (Available as <a href="https://society6.com/product/bird-divinations-snake-bird-about-almanacofbirdsorg_print?curator=brainpicker">a print</a> and as <a href="https://society6.com/product/bird-divinations-snake-bird-about-almanacofbirdsorg_cards?curator=brainpicker">stationery cards</a>, benefitting the Audubon Society.)
+<p>This aspect of enchantment may be the supreme reminder that we are children of chance, a felicitous accident of atoms. We may have the illusion of choice — an illusion Adrienne Rich so poignantly ventriloquized in her insistence that <a href="https://www.themarginalian.org/2012/12/14/adrienne-rich-on-love-loss-happiness-creativity/">“no one’s fated or doomed to love anyone”</a> — but it is only ever an illusion, one James Baldwin so poignantly annihilated when he observed that <a href="https://www.themarginalian.org/2021/06/06/james-baldwin-giovannis-room-love-choice/">“people can’t, unhappily, invent their mooring posts, their lovers and their friends, anymore than they can invent their parents.”</a> Unable to bear that something as indifferent as chance may steer the course of our lives, we give it a valence and call it fate. But the feeling of fatedness is simply a measure of our hunger for meaning. Curry writes:</p>
+<blockquote><p>In the sharpest possible contrast with the boredom, despair and ultimately nihilism of serious disenchantment… experiences of enchantment are intensely meaningful. On that account, they are also fateful… Even refusing the enchantment — difficult, but possible — is fateful, because you always do it too late; you have already been affected, so the refusal too will prove momentous… When one is enchanted, and the world therefore overflows with fateful meaning, we could say that one is living mythically.</p></blockquote>
+<p>This is where Amy Lowell’s <a href="https://www.themarginalian.org/2022/06/30/amy-lowell-legends/">taxonomy of myths, facts, and poetic truth</a> is useful — because in enchantment, while living mythically, one is also living more truthfully; in enchanted love — which Curry defines as “the unpossessive love of another” — one is loving more truly. </p>
+<p>In such love, “the movement starts with delight but exceeds it” — something it shares with music. The parallel is apt, for the etymology of the word itself — from the Latin, then Old French <em>en chantment</em> — means “to be in a song.” This may be why a musician’s relationship to the music offers the finest field guide to the unpossessive love at the heart of true enchantment. Curry quotes the virtuosic Irish fiddler Martin Hayes:</p>
+<blockquote><p>To get to the essence of music, I more often spend time talking about it and hoping for it than achieving it… It’s when I finally accept that I’ve completely missed the point, and that I don’t really get it, that I have this moment when I get it. And of course I want to put my arms around it, I want to put it in a bottle, I want to keep it, I want to store it, I love it, and I can’t. And I have to let go of it again.</p></blockquote>
+<p>Nick Cave — whose three-decade relationship with his wife Susie may be the truest love I know — echoes this in his breathtaking <a href="https://www.amazon.com/Susie-Nick-Cave/dp/0500029857/?tag=brainpick=20">book-length love letter to her</a>:</p>
+<blockquote><p>Through the countless words I have written about Susie, in song and prose… Susie remains as much a mystery to me now as when I first saw her.</p></blockquote>
+<p>All true enchantment may be just this — an ongoing encounter with the mystery of the other, which can never be possessed in words or ideas, only held in wonder.</p>
+<hr/><h3>donating = loving</h3><p>For seventeen years, I have been spending hundreds of hours and thousands of dollars each month composing <em>The Marginalian</em> (which <a href="https://www.themarginalian.org/2021/10/22/brain-pickings-becoming-the-marginalian/">bore the outgrown name <em>Brain Pickings</em></a> for its first fifteen years). It has remained free and ad-free and alive thanks to patronage from readers. I have no staff, no interns, no assistant — a thoroughly one-woman labor of love that is also my life and my livelihood. If this labor makes your own life more livable in any way, please consider lending a helping hand with a <a href="https://www.themarginalian.org/donate/">donation</a>. Your support makes all the difference.</p>
+<hr/>
+<h3>newsletter</h3>
+<p><em>The Marginalian</em> has a free weekly newsletter. It comes out on Sundays and offers the week’s most inspiring reading. Here’s <a href="https://mailchi.mp/brainpickings/janna-levin-rebecca-elson-anne-lamott-james-gleick">what to expect</a>. Like? <a href="https://www.themarginalian.org/newsletter/">Sign up.</a></p>]]></description>
+      <content:encoded><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐⭐ <strong>8.7/10</strong> ｜ 📂 生活哲学 ｜ ⏱️ 原文约 6 分钟 ｜ 📰 <em>The Marginalian</em></p>
+<blockquote><p><strong>📌 核心论点：</strong>文章借人类学家帕特里克·柯里的《艺术与着迷》辨析真爱与虚假着迷：真正的着迷无法被意志制造或占有，它发生在差异的缝隙之间，以惊奇而非掌控为底色。</p></blockquote>
+<h3>🧭 论证脉络与看点</h3><ul>
+<li><strong>着迷与意志的对立：</strong>柯里指出，着迷不是主动为之，而是发生在人身上的事。一旦试图制造某种结果、驱使他人或自己，或成为这种欲望的对象，着迷便已缺席，因为此时人处于投射与交易的心态之中。</li>
+<li><strong>差异而非相似是着迷的引擎：</strong>着迷的关系通常跨越一道差异的鸿沟，边界仍在，但被连接所超越。威廉·詹姆斯认为，深爱着普通人的杰克反而更接近真相，因为着迷的现实比日常现实与梦境都更真实。</li>
+<li><strong>不可占有才是真爱：</strong>柯里将真爱定义为“对他人不带占有欲的爱”，并以音乐家马丁·海斯与尼克·凯夫为例说明，真正的着迷是持续与对方的奥秘相遇，只能以惊奇之心持守，无法用言语或观念占有。</li>
+</ul>
+<h3>📖 重点段落双语精读</h3>
+<p><strong>1. 【着迷与意志的对立】</strong></p>
+<blockquote><p>Enchantment is not something you do; it’s something that happens to you. Its opposite is thus will and all its relations… When and where you are trying to make something happen, or make someone (including yourself) do something — or when you are the object of those desires — enchantment is absent.</p></blockquote>
+<p><strong>译文：</strong>着迷不是你去做的某件事，而是发生在你身上的事。因此，它的对立面是意志以及意志的一切关联……当你试图促成某件事，或驱使某人（包括你自己）去做某事——或者当你成为这类欲望的对象——着迷便不在场。</p>
+<p><em>💡 表达与句法：“not something you do; it’s something that happens to you”以极简对仗点明被动性；“the object of those desires”中的 object 兼有“对象”与“客体”的双关，中文以“对象”保留其分寸。</em></p>
+<p><strong>2. 【差异作为着迷的引擎】</strong></p>
+<blockquote><p>Paradoxically, the engine of enchantment is not similarity but complementarity, which implies difference. It is the hand that touches another across the abyss between us. A generation after Mary Oliver contemplated how differences bring couples closer together, Curry observes: Enchanted relationship takes place as an encounter, typically across a gap of difference. The boundaries remain, but in being bridged they cease to matter… transcended in connection.</p></blockquote>
+<p><strong>译文：</strong>悖论在于，着迷的引擎并非相似，而是互补，而互补意味着差异。它是越过你我之间深渊、伸向对方的那只手。玛丽·奥利弗曾思索差异如何让伴侣靠得更近，一代人之后，柯里写道：着迷的关系以相遇的方式发生，通常跨越一道差异的鸿沟。边界依然存在，但一旦被连接所跨越，便不再重要……在联结中被超越。</p>
+<p><em>💡 表达与句法：“the hand that touches another across the abyss between us”是全文最有力的意象，abyss 与 hand 形成张力；“cease to matter… transcended in connection”以短句收束，节奏干净。</em></p>
+<p><strong>3. 【着迷不可被命令】</strong></p>
+<blockquote><p>Because no one is in charge, enchantment is wild, unbiddable. That inconvenient truth means that although it can be invited, it cannot be created, commanded, or managed.</p></blockquote>
+<p><strong>译文：</strong>因为无人掌管，着迷是野性的、不听从号令的。这一令人不便的真相意味着：它可以被邀请，却无法被制造、命令或管理。</p>
+<p><em>💡 表达与句法：“wild, unbiddable”两个形容词并列，简洁有力；invited 与 created/commanded/managed 的动词梯度，精准划出“可邀请不可制造”的界线。</em></p>
+<p><strong>4. 【真爱是不带占有欲的相遇】</strong></p>
+<blockquote><p>In such love, “the movement starts with delight but exceeds it” — something it shares with music. The parallel is apt, for the etymology of the word itself — from the Latin, then Old French en chantment — means “to be in a song.” … Nick Cave — whose three-decade relationship with his wife Susie may be the truest love I know — echoes this in his breathtaking book-length love letter to her: Through the countless words I have written about Susie, in song and prose… Susie remains as much a mystery to me now as when I first saw her.</p></blockquote>
+<p><strong>译文：</strong>在这样的爱中，“运动始于愉悦，却超越愉悦”——这一点与音乐相通。这一类比恰如其分，因为着迷一词的词源——经由拉丁语与古法语 en chantment——本义正是“置身于一首歌中”。……尼克·凯夫与妻子苏西三十年的关系，或许是我所知最接近真爱的样子；他在那封令人屏息的书信体情书中呼应了这一点：尽管我在歌与散文中写过无数关于苏西的文字……她对我而言，仍如初见时一样是个谜。</p>
+<p><em>💡 表达与句法：“starts with delight but exceeds it”以 exceed 一词道出着迷的超越性；词源“to be in a song”把 enchantment 与音乐、与“被容纳而非占有”的体验连成一线。</em></p>
+<p><strong>✨ 原文金句：</strong><em>“All true enchantments fade in time… A false enchantment can all too easily last a lifetime.” —— 所有真正的着迷终将随时间淡去……而虚假的着迷，却太容易持续一生。</em></p>
+<p><strong>🔍 延伸启发：</strong>不妨自问：在亲密关系或热爱之事中，我是在邀请相遇，还是在试图制造结果、管理对方？把“想要拥有”换成“愿意惊奇”，或许是更清醒的靠近方式。</p>
+<p><strong>🎯 阅读建议：</strong>全文约六分钟，结构由奥登与托尔金的引语切入，经柯里的辨析推进至音乐与爱情案例。最值得通读的是“差异作为着迷引擎”与“不可占有”两节，可对照原文细读。</p>
+<hr/>
+<p><em>👇 以下为完整原文正文：《How to Fall in Love Better: A Field Guide to Enlightened Enchantment》（<a href="https://www.themarginalian.org/2026/12/23/love-enchantment/">直达原网页</a>）</em></p>
+<p><a href="https://www.amazon.com/Enchantment-Contemporary-Liminality-Patrick-Curry/dp/1032404671/?tag=braipick-20"><img alt="How to Fall in Love Better: A Field Guide to Enlightened Enchantment" src="https://www.themarginalian.org/wp-content/uploads/2026/09/artandenchantment_curry-320x483.avif"/></a></p><p>Enchantment, J.R.R. Tolkien believed, is <a href="https://www.themarginalian.org/2026/09/15/tolkien-faery/">“as necessary for the health and complete functioning of the Human as is sunlight for physical life.”</a> But enchantment is a story we tell ourselves that tells us back to ourselves, and like every story, it can be true or false. </p>
+<p>Love is the most powerful enchantment we know, the most transformative if true and the most dangerous if false.</p>
+<p>“When we are falsely enchanted, we desire either to possess the enchanting being or be possessed by it,” W.H. Auden observed in <a href="https://www.themarginalian.org/2016/05/10/w-h-auden-commonplace-book-doubt-truth-enchantment/">one of the most insightful things I have ever read</a>, adding the haunting admonition: “All true enchantments fade in time… A false enchantment can all too easily last a lifetime.”</p>
+<p>False enchantments are those we cast upon ourselves — by confusing love and longing, by mistaking the myths of our culture for our own truths, by replaying <a href="https://www.themarginalian.org/2021/10/20/love-chekhov-the-darling-saunders/">the patterns that keep breaking our hearts</a>. True enchantments come unbidden, take us by surprise, defy wish and will. True love, then, is a kind of enlightened enchantment — <a href="https://www.themarginalian.org/2019/02/25/love-and-saint-augustine-hannah-arendt/">haunted, yes, by the fundament of loss</a>, but redeemed by how it sharpens and magnifies our contact with life, how it allows us, paradoxically, to touch the bare skin of reality and tremble with bewilderment that such a wonder is possible.</p>
+<a href="https://www.themarginalian.org/2026/03/19/reweaving-the-rainbow/"><img alt="" src="https://i0.wp.com/www.themarginalian.org/wp-content/uploads/2026/09/poppy_MariaPopova.jpg?w=680&amp;ssl=1"/></a>Art from <a href="https://www.themarginalian.org/2026/03/19/reweaving-the-rainbow/"><em>Reweaving the Rainbow</em></a>
+<p>In <a href="https://www.amazon.com/Enchantment-Contemporary-Liminality-Patrick-Curry/dp/1032404671/?tag=braipick-20"><strong><em>Art and Enchantment: How Wonder Works</em></strong></a> (<a href="https://search.worldcat.org/title/1368315622"><em>public library</em></a>), anthropologist and ecological philosopher Patrick Curry offers a field guide to the difficult discernment of the true from the false, treating love as both a special case of and a fulcrum for our arts, both love and art being a way of “adding to, while partaking of, the creative processes of life itself.”</p>
+<p>In a sentiment that conjures up that lovely line from <em>The Velveteen Rabbit</em> — “Real isn’t how you are made… It’s a thing that happens to you.” — he writes:</p>
+<blockquote><p>Enchantment is not something you do; it’s something that happens to you. Its opposite is thus will and all its relations… When and where you are trying to make something happen, or make someone (including yourself) do something — or when you are the object of those desires — enchantment is absent.</p></blockquote>
+<p>It is absent because then you are in projection, in a transactional paradigm, exerting an effort in order to be repaid by a desired end. Curry writes:</p>
+<blockquote><p>Enchantment is fundamentally relational. It is wonder at, or enchantment by, another… Apprehending the enchanting other, one is apprehended by them.</p>
+<p>[…]</p>
+<p>The other party in this process can be anyone or anything: a human being, another animal, a plant, a place, a sight, sound, smell, taste, texture, or even an idea. But we are a particular kind of being — not random, infinitely variable or, in that self-flattering delusion, universal – so enchantment tends to happen in certain domains: principally love, art, religion, food and drink, learning, sport, humour, and nature.</p></blockquote>
+<p>Paradoxically, the engine of enchantment is not similarity but complementarity, which implies difference. It is the hand that touches another across <a href="https://www.themarginalian.org/2025/01/16/abyss/">the abyss between us</a>. A generation after Mary Oliver contemplated <a href="https://www.themarginalian.org/2015/09/10/mary-oliver-long-life-love-differences/">how differences bring couples closer together</a>, Curry observes:</p>
+<blockquote><p>Enchanted relationship takes place as an encounter, typically across a gap of difference. The boundaries remain, but in being bridged they cease to matter… transcended in connection. When that happens, you are in enchantment’s realm: the more-than-human, which includes but also exceeds the human. However, friendship — less showy than erotic love — can run just as deep, and is often more enduring.</p></blockquote>
+<p>With an eye to Wallace Stevens’s koan-like pronouncement that “in the presence of extraordinary actuality, consciousness takes the place of reality,” Curry reflects:</p>
+<blockquote><p><a href="https://themarginalian.org/tag/william-james">William James</a> once asked of a scenario where Jack is deeply in love with Jill, whom everyone else sees as perfectly ordinary: who sees her more as she truly is? He answered, surely it is Jack; he apprehends a truth about Jill which is inaccessible to the rest of us. That is why enchantment doesn’t have the qualities of a dream, or a spell, but rather of reality. Indeed, enchanted reality is more real than either ordinary reality or dreams, which are daylight reason’s inversion but not its opposite. In this sense, enchantment is our baseline natural condition while, as Stevens says, so-called realism “is a corruption of reality.”</p></blockquote>
+<p>This dreamlike quality also means that enchantment is impervious to the workings of the will, untouchable by the commands and petitions of our ordinary waking consciousness:</p>
+<blockquote><p>Because no one is in charge, enchantment is wild, unbiddable. That inconvenient truth means that although it can be invited, it cannot be created, commanded, or managed.</p></blockquote>
+<a href="https://www.themarginalian.org/2024/07/26/almanac-of-birds/"><img alt="" src="https://i0.wp.com/www.themarginalian.org/wp-content/uploads/2024/07/SnakeBird.jpg?resize=680%2C1052&amp;ssl=1"/></a>Art from <a href="https://www.themarginalian.org/2024/07/26/almanac-of-birds/"><em>An Almanac of Birds: Divinations for Uncertain Days</em></a>. (Available as <a href="https://society6.com/product/bird-divinations-snake-bird-about-almanacofbirdsorg_print?curator=brainpicker">a print</a> and as <a href="https://society6.com/product/bird-divinations-snake-bird-about-almanacofbirdsorg_cards?curator=brainpicker">stationery cards</a>, benefitting the Audubon Society.)
+<p>This aspect of enchantment may be the supreme reminder that we are children of chance, a felicitous accident of atoms. We may have the illusion of choice — an illusion Adrienne Rich so poignantly ventriloquized in her insistence that <a href="https://www.themarginalian.org/2012/12/14/adrienne-rich-on-love-loss-happiness-creativity/">“no one’s fated or doomed to love anyone”</a> — but it is only ever an illusion, one James Baldwin so poignantly annihilated when he observed that <a href="https://www.themarginalian.org/2021/06/06/james-baldwin-giovannis-room-love-choice/">“people can’t, unhappily, invent their mooring posts, their lovers and their friends, anymore than they can invent their parents.”</a> Unable to bear that something as indifferent as chance may steer the course of our lives, we give it a valence and call it fate. But the feeling of fatedness is simply a measure of our hunger for meaning. Curry writes:</p>
+<blockquote><p>In the sharpest possible contrast with the boredom, despair and ultimately nihilism of serious disenchantment… experiences of enchantment are intensely meaningful. On that account, they are also fateful… Even refusing the enchantment — difficult, but possible — is fateful, because you always do it too late; you have already been affected, so the refusal too will prove momentous… When one is enchanted, and the world therefore overflows with fateful meaning, we could say that one is living mythically.</p></blockquote>
+<p>This is where Amy Lowell’s <a href="https://www.themarginalian.org/2022/06/30/amy-lowell-legends/">taxonomy of myths, facts, and poetic truth</a> is useful — because in enchantment, while living mythically, one is also living more truthfully; in enchanted love — which Curry defines as “the unpossessive love of another” — one is loving more truly. </p>
+<p>In such love, “the movement starts with delight but exceeds it” — something it shares with music. The parallel is apt, for the etymology of the word itself — from the Latin, then Old French <em>en chantment</em> — means “to be in a song.” This may be why a musician’s relationship to the music offers the finest field guide to the unpossessive love at the heart of true enchantment. Curry quotes the virtuosic Irish fiddler Martin Hayes:</p>
+<blockquote><p>To get to the essence of music, I more often spend time talking about it and hoping for it than achieving it… It’s when I finally accept that I’ve completely missed the point, and that I don’t really get it, that I have this moment when I get it. And of course I want to put my arms around it, I want to put it in a bottle, I want to keep it, I want to store it, I love it, and I can’t. And I have to let go of it again.</p></blockquote>
+<p>Nick Cave — whose three-decade relationship with his wife Susie may be the truest love I know — echoes this in his breathtaking <a href="https://www.amazon.com/Susie-Nick-Cave/dp/0500029857/?tag=brainpick=20">book-length love letter to her</a>:</p>
+<blockquote><p>Through the countless words I have written about Susie, in song and prose… Susie remains as much a mystery to me now as when I first saw her.</p></blockquote>
+<p>All true enchantment may be just this — an ongoing encounter with the mystery of the other, which can never be possessed in words or ideas, only held in wonder.</p>
+<hr/><h3>donating = loving</h3><p>For seventeen years, I have been spending hundreds of hours and thousands of dollars each month composing <em>The Marginalian</em> (which <a href="https://www.themarginalian.org/2021/10/22/brain-pickings-becoming-the-marginalian/">bore the outgrown name <em>Brain Pickings</em></a> for its first fifteen years). It has remained free and ad-free and alive thanks to patronage from readers. I have no staff, no interns, no assistant — a thoroughly one-woman labor of love that is also my life and my livelihood. If this labor makes your own life more livable in any way, please consider lending a helping hand with a <a href="https://www.themarginalian.org/donate/">donation</a>. Your support makes all the difference.</p>
+<hr/>
+<h3>newsletter</h3>
+<p><em>The Marginalian</em> has a free weekly newsletter. It comes out on Sundays and offers the week’s most inspiring reading. Here’s <a href="https://mailchi.mp/brainpickings/janna-levin-rebecca-elson-anne-lamott-james-gleick">what to expect</a>. Like? <a href="https://www.themarginalian.org/newsletter/">Sign up.</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>【⭐7.6｜心理与自我】一个月，能否更快乐也更有韧性？（Greater Good Magazine）</title>
+      <link>https://greatergood.berkeley.edu/article/item/can_you_get_happier_and_more_resilient_in_one_month</link>
+      <guid isPermaLink="false">ai-capy-52a6f5d263fe046c</guid>
+      <pubDate>Wed, 23 Dec 2026 16:12:00 +0000</pubDate>
+      <category>心理与自我</category>
+      <description><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐ <strong>7.6/10</strong> ｜ 📂 心理与自我 ｜ ⏱️ 原文约 6 分钟 ｜ 📰 <em>Greater Good Magazine</em></p>
+<blockquote><p><strong>📌 核心论点：</strong>文章介绍了一项为期四周的在线幸福练习项目，参与者通过目标可视化、赠予时间、数字排毒和敬畏漫步四项练习，在幸福感与多项品格优势上获得小幅提升，其中抗压韧性改善最为明显。作者同时坦承样本小且自选，结论仅具初步参考价值。</p></blockquote>
+<h3>🧭 论证脉络与看点</h3><ul>
+<li><strong>四项练习各有研究支撑：</strong>目标可视化借助默认模式网络帮助拆解目标；赠予时间强调不带功利目的地陪伴他人；数字排毒通过限定屏幕使用时段减少抑郁症状；敬畏漫步则引导人在自然中调动感官、培养感恩与自我关怀。</li>
+<li><strong>项目效果与局限并存：</strong>61名前后测参与者的幸福感平均提升5.33%，共情、自我关怀、社会联结、正念与抗压韧性提升最明显。但样本量小、参与者多为40岁以上白人女性且属自愿加入，作者明确表示这并非严谨的科学研究。</li>
+<li><strong>练习起效的机制在于注意力转向：</strong>无论是与朋友深谈、在特定时段放下手机，还是在户外留意一棵冷杉的细节，这些做法都把人从自动化的日常中拉回当下，从而为共情、正念与韧性创造空间。</li>
+</ul>
+<h3>📖 重点段落双语精读</h3>
+<p><strong>1. 【目标可视化的神经机制】</strong></p>
+<blockquote><p>A 2025 meta-analysis conducted by Felipe Rici Azarias and his colleagues found that visualization engages the default mode network (DMN), a group of brain regions that plays an active role in sensory and attention regulation during states of rest. Studies have found that the DMN is crucial when it comes to planning for the future and making decisions, and in this case helping people break down their goals in preparation for future action.</p></blockquote>
+<p><strong>译文：</strong>Felipe Rici Azarias 及其同事于2025年发表的一项元分析发现，可视化会调动默认模式网络（default mode network，DMN）——这是一组在静息状态下积极参与感官与注意力调节的脑区。已有研究表明，默认模式网络在规划未来和做出决策时至关重要；在此处，它帮助人们拆解目标，为后续行动做好准备。</p>
+<p><em>💡 表达与句法：engage 在此处译为“调动”比“参与”更贴合神经机制语境；break down their goals 译为“拆解目标”，保留了原文将宏大目标化为可操作步骤的意味。</em></p>
+<p><strong>2. 【赠予时间的反功利逻辑】</strong></p>
+<blockquote><p>A second practice was called Gift of Time, which instructs you to prioritize spending time with other people without expecting it to be productive or to gain anything material from the interaction. I can’t even remember the last time I made a New Year’s resolution that involved spending time with others. So often, we focus New Year’s resolutions on our careers, fitness, and hobbies, often forgetting that our relationships play a crucial role in day-to-day well-being and opportunities.</p></blockquote>
+<p><strong>译文：</strong>第二项练习名为“赠予时间”，它要求你把与他人共处放在优先位置，不指望这段相处有什么产出，也不图从中获得任何物质回报。我甚至记不起上一次把陪伴他人写进新年决心是什么时候了。我们常常把新年决心聚焦在事业、健身和爱好上，却往往忘记，人际关系在日常幸福与人生机遇中扮演着关键角色。</p>
+<p><em>💡 表达与句法：without expecting it to be productive 中的 productive 在此指“有产出、有功利效果”，译文用“不指望有什么产出”准确传达；play a crucial role 译为“扮演着关键角色”，平实自然。</em></p>
+<p><strong>3. 【数字排毒与正念】</strong></p>
+<blockquote><p>As participants practiced setting boundaries to spend less time on their phones through Digital Detox, and spent more intentional time in nature through an Awe Outing, they may have felt more mindful and compassionate toward their own insecurities. Mindfulness means maintaining a moment-by-moment awareness of our thoughts, feelings, bodily sensations, and surrounding environment, through a gentle, nurturing lens.</p></blockquote>
+<p><strong>译文：</strong>当参与者通过“数字排毒”练习设定边界、减少手机使用时间，又通过“敬畏漫步”更有意识地在自然中度过时光，他们或许对自己的不安多了一分正念与善意。正念意味着以一种温和、滋养的眼光，对每时每刻的想法、感受、身体感觉和周围环境保持觉察。</p>
+<p><em>💡 表达与句法：setting boundaries 译为“设定边界”是心理学常用表达；through a gentle, nurturing lens 译为“以一种温和、滋养的眼光”，保留了原文的比喻色彩而不显生硬。</em></p>
+<p><strong>4. 【敬畏时刻的日常样本】</strong></p>
+<blockquote><p>Finally, I noticed a small fir tree. I walked over to it and looked at the details in the branches. I looked up at the sky. At some point I smiled and felt a sense of gratitude. Gratitude for what? I don’t know really. Maybe for life itself. Then I knew I had experienced Awe.</p></blockquote>
+<p><strong>译文：</strong>最后，我注意到一棵小冷杉。我走过去，细看枝桠间的纹理，又抬头望了望天空。不知何时，我微笑起来，心里涌起一阵感激。感激什么呢？我其实说不清。或许只是感激生命本身。那一刻我知道，我体验到了敬畏。</p>
+<p><em>💡 表达与句法：原文用短句和自问自答营造出即时的感受流动，译文以“不知何时”“说不清”“或许只是”等轻缓措辞还原这种不确定而真切的语气，避免过度解释。</em></p>
+<p><strong>✨ 原文金句：</strong><em>“While this finding is modest, I wonder how many other New Year’s resolutions have been put to the test and led to a 5% boost in well-being.” —— “这一发现虽不算显著，但我不禁想问：还有多少新年决心曾被真正检验过，并带来了5%的幸福感提升？”</em></p>
+<p><strong>🔍 延伸启发：</strong>不妨把“赠予时间”当作一次小实验：本周安排一次不带任何功利目的的见面，事后记录自己的情绪与精力变化，看看关系是否比想象中更能托住日常。</p>
+<p><strong>🎯 阅读建议：</strong>全文约六分钟，结构清晰：前半介绍四项练习及其研究依据，后半报告项目数据并坦承局限。最值得细读的是“How well-being practices work”一节，其中参与者自述与机制分析结合紧密，适合通读原文。</p>
+<hr/>
+<p><em>👇 以下为完整原文正文：《Can You Get Happier and More Resilient in One Month?》（<a href="https://greatergood.berkeley.edu/article/item/can_you_get_happier_and_more_resilient_in_one_month">直达原网页</a>）</em></p>
+<p>At the start of a new year, many people—myself included—think about setting goals and making resolutions to guide and motivate the year. To help people work toward their New Year’s aspirations last January, the Greater Good Science Center created a four-week online program to support finding meaning and personal growth, then invited our community to try it out.</p>
+<p>The program, called the <a href="https://ggia.berkeley.edu/onboarding/start/new_years">New Year’s Pathway to Happiness</a>, offered a sequence of four research-based practices, one per week—along with prompts to reflect on how they felt and worked. The order of practices was random for each person, and everyone received updates and reminders several times per week via email. </p>
+<p>According to our analysis, this program helped our community increase their well-being and feel more resilient, empathic, and connected to others, along with other benefits. Want to join our next Pathway to Happiness? Discover more about it below and <a href="https://ggia.berkeley.edu/onboarding/start/new_years">join here</a>.</p>
+<h2>Four practices for well-being</h2>
+<p>One of the practices in the New Year’s Pathway to Happiness was called <a href="https://ggia.berkeley.edu/practice/goal_visualization">Goal Visualization</a>, which helps you break down a personal ambition into smaller, achievable tasks. Goal Visualization invites you to envision the practical steps you would take to make progress toward and ultimately accomplish your goal. </p>
+<p>A <a href="https://pubmed.ncbi.nlm.nih.gov/40282260/">2025 meta-analysis</a> conducted by Felipe Rici Azarias and his colleagues found that visualization engages the default mode network (DMN), a group of brain regions that plays an active role in sensory and attention regulation during states of rest. Studies have found that the DMN is crucial when it comes to planning for the future and making decisions, and in this case helping people break down their goals in preparation for future action.</p>
+<p>A second practice was called <a href="https://ggia.berkeley.edu/practice/gift_of_time">Gift of Time</a>, which instructs you to prioritize spending time with other people without expecting it to be productive or to gain anything material from the interaction. I can’t even remember the last time I made a New Year’s resolution that involved spending time with others. So often, we focus New Year’s resolutions on our careers, fitness, and hobbies, often forgetting that our relationships play a crucial role in day-to-day well-being and opportunities. </p>
+<p>Among many other benefits, research finds that social interactions and meaningful connection can improve health and well-being by helping us <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6125010/#section4-1559827615608788">enhance our mood, lower blood pressure</a>, and ward off the <a href="https://psycnet.apa.org/doiLanding?doi=10.1037/0882-7974.21.1.140">symptoms of depression that often come with loneliness</a>.</p>
+<p>In this digitized age, people often talk about wanting to take a break from their phones. From my personal experience, this is much easier said than done. To help support this goal, a third practice in the program was the <a href="https://ggia.berkeley.edu/practice/digital_detox">Digital Detox</a>, which provides strategies for taking time away from screens, like choosing specific hours of the day to keep digital devices out of sight and reach. </p>
+<p>A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11846175/">randomized controlled trial published in 2025</a> by Christoph Pieh and his colleagues found that after three weeks of reduced screen time, participants experienced a decrease in depressive symptoms.</p>
+<p>The fourth practice in the New Year’s Pathway to Happiness was the <a href="https://ggia.berkeley.edu/practice/awe_walk">Awe Outing</a>, which invited people to immerse themselves in nature and lean into the sensory experience—sights, sounds, smells, and tactile sensations—as a way of connecting with and appreciating the natural world. This goes hand in hand with New Year’s resolutions like going on more walks or hikes, and spending less time sitting indoors. </p>
+<p>According to a <a href="http://doi.org/10.1037/emo0000876">2020 study by Virginia E. Sturm and her colleagues</a>, older adults who took 15-minute awe walks every week for eight weeks smiled more broadly and felt more compassionate and less distressed in their daily lives afterward.</p>
+<h2>A pathway to happiness and virtue</h2>
+<p>Between January and early April 2026, 411 people joined the New Year’s Pathway to Happiness.<br/>
+<br/>
+During each of the four weeks in their programs, they reported whether they felt satisfied with their life, a sense of meaning and purpose, and happy—all aspects of well-being. </p>
+<p>Across the 61 participants who posted responses before and after the program, there was a 5.33% increase in well-being. While this finding is modest, I wonder how many other New Year’s resolutions have been put to the test and led to a 5% boost in well-being. </p>
+<p>New Year’s Pathway to Happiness participants also rated their own levels of 11 different character virtues: empathy, compassion, kindness, forgiveness, connection, gratitude, mindfulness, optimism, resilience, awe, and self-compassion.</p>
+<p>After the program, people rated themselves higher on each virtue to varying degrees. The greatest increases were for empathy, self-compassion, social connection, mindfulness, and resilience to stress. Improvements in compassion, gratitude, optimism, forgiveness, and kindness were smaller.</p>
+<p><img alt="" src="https://greatergood.berkeley.edu/images/uploads/Virtues_Pathway_to_Happiness.jpg"/></p>
+<p>Notably, resilience to stress showed the most improvement. </p>
+<h2>How well-being practices work </h2>
+<p>Perhaps in completing Goal Visualization, people discovered that what had originally seemed like a daunting goal was actually achievable after breaking it down into smaller, actionable chunks. Or maybe after doing the Gift of Time, people were reminded of the encouragement and support they got from friends and felt less stressed about life’s challenges. One participant shared these thoughts:</p>
+<blockquote><p>Visited with a church friend who has helped me navigate a challenging situation. We thoroughly enjoyed the catch up which reaffirmed our friendship and appreciation of how we have supported one another through this challenging situation.</p>
+</blockquote>
+<p>The Gift of Time practice could have also contributed to increases in empathy and connection. <a href="https://greatergood.berkeley.edu/topic/empathy/definition#why-practice-empathy">Empathy</a> is the ability to sense other people’s emotions, as well as imagine what someone else may be thinking or feeling by putting ourselves in their shoes. By spending time with others and actively listening to what they are saying, Gift of Time helps us cultivate empathy and feel closer and more connected to them.</p>
+<p>As participants practiced setting boundaries to spend less time on their phones through Digital Detox, and spent more intentional time in nature through an Awe Outing, they may have felt more mindful and compassionate toward their own insecurities. <a href="https://greatergood.berkeley.edu/topic/mindfulness/definition">Mindfulness</a> means maintaining a moment-by-moment awareness of our thoughts, feelings, bodily sensations, and surrounding environment, through a gentle, nurturing lens. This participant explained how they set their Digital Detox boundaries:</p>
+<blockquote><p>I plan to disconnect from my phone during mealtimes and 30 minutes before bedtime each night. I also plan to skip mindless scrolling on Facebook at night.</p>
+</blockquote>
+<p>By disconnecting from our phones at specific times, we are able to direct our time and attention to the present moment, allowing us to live more mindfully.</p>
+<p>Another participant wrote about how they felt during their Awe Outing:</p>
+<blockquote><p>Finally, I noticed a small fir tree. I walked over to it and looked at the details in the branches. I looked up at the sky. At some point I smiled and felt a sense of gratitude. Gratitude for what? I don’t know really. Maybe for life itself. Then I knew I had experienced Awe.</p>
+</blockquote>
+<p>Through spending intentional time outside, we are able to be aware of our thoughts, feelings, bodily sensations, and environment. <a href="https://greatergood.berkeley.edu/article/item/being_around_nature_helps_you_love_your_body">According to another study</a>, spending time in nature can improve our body image and enhance our self-compassion.</p>
+<p>I hope that this preliminary analysis of the New Year’s Pathway to Happiness can be encouraging and motivating for you. However, there are limitations to these findings, which should not be considered rigorous scientific research. The participants were a small and self-selected group, meaning that it includes people who voluntarily joined the program with the hope and belief that it might be beneficial. Most were women, over the age of 40, and white. </p>
+<p>But it’s encouraging that participants felt better and experienced other benefits after learning just a few new practices. If you would like to participate in the same program, you can sign up for the <a href="https://ggia.berkeley.edu/onboarding/start/new_years">next Pathway to Happiness here</a>!</p>]]></description>
+      <content:encoded><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐ <strong>7.6/10</strong> ｜ 📂 心理与自我 ｜ ⏱️ 原文约 6 分钟 ｜ 📰 <em>Greater Good Magazine</em></p>
+<blockquote><p><strong>📌 核心论点：</strong>文章介绍了一项为期四周的在线幸福练习项目，参与者通过目标可视化、赠予时间、数字排毒和敬畏漫步四项练习，在幸福感与多项品格优势上获得小幅提升，其中抗压韧性改善最为明显。作者同时坦承样本小且自选，结论仅具初步参考价值。</p></blockquote>
+<h3>🧭 论证脉络与看点</h3><ul>
+<li><strong>四项练习各有研究支撑：</strong>目标可视化借助默认模式网络帮助拆解目标；赠予时间强调不带功利目的地陪伴他人；数字排毒通过限定屏幕使用时段减少抑郁症状；敬畏漫步则引导人在自然中调动感官、培养感恩与自我关怀。</li>
+<li><strong>项目效果与局限并存：</strong>61名前后测参与者的幸福感平均提升5.33%，共情、自我关怀、社会联结、正念与抗压韧性提升最明显。但样本量小、参与者多为40岁以上白人女性且属自愿加入，作者明确表示这并非严谨的科学研究。</li>
+<li><strong>练习起效的机制在于注意力转向：</strong>无论是与朋友深谈、在特定时段放下手机，还是在户外留意一棵冷杉的细节，这些做法都把人从自动化的日常中拉回当下，从而为共情、正念与韧性创造空间。</li>
+</ul>
+<h3>📖 重点段落双语精读</h3>
+<p><strong>1. 【目标可视化的神经机制】</strong></p>
+<blockquote><p>A 2025 meta-analysis conducted by Felipe Rici Azarias and his colleagues found that visualization engages the default mode network (DMN), a group of brain regions that plays an active role in sensory and attention regulation during states of rest. Studies have found that the DMN is crucial when it comes to planning for the future and making decisions, and in this case helping people break down their goals in preparation for future action.</p></blockquote>
+<p><strong>译文：</strong>Felipe Rici Azarias 及其同事于2025年发表的一项元分析发现，可视化会调动默认模式网络（default mode network，DMN）——这是一组在静息状态下积极参与感官与注意力调节的脑区。已有研究表明，默认模式网络在规划未来和做出决策时至关重要；在此处，它帮助人们拆解目标，为后续行动做好准备。</p>
+<p><em>💡 表达与句法：engage 在此处译为“调动”比“参与”更贴合神经机制语境；break down their goals 译为“拆解目标”，保留了原文将宏大目标化为可操作步骤的意味。</em></p>
+<p><strong>2. 【赠予时间的反功利逻辑】</strong></p>
+<blockquote><p>A second practice was called Gift of Time, which instructs you to prioritize spending time with other people without expecting it to be productive or to gain anything material from the interaction. I can’t even remember the last time I made a New Year’s resolution that involved spending time with others. So often, we focus New Year’s resolutions on our careers, fitness, and hobbies, often forgetting that our relationships play a crucial role in day-to-day well-being and opportunities.</p></blockquote>
+<p><strong>译文：</strong>第二项练习名为“赠予时间”，它要求你把与他人共处放在优先位置，不指望这段相处有什么产出，也不图从中获得任何物质回报。我甚至记不起上一次把陪伴他人写进新年决心是什么时候了。我们常常把新年决心聚焦在事业、健身和爱好上，却往往忘记，人际关系在日常幸福与人生机遇中扮演着关键角色。</p>
+<p><em>💡 表达与句法：without expecting it to be productive 中的 productive 在此指“有产出、有功利效果”，译文用“不指望有什么产出”准确传达；play a crucial role 译为“扮演着关键角色”，平实自然。</em></p>
+<p><strong>3. 【数字排毒与正念】</strong></p>
+<blockquote><p>As participants practiced setting boundaries to spend less time on their phones through Digital Detox, and spent more intentional time in nature through an Awe Outing, they may have felt more mindful and compassionate toward their own insecurities. Mindfulness means maintaining a moment-by-moment awareness of our thoughts, feelings, bodily sensations, and surrounding environment, through a gentle, nurturing lens.</p></blockquote>
+<p><strong>译文：</strong>当参与者通过“数字排毒”练习设定边界、减少手机使用时间，又通过“敬畏漫步”更有意识地在自然中度过时光，他们或许对自己的不安多了一分正念与善意。正念意味着以一种温和、滋养的眼光，对每时每刻的想法、感受、身体感觉和周围环境保持觉察。</p>
+<p><em>💡 表达与句法：setting boundaries 译为“设定边界”是心理学常用表达；through a gentle, nurturing lens 译为“以一种温和、滋养的眼光”，保留了原文的比喻色彩而不显生硬。</em></p>
+<p><strong>4. 【敬畏时刻的日常样本】</strong></p>
+<blockquote><p>Finally, I noticed a small fir tree. I walked over to it and looked at the details in the branches. I looked up at the sky. At some point I smiled and felt a sense of gratitude. Gratitude for what? I don’t know really. Maybe for life itself. Then I knew I had experienced Awe.</p></blockquote>
+<p><strong>译文：</strong>最后，我注意到一棵小冷杉。我走过去，细看枝桠间的纹理，又抬头望了望天空。不知何时，我微笑起来，心里涌起一阵感激。感激什么呢？我其实说不清。或许只是感激生命本身。那一刻我知道，我体验到了敬畏。</p>
+<p><em>💡 表达与句法：原文用短句和自问自答营造出即时的感受流动，译文以“不知何时”“说不清”“或许只是”等轻缓措辞还原这种不确定而真切的语气，避免过度解释。</em></p>
+<p><strong>✨ 原文金句：</strong><em>“While this finding is modest, I wonder how many other New Year’s resolutions have been put to the test and led to a 5% boost in well-being.” —— “这一发现虽不算显著，但我不禁想问：还有多少新年决心曾被真正检验过，并带来了5%的幸福感提升？”</em></p>
+<p><strong>🔍 延伸启发：</strong>不妨把“赠予时间”当作一次小实验：本周安排一次不带任何功利目的的见面，事后记录自己的情绪与精力变化，看看关系是否比想象中更能托住日常。</p>
+<p><strong>🎯 阅读建议：</strong>全文约六分钟，结构清晰：前半介绍四项练习及其研究依据，后半报告项目数据并坦承局限。最值得细读的是“How well-being practices work”一节，其中参与者自述与机制分析结合紧密，适合通读原文。</p>
+<hr/>
+<p><em>👇 以下为完整原文正文：《Can You Get Happier and More Resilient in One Month?》（<a href="https://greatergood.berkeley.edu/article/item/can_you_get_happier_and_more_resilient_in_one_month">直达原网页</a>）</em></p>
+<p>At the start of a new year, many people—myself included—think about setting goals and making resolutions to guide and motivate the year. To help people work toward their New Year’s aspirations last January, the Greater Good Science Center created a four-week online program to support finding meaning and personal growth, then invited our community to try it out.</p>
+<p>The program, called the <a href="https://ggia.berkeley.edu/onboarding/start/new_years">New Year’s Pathway to Happiness</a>, offered a sequence of four research-based practices, one per week—along with prompts to reflect on how they felt and worked. The order of practices was random for each person, and everyone received updates and reminders several times per week via email. </p>
+<p>According to our analysis, this program helped our community increase their well-being and feel more resilient, empathic, and connected to others, along with other benefits. Want to join our next Pathway to Happiness? Discover more about it below and <a href="https://ggia.berkeley.edu/onboarding/start/new_years">join here</a>.</p>
+<h2>Four practices for well-being</h2>
+<p>One of the practices in the New Year’s Pathway to Happiness was called <a href="https://ggia.berkeley.edu/practice/goal_visualization">Goal Visualization</a>, which helps you break down a personal ambition into smaller, achievable tasks. Goal Visualization invites you to envision the practical steps you would take to make progress toward and ultimately accomplish your goal. </p>
+<p>A <a href="https://pubmed.ncbi.nlm.nih.gov/40282260/">2025 meta-analysis</a> conducted by Felipe Rici Azarias and his colleagues found that visualization engages the default mode network (DMN), a group of brain regions that plays an active role in sensory and attention regulation during states of rest. Studies have found that the DMN is crucial when it comes to planning for the future and making decisions, and in this case helping people break down their goals in preparation for future action.</p>
+<p>A second practice was called <a href="https://ggia.berkeley.edu/practice/gift_of_time">Gift of Time</a>, which instructs you to prioritize spending time with other people without expecting it to be productive or to gain anything material from the interaction. I can’t even remember the last time I made a New Year’s resolution that involved spending time with others. So often, we focus New Year’s resolutions on our careers, fitness, and hobbies, often forgetting that our relationships play a crucial role in day-to-day well-being and opportunities. </p>
+<p>Among many other benefits, research finds that social interactions and meaningful connection can improve health and well-being by helping us <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6125010/#section4-1559827615608788">enhance our mood, lower blood pressure</a>, and ward off the <a href="https://psycnet.apa.org/doiLanding?doi=10.1037/0882-7974.21.1.140">symptoms of depression that often come with loneliness</a>.</p>
+<p>In this digitized age, people often talk about wanting to take a break from their phones. From my personal experience, this is much easier said than done. To help support this goal, a third practice in the program was the <a href="https://ggia.berkeley.edu/practice/digital_detox">Digital Detox</a>, which provides strategies for taking time away from screens, like choosing specific hours of the day to keep digital devices out of sight and reach. </p>
+<p>A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11846175/">randomized controlled trial published in 2025</a> by Christoph Pieh and his colleagues found that after three weeks of reduced screen time, participants experienced a decrease in depressive symptoms.</p>
+<p>The fourth practice in the New Year’s Pathway to Happiness was the <a href="https://ggia.berkeley.edu/practice/awe_walk">Awe Outing</a>, which invited people to immerse themselves in nature and lean into the sensory experience—sights, sounds, smells, and tactile sensations—as a way of connecting with and appreciating the natural world. This goes hand in hand with New Year’s resolutions like going on more walks or hikes, and spending less time sitting indoors. </p>
+<p>According to a <a href="http://doi.org/10.1037/emo0000876">2020 study by Virginia E. Sturm and her colleagues</a>, older adults who took 15-minute awe walks every week for eight weeks smiled more broadly and felt more compassionate and less distressed in their daily lives afterward.</p>
+<h2>A pathway to happiness and virtue</h2>
+<p>Between January and early April 2026, 411 people joined the New Year’s Pathway to Happiness.<br/>
+<br/>
+During each of the four weeks in their programs, they reported whether they felt satisfied with their life, a sense of meaning and purpose, and happy—all aspects of well-being. </p>
+<p>Across the 61 participants who posted responses before and after the program, there was a 5.33% increase in well-being. While this finding is modest, I wonder how many other New Year’s resolutions have been put to the test and led to a 5% boost in well-being. </p>
+<p>New Year’s Pathway to Happiness participants also rated their own levels of 11 different character virtues: empathy, compassion, kindness, forgiveness, connection, gratitude, mindfulness, optimism, resilience, awe, and self-compassion.</p>
+<p>After the program, people rated themselves higher on each virtue to varying degrees. The greatest increases were for empathy, self-compassion, social connection, mindfulness, and resilience to stress. Improvements in compassion, gratitude, optimism, forgiveness, and kindness were smaller.</p>
+<p><img alt="" src="https://greatergood.berkeley.edu/images/uploads/Virtues_Pathway_to_Happiness.jpg"/></p>
+<p>Notably, resilience to stress showed the most improvement. </p>
+<h2>How well-being practices work </h2>
+<p>Perhaps in completing Goal Visualization, people discovered that what had originally seemed like a daunting goal was actually achievable after breaking it down into smaller, actionable chunks. Or maybe after doing the Gift of Time, people were reminded of the encouragement and support they got from friends and felt less stressed about life’s challenges. One participant shared these thoughts:</p>
+<blockquote><p>Visited with a church friend who has helped me navigate a challenging situation. We thoroughly enjoyed the catch up which reaffirmed our friendship and appreciation of how we have supported one another through this challenging situation.</p>
+</blockquote>
+<p>The Gift of Time practice could have also contributed to increases in empathy and connection. <a href="https://greatergood.berkeley.edu/topic/empathy/definition#why-practice-empathy">Empathy</a> is the ability to sense other people’s emotions, as well as imagine what someone else may be thinking or feeling by putting ourselves in their shoes. By spending time with others and actively listening to what they are saying, Gift of Time helps us cultivate empathy and feel closer and more connected to them.</p>
+<p>As participants practiced setting boundaries to spend less time on their phones through Digital Detox, and spent more intentional time in nature through an Awe Outing, they may have felt more mindful and compassionate toward their own insecurities. <a href="https://greatergood.berkeley.edu/topic/mindfulness/definition">Mindfulness</a> means maintaining a moment-by-moment awareness of our thoughts, feelings, bodily sensations, and surrounding environment, through a gentle, nurturing lens. This participant explained how they set their Digital Detox boundaries:</p>
+<blockquote><p>I plan to disconnect from my phone during mealtimes and 30 minutes before bedtime each night. I also plan to skip mindless scrolling on Facebook at night.</p>
+</blockquote>
+<p>By disconnecting from our phones at specific times, we are able to direct our time and attention to the present moment, allowing us to live more mindfully.</p>
+<p>Another participant wrote about how they felt during their Awe Outing:</p>
+<blockquote><p>Finally, I noticed a small fir tree. I walked over to it and looked at the details in the branches. I looked up at the sky. At some point I smiled and felt a sense of gratitude. Gratitude for what? I don’t know really. Maybe for life itself. Then I knew I had experienced Awe.</p>
+</blockquote>
+<p>Through spending intentional time outside, we are able to be aware of our thoughts, feelings, bodily sensations, and environment. <a href="https://greatergood.berkeley.edu/article/item/being_around_nature_helps_you_love_your_body">According to another study</a>, spending time in nature can improve our body image and enhance our self-compassion.</p>
+<p>I hope that this preliminary analysis of the New Year’s Pathway to Happiness can be encouraging and motivating for you. However, there are limitations to these findings, which should not be considered rigorous scientific research. The participants were a small and self-selected group, meaning that it includes people who voluntarily joined the program with the hope and belief that it might be beneficial. Most were women, over the age of 40, and white. </p>
+<p>But it’s encouraging that participants felt better and experienced other benefits after learning just a few new practices. If you would like to participate in the same program, you can sign up for the <a href="https://ggia.berkeley.edu/onboarding/start/new_years">next Pathway to Happiness here</a>!</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>【TE Weekly 原文】稀缺会转移到哪里？</title>
       <link>https://blog.evanzhou.org/zh/posts/te-2026-12-19</link>
       <guid isPermaLink="false">ai-capy-f21fd7c0bc30f8d6</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <category>全球视野</category>
-      <description><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐⭐⭐ <strong>9.0/10</strong> ｜ 📂 全球视野 ｜ ⏱️ 原文约 23 分钟 ｜ 📰 <em>TE Weekly · 经济学人精读</em></p>
-<blockquote><p><strong>💬 这篇在聊啥：</strong>科技越发达，东西越便宜，我们反而越焦虑。这篇文章告诉我们： AI横空出世后，生产成本降成了白菜价，但电、场地、信任以及大家一起过日子的陪伴感，反而成了抢破头也买不到的稀缺货。</p></blockquote>
-<h3>📌 三个最值得看的点</h3><ul>
-<li>AI让短剧制作成本降到了地板价，横店拍戏的剧组反而变少了。过去值钱的实景和道具成了流水线商品，但新的赚钱机会在哪里、谁能搞到靠谱的场地和电力，成了让人头疼的新门槛。</li>
-<li>别以为有了AI智能体帮你谈合同、买书就万事大吉了。实验发现，AI常常根本不知道你心里到底想要啥。谁能真正搞懂并把握住大家的真实偏好，谁手里才有真正的谈话底气和所有权。</li>
-<li><strong>物质再丰富，要是大家兜里没钱、或者规则卡得太死，想消费也消费不起来。迪士尼门票和快速通道虽然让乐园能赚钱了，却也把游客折腾得够呛：</strong>大家花在研究攻略和排队上的精力，反而成了另一种隐形消耗。</li>
-</ul>
-<h3>📖 重点段落双语对照</h3>
-<p><strong>1. 【事后总结】</strong></p>
-<blockquote><p>Two departments changed their deadlines without consulting each other. The upshot was a three-week delay in the exhibition.</p></blockquote>
-<p><strong>译：</strong>两个部门自作主张改了最后期限，结果谁也没跟谁打招呼。这么一折腾，展览硬生生推迟了三个星期才开幕。</p>
-<p><em>🔑 点拨：顺手学个地道表达：the upshot 专门用来形容一堆乱七八糟的事情折腾完之后，最后落下的那个结果，比干巴巴的 result 生动多了。</em></p>
-<p><strong>2. 【逻辑延伸】</strong></p>
-<blockquote><p>A central booking system makes it easier for residents to find a doctor. By the same token, an outage can disrupt appointments across the whole district.</p></blockquote>
-<p><strong>译：</strong>统一的预约系统确实让居民找医生方便多了。但从同样的逻辑来看，系统一旦瘫痪，整个片区的看病预约全得跟着瘫痪。</p>
-<p><em>🔑 点拨：顺手学个地道表达：by the same token 相当于“顺着这个逻辑来看”、“出于同样的道理”，在你想把前一句话的规则套用到另一个相反或相关的结果时，用它最自然。</em></p>
-<p><strong>3. 【决定命运的条件】</strong></p>
-<blockquote><p>The restoration schedule hinges on whether the council can find a suitable temporary home for the library.</p></blockquote>
-<p><strong>译：</strong>修缮工程什么时候能搞定，大体上就看议会能不能给图书馆找到一个合适的地方临时搬过去了。</p>
-<p><em>🔑 点拨：顺手学个地道表达：hinges on 意思是“全看……怎么着了”或者“取决于……”。就像门全靠合页（hinge）挂在门框上一样，某个结果能不能成，全系于这个关键条件。</em></p>
-<p><strong>4. 【挺过难关】</strong></p>
-<blockquote><p>A small publisher with enough reserves may be able to weather the storm until advertising revenue recovers.</p></blockquote>
-<p><strong>译：</strong>一家手头有点积蓄的小出版商，或许还能硬着头皮把这段最难的日子扛过去，直到广告费慢慢回血。</p>
-<p><em>🔑 点拨：顺手学个地道表达：weather the storm 字面意思是顶着暴风雨前行，平时用来形容“硬扛过危机和低谷”，非常提气。</em></p>
-<p><strong>✨ 原文金句：</strong><em>“当一种东西越来越丰富，下一个限制条件往往就变得更加重要。”</em></p>
-<p><strong>🌱 今天就能试的小事：</strong>今天做计划时，别只看时间表上塞不塞得下，多问自己一句：我的精力、场地和电量，真的扛得住吗？</p>
-<p><strong>👀 要不要往下读原文：</strong>如果你最近总觉得科技变得太快、自己却越来越焦虑，建议花几分钟顺着往下看；如果只是想知道大趋势，上面这些大白话就已经够用了。</p>
+      <category>原味专栏</category>
+      <description><![CDATA[<p><strong>📰 TE Weekly · 经济学人精读（原味全文直达 · 未经 AI 改写）</strong> ｜ <a href="https://blog.evanzhou.org/zh/posts/te-2026-12-19">打开原网页</a></p>
 <hr/>
-<p><em>👇 以下为完整原文正文：《稀缺会转移到哪里？》（<a href="https://blog.evanzhou.org/zh/posts/te-2026-12-19">直达原网页</a>）</em></p>
 <p>早上七点，离去佛罗里达州度假还有一段时间，《经济学人》的记者已经拿起手机预约游乐项目。迪士尼世界一些热门项目的快速通行时段，每人要花 13 至 25 美元，还可能售罄。不过，据杂志报道，如今普通队伍的等待时间普遍比疫情前短。乐园能提供的体验更多了，游客却有了新的焦虑，总觉得别人可能通过更周密的计划或多花一点钱，玩得比自己好。</p>
 <p>本期圣诞特刊在更大的尺度上讨论了类似的难题。人工智能的发展可能大幅降低各种商品和服务的生产成本。可是，土地、可信赖的关系、经济保障和成为某个社群的一员，各自都有独特的供给条件和获取门槛。<strong>当一种东西越来越丰富，下一个限制条件往往就变得更加重要。</strong> 谁能跨过那道门槛，谁能靠它谋生，都会影响变化最终带来的结果。</p>
 <h2>1. 生产成本下降，原有产能可能失去用处</h2>
@@ -769,35 +1018,8 @@
 <p><strong>In principle</strong> 说明目前只是原则性同意。<strong>Hinges on</strong> 找出能否实施的关键条件，<strong>weather the storm</strong> 说明暂时的帮助能让早期入驻的商家做什么。<strong>By the same token</strong> 沿用相同的理由分析涨租的时机，最后用 <strong>in its own right</strong> 给出衡量长期成功的标准。</p>
 <hr/>
 <p><em>本文由 agent 基于《经济学人》2026-12-19 期总结生成。</em></p><strong>0 条回应</strong><p>正在加载回应……</p><ol></ol>]]></description>
-      <content:encoded><![CDATA[<p><strong>🧭 AI 精读导读卡</strong> ｜ ⭐⭐⭐⭐⭐ <strong>9.0/10</strong> ｜ 📂 全球视野 ｜ ⏱️ 原文约 23 分钟 ｜ 📰 <em>TE Weekly · 经济学人精读</em></p>
-<blockquote><p><strong>💬 这篇在聊啥：</strong>科技越发达，东西越便宜，我们反而越焦虑。这篇文章告诉我们： AI横空出世后，生产成本降成了白菜价，但电、场地、信任以及大家一起过日子的陪伴感，反而成了抢破头也买不到的稀缺货。</p></blockquote>
-<h3>📌 三个最值得看的点</h3><ul>
-<li>AI让短剧制作成本降到了地板价，横店拍戏的剧组反而变少了。过去值钱的实景和道具成了流水线商品，但新的赚钱机会在哪里、谁能搞到靠谱的场地和电力，成了让人头疼的新门槛。</li>
-<li>别以为有了AI智能体帮你谈合同、买书就万事大吉了。实验发现，AI常常根本不知道你心里到底想要啥。谁能真正搞懂并把握住大家的真实偏好，谁手里才有真正的谈话底气和所有权。</li>
-<li><strong>物质再丰富，要是大家兜里没钱、或者规则卡得太死，想消费也消费不起来。迪士尼门票和快速通道虽然让乐园能赚钱了，却也把游客折腾得够呛：</strong>大家花在研究攻略和排队上的精力，反而成了另一种隐形消耗。</li>
-</ul>
-<h3>📖 重点段落双语对照</h3>
-<p><strong>1. 【事后总结】</strong></p>
-<blockquote><p>Two departments changed their deadlines without consulting each other. The upshot was a three-week delay in the exhibition.</p></blockquote>
-<p><strong>译：</strong>两个部门自作主张改了最后期限，结果谁也没跟谁打招呼。这么一折腾，展览硬生生推迟了三个星期才开幕。</p>
-<p><em>🔑 点拨：顺手学个地道表达：the upshot 专门用来形容一堆乱七八糟的事情折腾完之后，最后落下的那个结果，比干巴巴的 result 生动多了。</em></p>
-<p><strong>2. 【逻辑延伸】</strong></p>
-<blockquote><p>A central booking system makes it easier for residents to find a doctor. By the same token, an outage can disrupt appointments across the whole district.</p></blockquote>
-<p><strong>译：</strong>统一的预约系统确实让居民找医生方便多了。但从同样的逻辑来看，系统一旦瘫痪，整个片区的看病预约全得跟着瘫痪。</p>
-<p><em>🔑 点拨：顺手学个地道表达：by the same token 相当于“顺着这个逻辑来看”、“出于同样的道理”，在你想把前一句话的规则套用到另一个相反或相关的结果时，用它最自然。</em></p>
-<p><strong>3. 【决定命运的条件】</strong></p>
-<blockquote><p>The restoration schedule hinges on whether the council can find a suitable temporary home for the library.</p></blockquote>
-<p><strong>译：</strong>修缮工程什么时候能搞定，大体上就看议会能不能给图书馆找到一个合适的地方临时搬过去了。</p>
-<p><em>🔑 点拨：顺手学个地道表达：hinges on 意思是“全看……怎么着了”或者“取决于……”。就像门全靠合页（hinge）挂在门框上一样，某个结果能不能成，全系于这个关键条件。</em></p>
-<p><strong>4. 【挺过难关】</strong></p>
-<blockquote><p>A small publisher with enough reserves may be able to weather the storm until advertising revenue recovers.</p></blockquote>
-<p><strong>译：</strong>一家手头有点积蓄的小出版商，或许还能硬着头皮把这段最难的日子扛过去，直到广告费慢慢回血。</p>
-<p><em>🔑 点拨：顺手学个地道表达：weather the storm 字面意思是顶着暴风雨前行，平时用来形容“硬扛过危机和低谷”，非常提气。</em></p>
-<p><strong>✨ 原文金句：</strong><em>“当一种东西越来越丰富，下一个限制条件往往就变得更加重要。”</em></p>
-<p><strong>🌱 今天就能试的小事：</strong>今天做计划时，别只看时间表上塞不塞得下，多问自己一句：我的精力、场地和电量，真的扛得住吗？</p>
-<p><strong>👀 要不要往下读原文：</strong>如果你最近总觉得科技变得太快、自己却越来越焦虑，建议花几分钟顺着往下看；如果只是想知道大趋势，上面这些大白话就已经够用了。</p>
+      <content:encoded><![CDATA[<p><strong>📰 TE Weekly · 经济学人精读（原味全文直达 · 未经 AI 改写）</strong> ｜ <a href="https://blog.evanzhou.org/zh/posts/te-2026-12-19">打开原网页</a></p>
 <hr/>
-<p><em>👇 以下为完整原文正文：《稀缺会转移到哪里？》（<a href="https://blog.evanzhou.org/zh/posts/te-2026-12-19">直达原网页</a>）</em></p>
 <p>早上七点，离去佛罗里达州度假还有一段时间，《经济学人》的记者已经拿起手机预约游乐项目。迪士尼世界一些热门项目的快速通行时段，每人要花 13 至 25 美元，还可能售罄。不过，据杂志报道，如今普通队伍的等待时间普遍比疫情前短。乐园能提供的体验更多了，游客却有了新的焦虑，总觉得别人可能通过更周密的计划或多花一点钱，玩得比自己好。</p>
 <p>本期圣诞特刊在更大的尺度上讨论了类似的难题。人工智能的发展可能大幅降低各种商品和服务的生产成本。可是，土地、可信赖的关系、经济保障和成为某个社群的一员，各自都有独特的供给条件和获取门槛。<strong>当一种东西越来越丰富，下一个限制条件往往就变得更加重要。</strong> 谁能跨过那道门槛，谁能靠它谋生，都会影响变化最终带来的结果。</p>
 <h2>1. 生产成本下降，原有产能可能失去用处</h2>

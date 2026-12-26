@@ -1,13 +1,13 @@
 {
-  "provider": "gemini",
-  "models_chain": [
-    "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite",
-    "gemini-flash-lite-latest"
+  "provider": "deepseek",
+  "primary_model": "deepseek-chat",
+  "models_used": [
+    "deepseek-chat",
+    "passthrough"
   ],
   "candidates_found": 13,
-  "attempted": 6,
-  "newly_accepted": 5,
-  "total_in_feed": 5,
+  "attempted": 8,
+  "newly_accepted": 7,
+  "total_in_feed": 7,
   "error_samples": []
 }
