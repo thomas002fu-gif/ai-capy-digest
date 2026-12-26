@@ -39,11 +39,11 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
 
     one_liner = _esc(digest.get("one_liner") or "")
     if one_liner:
-        parts.append(f"<blockquote><p><strong>💡 一句话反直觉洞察：</strong>{one_liner}</p></blockquote>")
+        parts.append(f"<blockquote><p><strong>💬 这篇在聊啥：</strong>{one_liner}</p></blockquote>")
 
     key_points = digest.get("key_points") or []
     if key_points:
-        parts.append("<h3>🧠 核心机制与干货拆解</h3><ul>")
+        parts.append("<h3>📌 三个最值得看的点</h3><ul>")
         for kp in key_points:
             kp_str = _esc(kp)
             if "：" in kp_str:
@@ -81,11 +81,11 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
 
     action = _esc(digest.get("action_takeaway") or "")
     if action:
-        parts.append(f"<p><strong>🛠️ 今日微行动：</strong>{action}</p>")
+        parts.append(f"<p><strong>🌱 今天就能试的小事：</strong>{action}</p>")
 
     who = _esc(digest.get("who_should_read") or "")
     if who:
-        parts.append(f"<p><strong>🎯 精读建议：</strong>{who}</p>")
+        parts.append(f"<p><strong>👀 要不要往下读原文：</strong>{who}</p>")
 
     ext_links = item.get("ext_links") or []
     if ext_links and ("播客" in cat or item.get("audio_enclosure")):

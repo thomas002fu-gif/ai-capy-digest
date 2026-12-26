@@ -2,7 +2,7 @@
   "feed_title": "另辟西径同频 · AI 外刊深度精读内参（含重点双语对照）",
   "feed_description": "每日自动抓取严选心理科学、反好学生思维、高主体性职场、独立思考与 TE Weekly 经济学人串讲，AI 先过滤噪音并生成中文精读卡 + 重点段落中英双语对照，下方直附纯净原文，专为 Capy Reader 定制。",
   "lookback_hours": 192,
-  "max_new_articles_per_run": 10,
+  "max_new_articles_per_run": 6,
   "max_per_source_per_run": 1,
   "min_score_to_publish": 7.0,
   "max_items_in_feed": 60,

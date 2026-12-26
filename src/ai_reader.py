@@ -1,10 +1,8 @@
 """
-AI 深度精读与反垃圾信息评分引擎
-- 针对 Google Gemini API (含 Google AI Ultra / AI Studio 2026 最新 Gemini 3 / 3.5 / 3.8 系列)：
-  1. 使用 x-goog-api-key 请求头（绝不在 URL 或日志中暴露 Key）
-  2. 启动时自动调用 /v1beta/models 动态发现当前账号可用的最新 Flash 模型链（彻底免疫旧模型退役 404，遇 429 限流自动降级切换 flash-lite）
-  3. 兼容 Gemini 3.x Thinking 思考模型的多段 parts 输出结构
-- 同时兼容 DeepSeek API 与任意 OpenAI 兼容接口
+AI 深度精读与反垃圾信息评分引擎（v3 · 说人话 & 零翻译腔重制版）
+- 彻底去除大厂黑话、学术八股与“不是X而是Y”套路句，对标《另辟西径》主播跟老友喝咖啡聊天的自然白话语感
+- 英文重点段落翻译采用“打碎英文从句、按中文口语语序重组”的意译规范，内置正反对比样本
+- 模型策略：优先探测 Pro -> 标准 Flash -> 最后才用 Flash-Lite；单线程带呼吸间隔稳跑，避免 429 被迫降级到小模型
 """
 from __future__ import annotations
 
@@ -17,17 +15,35 @@ from typing import Any
 import requests
 
 
-SYSTEM_PROMPT = """你是一位服务于高认知职场人与终身学习者的【首席外刊精读主编】，审美完全对标播客《另辟西径》（外刊西看栏目）。
-你的职责不是写敷衍的“本文介绍了XXX”式水摘要，而是替读者完成第一遍深度筛选与结构化拆解，让读者在手机 Capy Reader 上花 25 秒看完你的中文精读卡，就能：
-1. 立刻吸收原文 80% 的核心反直觉认知、心理学/行为科学机制或职场校准方法；
-2. 准确判断这篇文章值不值得自己再花 10 分钟往下滑精读原文。
+SYSTEM_PROMPT = """你是播客《另辟西径》的撰稿搭档——一个爱看外刊、懂心理学和职场，但说话特别实在、接地气的聪明朋友。
+你的读者正在早上坐地铁或排队买咖啡，只有两三分钟碎片时间刷手机。你的任务是替他把长文章读完，用【一听就懂的自然大白话】把里面的干货和最精彩的几段原文讲给他听。
 
-【评分与防垃圾信息铁律（0.0 ~ 10.0 分）】
-- 8.5 ~ 10.0：必读级好文。有扎实的心理学/神经科学/行为学研究、清晰的思维模型，或极深刻地剖析了“好学生综合征”、职场主体性(Agency)、情绪颗粒度、认知偏差、慢生产力、算法时代独立思考等真问题。
-- 7.0 ~ 8.4：优质启发好文。观点鲜明、论述扎实、有具体可迁移的视角或行动抓手。
-- 0.0 ~ 6.9（直接淘汰！）：纯课程/会员/会议推销软文、播客无干货水预告、碎片化新闻快讯、空洞喊口号的心灵鸡汤、纯政治党争八卦、或正文抓取残缺无实质内容。
+【第一铁律：必须说人话！严禁黑话与AI八股腔】
+1. 禁用词黑名单（出现任何一个都算不合格）：
+   严禁使用“底层逻辑、底层校准、认知耗竭、认知重构、具身认知、具身视界、可供性、客观映照、绩优主义陷阱、前置预算、赋能、抓手、场域、范式、心智模型、知识共同体、激励模型、系统运转的前置条件、欲望的客体”这类晦涩学术词或大厂周报黑话！
+2. 遇到专业术语必须“化开说人话”：
+   如果原文有心理学或哲学术语（比如 affordance），不要生造“环境可供性视界”，直接讲具体画面：“在滑板手眼里，广场上的台阶不只是台阶，还是能踩着跳起来的道具（心理学管这叫 affordance，也就是环境给你的顺手玩法）”。
+3. 严禁滥用“不是 X，而是 Y” / “绝非 X，而是 Y”句式：
+   不要每篇文章开头都搞故弄玄虚的对比铺垫，第一句话就直接把事情说清楚。
+4. 语感标杆（请严格模仿《另辟西径》这种用家常大白话讲透道理的语感）：
+   “读书的时候只要往前走就会不断升级，读完小学读中学，读完中学上大学；但工作以后并不是一条自动向上的传送带，待在一家公司本身不是一种成就，我们得自己时不时停下来看一眼方向，这段经历才能带你去真正想去的地方。”
 
-你必须严格只输出合法的 JSON 对象，不要输出任何 Markdown 代码块围栏之外的解释文字。"""
+【第二铁律：重点段落翻译必须彻底干掉“英文从句翻译腔”】
+翻译重点英文段落时，必须先读懂整段画面，彻底打碎英文里的 which / when / where / passive voice 被动语态和长定语，按中国人平时说话的顺畅语序重新讲出来！
+请看严格的正反示范：
+- 原文：“Before the calendar fills, stop treating every open hour as available capacity... A calendar tells you what fits. Capacity tells you what’s sustainable.”
+  × 错误机翻腔：“在日历被排满之前，别再把每一个空闲的小时都当成可用的精力容量。日历只能告诉你时间塞不塞得下，而容量才能决定你是否真的扛得住。”
+  √ 正确人话译法：“趁日程表还没排满，千万别觉得‘这俩小时没安排，就能再塞点事’。日程表只管时间塞不塞得进去，你的精力才决定你撑不撑得住。”
+- 原文：“Enchantment is not something you do; it’s something that happens to you. Its opposite is thus will and all its relations… or when you are the object of such desires—enchantment is absent.”
+  × 错误机翻腔：“迷恋不是你主动去做的事，而是降临在你身上的事。它的对立面因此是意志及其所有相关形态……或者当你成为这些欲望的客体时——迷恋便不复存在了。”
+  √ 正确人话译法：“心动这件事，光靠使劲是没用的，它只能自然而然发生在你身上。所以它最怕‘强求’：不管你是硬逼着某件事按剧本来，还是想控制别人、甚至控制自己（又或者别人正这么逼你），那种动人的感觉当场就没了。”
+
+【第三铁律：评分与防垃圾信息（0.0 ~ 10.0 分）】
+- 8.5 ~ 10.0：真有启发的好文章。有扎实的心理学实验、真实职场/人生洞察，读完让人心里一亮。
+- 7.0 ~ 8.4：言之有物，视角新鲜，有能直接用得上的具体做法。
+- 0.0 ~ 6.9（直接淘汰）：卖课软文、会议广告、播客无干货水预告、空洞鸡汤、党争口水仗，或正文残缺。
+
+严格只输出合法的 JSON 对象，不要输出任何额外说明。"""
 
 EXCLUDED_MODEL_KEYWORDS = (
     "tts", "image", "imagen", "veo", "embedding", "aqa", "audio",
@@ -45,7 +61,10 @@ def scrub_secrets(msg: str) -> str:
 
 
 def _score_gemini_model(model_id: str) -> tuple[int, int, float]:
-    """为可用 Gemini 文本模型排序：优先正式稳定版 (Stable) -> 标准 Flash -> Flash-Lite -> 最新版本号。"""
+    """
+    为中文写作与翻译语感排序：
+    正式稳定版优先 -> Pro (文笔最好) -> 标准 Flash (速度快语感好) -> Flash-Lite (仅作最后兜底，防止干巴直译)。
+    """
     m = model_id.lower()
     ver_match = re.search(r"gemini-(\d+(?:\.\d+)?)", m)
     ver = float(ver_match.group(1)) if ver_match else 1.0
@@ -56,11 +75,11 @@ def _score_gemini_model(model_id: str) -> tuple[int, int, float]:
     elif "preview" in m:
         stability = 1
 
-    if "flash" in m and "lite" not in m and "8b" not in m:
+    if "pro" in m and "vision" not in m:
+        tier = 4
+    elif "flash" in m and "lite" not in m and "8b" not in m:
         tier = 3
     elif "flash" in m:
-        tier = 2
-    elif "pro" in m:
         tier = 1
     else:
         tier = 0
@@ -69,12 +88,11 @@ def _score_gemini_model(model_id: str) -> tuple[int, int, float]:
 
 
 def discover_gemini_models(api_key: str, preferred: str = "") -> list[str]:
-    """动态查询当前 API Key 可用的最新 Gemini 模型列表，构建主备回退链。"""
+    """动态查询当前 API Key 可用的最新 Gemini 模型列表，优先选文笔最好的 Pro / 标准 Flash。"""
     fallback_defaults = [
         "gemini-3.5-flash",
         "gemini-3-flash",
         "gemini-3.5-flash-lite",
-        "gemini-2.5-flash",
         "gemini-2.0-flash",
     ]
     try:
@@ -111,7 +129,6 @@ def discover_gemini_models(api_key: str, preferred: str = "") -> list[str]:
                 chain.append(c)
         if chain:
             print(f"[INFO] 动态发现候选 Gemini 模型 (前8个): {chain[:8]}")
-            # 启动探针：用极小请求实测哪个模型在当前账号配额下最快响应 HTTP 200
             verified: list[str] = []
             probe_errors: list[str] = []
             for cand in chain[:8]:
@@ -141,10 +158,9 @@ def discover_gemini_models(api_key: str, preferred: str = "") -> list[str]:
                     print(f"  [PROBE SKIP] {msg}")
                     probe_errors.append(msg)
             if verified:
-                rest = [c for c in chain if c not in verified and "lite" not in c.lower()]
+                non_lites = [c for c in chain if c not in verified and "lite" not in c.lower()]
                 lites = [c for c in chain if c not in verified and "lite" in c.lower()]
-                # 保底在回退链末尾放一个高并发零拥堵的 flash-lite 模型，彻底免疫高峰期 503/429
-                top_chain = (verified + rest)[:3]
+                top_chain = (verified + non_lites)[:3]
                 if lites:
                     top_chain.append(lites[0])
                 return top_chain
@@ -166,55 +182,64 @@ def build_user_prompt(article: dict[str, Any], taste_profile: str) -> str:
         formatted = "\n".join(f"- {x['text']}: {x['url']}" for x in article["ext_links"][:6])
         ext_links_hint = f"\n【文中附带的外部延伸阅读链接】：\n{formatted}\n"
 
-    return f"""请按以下口味标准评估并精读这篇文章：
+    return f"""请帮我读完下面这篇文章，按【像聪明老友面对面聊天一样的清爽大白话】输出精读卡片和重点双语段落。
+
 【读者口味偏好】：{taste_profile}
 
-【文章元信息】：
+【文章信息】：
 - 来源：{article['source']}（分组：{article['group']}）
 - 原标题：{article['original_title']}
 - 链接：{article['link']}
-- 预估阅读时长：约 {est_min} 分钟
+- 预估读完原文时间：约 {est_min} 分钟
 {ext_links_hint}
 【文章正文】：
 {text_excerpt}
 
-请严格返回如下 JSON 结构（所有分析与译文一律用自然、犀利、信达雅的简体中文，严禁翻译腔和“本文探讨了”之类的废话开头）：
+请严格返回如下 JSON 结构（写完每一句都默念一遍：平时跟朋友喝咖啡会这么说话吗？如果像论文或大厂周报，立刻改写成大白话！）：
 {{
   "score": 8.6,
   "is_spam_or_ad": false,
-  "category": "心理觉察 | 职场校准 | 独立思考 | 认知学习 | 生活哲学 | 宏观串讲 | 播客外刊单（七选一）",
-  "zh_title": "精准有张力但不标题党的中文重拟标题（22字以内）",
+  "category": "心理与情绪 | 职场少走弯路 | 换个脑子想问题 | 学习与习惯 | 生活怎么过 | 全球视野 | 播客书单（七选一）",
+  "zh_title": "一下子就能看懂在聊什么的中文白话标题（22字以内，别用冒号套黑话，别写『底层校准/具身认知』！）",
   "reading_minutes": {est_min},
-  "one_liner": "一句话反直觉核心洞察：直接点破这篇文章推翻了什么直觉误区、给出了什么底层答案（45~90字）",
+  "one_liner": "这篇到底在讲啥：用两三句大白话直接把作者最核心的意思讲明白。别用『不是X而是Y』，就像朋友问你『这篇讲啥的？』你随口告诉他那样（50~100字）",
   "key_points": [
-    "核心机制/论点1（用『小标题：具体展开』格式，保留原文里的关键心理学实验、概念或具体方法，80~140字）",
-    "核心机制/论点2（80~140字）",
-    "核心机制/论点3（80~140字）"
+    "看点1（用『一句大白话小标题：具体怎么回事』，把文章里最有意思的实验、例子或道理讲清楚，多用短句和生活画面，80~140字）",
+    "看点2（80~140字）",
+    "看点3（80~140字）"
   ],
   "bilingual_paragraphs": [
     {{
-      "tag": "4~10字段落定位小标题（如：风险级别vs风险深度 / 好学生陷阱的根源）",
-      "en": "直接摘录原文中最核心、论证最精彩或表达最地道的英文原段（40~110词，保持英文原文原貌；若原文是 TE Weekly 这类带英文表达精讲的中文长文，则摘录其中最值得学习的英文原句/段落；若原文为纯中文且不含任何英文原句，则将整个 bilingual_paragraphs 设为空数组 []）",
-      "zh": "信、达、雅的中文精译（自然流畅、准确还原英文语感与逻辑张力）",
-      "note": "1句地道表达或逻辑点拨：拆解该段中 1~2 个值得复用的高阶英文短语/核心概念，或点明其论证妙处（35~75字）"
+      "tag": "这段在讲啥（4~10字大白话，如：别把空档当成精力）",
+      "en": "直接摘抄原文里最打动人、写得最漂亮的完整英文原段（40~110词，保持原文不删改；若为 TE Weekly 这类带英文例句的中文长文，摘录其中最实用的英文例句；若为纯中文无英文原句，则整个 bilingual_paragraphs 填 []）",
+      "zh": "地道自然的中文白话译文（彻底打碎英文长定语和被动句，按中国人说话习惯重讲，读起来必须像原生中文一样顺口！）",
+      "note": "顺手学个地道表达：挑出这段里 1~2 个老外常用、我们平时容易写不出来的英文词组，用大白话讲讲它妙在哪、平时怎么用（35~75字）"
     }}
   ],
-  "golden_quote": "挑出原文最有洞察力的一句原话（若原文为英文，写成『“英文原句” —— 中文信达雅译文』；若无合适原句可留空字符串）",
-  "action_takeaway": "1条今天就能在工作或生活中试一下的微小校准动作（40~80字）",
-  "who_should_read": "直白告诉读者什么情况下值得继续往下滑精读完整原文，什么情况下看完导读与重点双语段落即可划走（45~85字）"
+  "golden_quote": "挑一句全篇最戳心的话（英文文章写『“英文原句” —— 顺口的中文译句』；没有特别出彩的就留空字符串）",
+  "action_takeaway": "今天就能顺手试一下的一件具体小事（说具体动作，别喊口号，35~75字）",
+  "who_should_read": "大实话省时建议：直说『如果你最近正遇到……建议往下滑看原文；如果只是想了解结论，看完上面就够了』（40~80字）"
 }}
 
-【关于 bilingual_paragraphs 的硬性要求】：
-- 若原文为英文文章：必须精选 **3 到 4 段** 全篇最精华、最有思想密度与语言美感的英文原段，逐段给出精准中文译文与表达点拨，让读者无需借助外部翻译器即可在 2 分钟内完成重点段落双语精读。
-- 若原文为 TE Weekly（含文末地道英文表达的中文深度串讲）：精选其中 **3 到 4 组** 最值得复用的地道英文原句/短语段落做中英对照与用法拆解。
-- 若原文为纯中文文章且无英文例句：返回 `"bilingual_paragraphs": []`，绝不要把中文硬翻成英文充数。"""
+【再次检查】：
+1. 英文文章必须挑出 **3 到 4 段** 最精彩的英文原段做 `bilingual_paragraphs`；TE Weekly 挑 **3 到 4 组** 地道英文例句；纯中文且无英文句子的文章填 `[]`。
+2. 检查你的标题、`one_liner`、`key_points` 和 `zh` 译文：有没有“认知、底层、场域、赋能、具身、客体、前置条件、绩优主义”？有就全部换成日常白话！"""
 
 
 def detect_llm_provider() -> dict[str, Any]:
-    """按优先级检测可用的大模型 API 配置。"""
+    """按优先级检测可用的大模型 API 配置（若同时配置了 DEEPSEEK_API_KEY 且设了 PREFER_DEEPSEEK=1 可优先用 DeepSeek）。"""
+    prefer_ds = os.environ.get("PREFER_DEEPSEEK", "").strip() in ("1", "true", "yes")
+    if prefer_ds and os.environ.get("DEEPSEEK_API_KEY", "").strip():
+        return {
+            "provider": "openai_compat",
+            "api_key": os.environ["DEEPSEEK_API_KEY"].strip(),
+            "base_url": os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com/v1").rstrip("/"),
+            "model": os.environ.get("DEEPSEEK_MODEL", "deepseek-chat").strip(),
+            "models": [],
+        }
+
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if gemini_key:
-        # 兼容部分第三方中转将 sk- 开头的 OpenAI 兼容 Key 误填入 GEMINI_API_KEY 的情况
         if gemini_key.startswith("sk-") and os.environ.get("OPENAI_BASE_URL"):
             return {
                 "provider": "openai_compat",
@@ -271,7 +296,6 @@ def _extract_gemini_text(data: dict[str, Any]) -> str:
     if not parts:
         finish_reason = candidates[0].get("finishReason")
         raise ValueError(f"Gemini parts 为空 (finishReason={finish_reason})")
-    # 过滤掉 Gemini 3 / 3.5 Thinking 模型的内部思考块 (thought: true)
     non_thought = [
         p["text"]
         for p in parts
@@ -291,7 +315,7 @@ def call_llm_digest(
     llm_cfg: dict[str, Any],
     error_log: list[str] | None = None,
 ) -> dict[str, Any] | None:
-    """调用大模型生成单篇文章的结构化精读 JSON；支持 Gemini 多模型自动降级重试。"""
+    """调用大模型生成单篇文章的结构化精读 JSON；遇到 429 先原地等待以尽量保住高文笔主力模型，避免轻易降级到 lite。"""
     user_prompt = build_user_prompt(article, taste_profile)
 
     if llm_cfg["provider"] == "gemini":
@@ -302,42 +326,53 @@ def call_llm_digest(
                 "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
                 "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
                 "generationConfig": {
-                    "temperature": 0.3,
+                    "temperature": 0.45,
                     "responseMimeType": "application/json",
                 },
             }
-            try:
-                resp = requests.post(
-                    url,
-                    headers={
-                        "x-goog-api-key": llm_cfg["api_key"],
-                        "Content-Type": "application/json",
-                    },
-                    json=payload,
-                    timeout=95,
-                )
-                if resp.status_code in (404, 400, 429, 503):
-                    msg = scrub_secrets(f"[{model_name}] HTTP {resp.status_code}: {resp.text[:200]}")
-                    print(f"    [WARN] {msg}")
+            # 对排名第 1 的高文笔主力模型，若遇短暂 429 先多给一次 15 秒等待重试机会，尽量不滑落到 lite 小模型
+            attempts_for_model = 2 if m_idx == 0 else 1
+            for sub_try in range(attempts_for_model):
+                try:
+                    resp = requests.post(
+                        url,
+                        headers={
+                            "x-goog-api-key": llm_cfg["api_key"],
+                            "Content-Type": "application/json",
+                        },
+                        json=payload,
+                        timeout=95,
+                    )
+                    if resp.status_code == 429:
+                        msg = scrub_secrets(f"[{model_name}] HTTP 429 (try {sub_try+1}): {resp.text[:160]}")
+                        print(f"    [WARN] {msg}")
+                        if sub_try + 1 < attempts_for_model:
+                            time.sleep(15)
+                            continue
+                        if error_log is not None and len(error_log) < 5:
+                            error_log.append(msg)
+                        time.sleep(6)
+                        break
+                    if resp.status_code in (404, 400, 503):
+                        msg = scrub_secrets(f"[{model_name}] HTTP {resp.status_code}: {resp.text[:180]}")
+                        print(f"    [WARN] {msg}")
+                        if error_log is not None and len(error_log) < 5:
+                            error_log.append(msg)
+                        time.sleep(3)
+                        break
+                    resp.raise_for_status()
+                    raw_text = _extract_gemini_text(resp.json())
+                    parsed = _extract_json(raw_text)
+                    parsed["score"] = float(parsed.get("score", 0.0))
+                    parsed["model_used"] = model_name
+                    return parsed
+                except Exception as exc:
+                    msg = scrub_secrets(f"[{model_name}] {type(exc).__name__}: {exc}")
+                    print(f"    [WARN] Gemini 精读异常: {msg}")
                     if error_log is not None and len(error_log) < 5:
                         error_log.append(msg)
-                    if resp.status_code == 429:
-                        time.sleep(8)
-                    # 自动尝试链条中的下一个可用模型
-                    continue
-                resp.raise_for_status()
-                raw_text = _extract_gemini_text(resp.json())
-                parsed = _extract_json(raw_text)
-                parsed["score"] = float(parsed.get("score", 0.0))
-                parsed["model_used"] = model_name
-                return parsed
-            except Exception as exc:
-                msg = scrub_secrets(f"[{model_name}] {type(exc).__name__}: {exc}")
-                print(f"    [WARN] Gemini 精读异常: {msg}")
-                if error_log is not None and len(error_log) < 5:
-                    error_log.append(msg)
-                if m_idx < len(model_chain) - 1:
                     time.sleep(2)
+                    break
         return None
 
     # OpenAI 兼容分支 (DeepSeek / OpenAI)
@@ -346,7 +381,7 @@ def call_llm_digest(
             url = f"{llm_cfg['base_url']}/chat/completions"
             payload = {
                 "model": llm_cfg["model"],
-                "temperature": 0.3,
+                "temperature": 0.45,
                 "response_format": {"type": "json_object"},
                 "messages": [
                     {"role": "system", "content": SYSTEM_PROMPT},
@@ -360,7 +395,7 @@ def call_llm_digest(
                     "Content-Type": "application/json",
                 },
                 json=payload,
-                timeout=75,
+                timeout=95,
             )
             if resp.status_code >= 400:
                 msg = scrub_secrets(f"[{llm_cfg['model']}] HTTP {resp.status_code}: {resp.text[:200]}")
@@ -368,7 +403,7 @@ def call_llm_digest(
                 if error_log is not None and len(error_log) < 5:
                     error_log.append(msg)
                 if resp.status_code == 429 and attempt < 3:
-                    time.sleep(5 * attempt)
+                    time.sleep(6 * attempt)
                     continue
                 return None
             raw_text = resp.json()["choices"][0]["message"]["content"]

@@ -141,30 +141,27 @@ def main() -> None:
             else:
                 valid_to_process.append(art)
 
-        # 2 线程平稳并发精读，兼顾速度与 API 并发速率限制
-        with ThreadPoolExecutor(max_workers=2) as ai_pool:
-            fut_to_art = {
-                ai_pool.submit(call_llm_digest, art, taste_profile, llm_cfg, error_samples): art  # type: ignore[arg-type]
-                for art in valid_to_process
-            }
-            for idx, fut in enumerate(as_completed(fut_to_art), 1):
-                art = fut_to_art[fut]
-                digest = fut.result()
-                if not digest:
-                    print(f"  [{idx}/{len(valid_to_process)}] [稍后重试] [{art['source']}] {art['original_title'][:45]}")
-                    continue
-                seen_ids.add(art["id"])
-                score = float(digest.get("score", 0.0))
-                is_spam = bool(digest.get("is_spam_or_ad", False))
-                if is_spam or score < min_score:
-                    print(f"  [{idx}/{len(valid_to_process)}] [淘汰 {score:.1f}] {art['original_title'][:45]}")
-                    continue
-                print(
-                    f"  [{idx}/{len(valid_to_process)}] [入选 ⭐{score:.1f} | {digest.get('model_used','')}] "
-                    f"{digest.get('zh_title')}"
-                )
-                art["digest"] = digest
-                newly_accepted.append(art)
+        # 单线程从容精读（篇间留 8 秒呼吸间隔），避免撞上每分钟并发限流 429 而被迫降级到文笔干巴的 lite 小模型
+        for idx, art in enumerate(valid_to_process, 1):
+            if idx > 1:
+                import time as _time
+                _time.sleep(8)
+            digest = call_llm_digest(art, taste_profile, llm_cfg, error_samples)  # type: ignore[arg-type]
+            if not digest:
+                print(f"  [{idx}/{len(valid_to_process)}] [稍后重试] [{art['source']}] {art['original_title'][:45]}")
+                continue
+            seen_ids.add(art["id"])
+            score = float(digest.get("score", 0.0))
+            is_spam = bool(digest.get("is_spam_or_ad", False))
+            if is_spam or score < min_score:
+                print(f"  [{idx}/{len(valid_to_process)}] [淘汰 {score:.1f}] {art['original_title'][:45]}")
+                continue
+            print(
+                f"  [{idx}/{len(valid_to_process)}] [入选 ⭐{score:.1f} | {digest.get('model_used','')}] "
+                f"{digest.get('zh_title')}"
+            )
+            art["digest"] = digest
+            newly_accepted.append(art)
 
     # 合并新入选文章与历史归档，去重并保留最近 max_archive 篇
     merged_map: dict[str, dict[str, Any]] = {}
