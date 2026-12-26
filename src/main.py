@@ -80,6 +80,7 @@ def main() -> None:
     max_archive = int(cfg.get("max_items_in_feed", 60))
     timeout = int(cfg.get("request_timeout_sec", 15))
     taste_profile = cfg.get("taste_profile", "")
+    passthrough_keywords: list[str] = cfg.get("passthrough_sources", ["TE Weekly"])
 
     llm_cfg = None
     if not args.dry_run:
@@ -135,33 +136,47 @@ def main() -> None:
     else:
         valid_to_process: list[dict[str, Any]] = []
         for art in to_process:
+            if any(pk.lower() in art["source"].lower() for pk in passthrough_keywords):
+                print(f"  [原味直达] [{art['source']}] {art['original_title']} (保留原作者完整正文 {len(art.get('plain_text') or '')} 字)")
+                art["passthrough"] = True
+                art["digest"] = {"score": 9.5, "category": "原味专栏", "zh_title": art["original_title"]}
+                seen_ids.add(art["id"])
+                newly_accepted.append(art)
+                continue
             if len(art.get("plain_text") or "") < 120:
                 print(f"  [跳过短文] [{art['source']}] {art['original_title'][:45]}")
                 seen_ids.add(art["id"])
             else:
                 valid_to_process.append(art)
 
-        # 单线程从容精读（篇间留 8 秒呼吸间隔），避免撞上每分钟并发限流 429 而被迫降级到文笔干巴的 lite 小模型
-        for idx, art in enumerate(valid_to_process, 1):
-            if idx > 1:
-                import time as _time
-                _time.sleep(8)
-            digest = call_llm_digest(art, taste_profile, llm_cfg, error_samples)  # type: ignore[arg-type]
-            if not digest:
-                print(f"  [{idx}/{len(valid_to_process)}] [稍后重试] [{art['source']}] {art['original_title'][:45]}")
-                continue
-            seen_ids.add(art["id"])
-            score = float(digest.get("score", 0.0))
-            is_spam = bool(digest.get("is_spam_or_ad", False))
-            if is_spam or score < min_score:
-                print(f"  [{idx}/{len(valid_to_process)}] [淘汰 {score:.1f}] {art['original_title'][:45]}")
-                continue
-            print(
-                f"  [{idx}/{len(valid_to_process)}] [入选 ⭐{score:.1f} | {digest.get('model_used','')}] "
-                f"{digest.get('zh_title')}"
-            )
-            art["digest"] = digest
-            newly_accepted.append(art)
+        # DeepSeek 支持高并发 (3线程极速完成)；Gemini 免费层采用单线程带间隔防 429
+        workers = 3 if (llm_cfg and llm_cfg.get("provider_label") == "deepseek") else 1
+        with ThreadPoolExecutor(max_workers=workers) as ai_pool:
+            fut_to_art = {}
+            for idx_s, art in enumerate(valid_to_process):
+                if workers == 1 and idx_s > 0:
+                    import time as _time
+                    _time.sleep(6)
+                fut_to_art[ai_pool.submit(call_llm_digest, art, taste_profile, llm_cfg, error_samples)] = art  # type: ignore[arg-type]
+
+            for idx, fut in enumerate(as_completed(fut_to_art), 1):
+                art = fut_to_art[fut]
+                digest = fut.result()
+                if not digest:
+                    print(f"  [{idx}/{len(valid_to_process)}] [稍后重试] [{art['source']}] {art['original_title'][:45]}")
+                    continue
+                seen_ids.add(art["id"])
+                score = float(digest.get("score", 0.0))
+                is_spam = bool(digest.get("is_spam_or_ad", False))
+                if is_spam or score < min_score:
+                    print(f"  [{idx}/{len(valid_to_process)}] [淘汰 {score:.1f}] {art['original_title'][:45]}")
+                    continue
+                print(
+                    f"  [{idx}/{len(valid_to_process)}] [入选 ⭐{score:.1f} | {digest.get('model_used','')}] "
+                    f"{digest.get('zh_title')}"
+                )
+                art["digest"] = digest
+                newly_accepted.append(art)
 
     # 合并新入选文章与历史归档，去重并保留最近 max_archive 篇
     merged_map: dict[str, dict[str, Any]] = {}
@@ -206,8 +221,9 @@ def main() -> None:
         save_json(
             DOCS_DIR / "run_report.json",
             {
-                "provider": llm_cfg["provider"] if llm_cfg else "dry_run",
-                "models_chain": llm_cfg.get("models", [llm_cfg["model"]]) if llm_cfg else [],
+                "provider": llm_cfg.get("provider_label", llm_cfg["provider"]) if llm_cfg else "dry_run",
+                "primary_model": llm_cfg.get("model", "") if llm_cfg else "",
+                "models_used": sorted({it["digest"].get("model_used", "passthrough") for it in newly_accepted}),
                 "candidates_found": len(candidates),
                 "attempted": len(to_process),
                 "newly_accepted": len(newly_accepted),

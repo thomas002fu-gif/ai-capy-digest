@@ -20,8 +20,18 @@ def _esc(text: Any) -> str:
 def render_capy_item_html(item: dict[str, Any]) -> str:
     """
     使用纯语义 HTML（零硬编码背景色，完美兼容 Capy Reader 日间 / 夜间 / 纯黑 OLED 模式）
-    将『AI 深度精读导读卡』+『重点段落中英双语对照』+『纯净完整原文』拼接为一体。
+    - 若为 passthrough 原味直达源（如 TE Weekly），直接呈现原作者完整排版正文，不做 AI 改写；
+    - 其余外刊呈现『AI 导读卡 + 重点段落双语精读 + 纯净完整原文』。
     """
+    if item.get("passthrough"):
+        source = _esc(item.get("source") or "")
+        link = _esc(item.get("link") or "")
+        return "\n".join([
+            f'<p><strong>📰 {source}（原味全文直达 · 未经 AI 改写）</strong> ｜ <a href="{link}">打开原网页</a></p>',
+            "<hr/>",
+            item.get("clean_html") or f"<p>{_esc(item.get('plain_text') or '')}</p>",
+        ])
+
     digest = item["digest"]
     score = float(digest.get("score", 0.0))
     stars = "⭐⭐⭐⭐⭐" if score >= 8.8 else ("⭐⭐⭐⭐" if score >= 7.8 else "⭐⭐⭐")
@@ -39,11 +49,11 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
 
     one_liner = _esc(digest.get("one_liner") or "")
     if one_liner:
-        parts.append(f"<blockquote><p><strong>💬 这篇在聊啥：</strong>{one_liner}</p></blockquote>")
+        parts.append(f"<blockquote><p><strong>📌 核心论点：</strong>{one_liner}</p></blockquote>")
 
     key_points = digest.get("key_points") or []
     if key_points:
-        parts.append("<h3>📌 三个最值得看的点</h3><ul>")
+        parts.append("<h3>🧭 论证脉络与看点</h3><ul>")
         for kp in key_points:
             kp_str = _esc(kp)
             if "：" in kp_str:
@@ -63,7 +73,7 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
         if isinstance(bp, dict) and str(bp.get("en") or "").strip() and str(bp.get("zh") or "").strip()
     ]
     if valid_bi:
-        parts.append("<h3>📖 重点段落双语对照</h3>")
+        parts.append("<h3>📖 重点段落双语精读</h3>")
         for idx, bp in enumerate(valid_bi[:5], 1):
             tag_label = _esc(bp.get("tag") or f"核心段落 {idx}")
             en_txt = _esc(bp.get("en") or "")
@@ -71,9 +81,9 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
             note_txt = _esc(bp.get("note") or "")
             parts.append(f"<p><strong>{idx}. 【{tag_label}】</strong></p>")
             parts.append(f"<blockquote><p>{en_txt}</p></blockquote>")
-            parts.append(f"<p><strong>译：</strong>{zh_txt}</p>")
+            parts.append(f"<p><strong>译文：</strong>{zh_txt}</p>")
             if note_txt:
-                parts.append(f"<p><em>🔑 点拨：{note_txt}</em></p>")
+                parts.append(f"<p><em>💡 表达与句法：{note_txt}</em></p>")
 
     quote = _esc(digest.get("golden_quote") or "")
     if quote:
@@ -81,11 +91,11 @@ def render_capy_item_html(item: dict[str, Any]) -> str:
 
     action = _esc(digest.get("action_takeaway") or "")
     if action:
-        parts.append(f"<p><strong>🌱 今天就能试的小事：</strong>{action}</p>")
+        parts.append(f"<p><strong>🔍 延伸启发：</strong>{action}</p>")
 
     who = _esc(digest.get("who_should_read") or "")
     if who:
-        parts.append(f"<p><strong>👀 要不要往下读原文：</strong>{who}</p>")
+        parts.append(f"<p><strong>🎯 阅读建议：</strong>{who}</p>")
 
     ext_links = item.get("ext_links") or []
     if ext_links and ("播客" in cat or item.get("audio_enclosure")):
@@ -137,11 +147,15 @@ def build_rss_xml(
         xml_lines.append(atom_self.rstrip("\n"))
 
     for item in items:
-        digest = item["digest"]
-        score = float(digest.get("score", 0.0))
-        cat = digest.get("category") or "精选"
-        zh_title = digest.get("zh_title") or item["original_title"]
-        display_title = f"【⭐{score:.1f}｜{cat}】{zh_title}（{item['source']}）"
+        if item.get("passthrough"):
+            cat = "原味专栏"
+            display_title = f"【TE Weekly 原文】{item['original_title']}"
+        else:
+            digest = item["digest"]
+            score = float(digest.get("score", 0.0))
+            cat = digest.get("category") or "精选"
+            zh_title = digest.get("zh_title") or item["original_title"]
+            display_title = f"【⭐{score:.1f}｜{cat}】{zh_title}（{item['source']}）"
 
         ts = float(item.get("published_ts") or datetime.now(timezone.utc).timestamp())
         pub_rfc = format_datetime(datetime.fromtimestamp(ts, tz=timezone.utc))
@@ -177,6 +191,16 @@ def build_index_html(
     cards_html: list[str] = []
 
     for item in items[:25]:
+        if item.get("passthrough"):
+            excerpt = _esc((item.get("plain_text") or "")[:200])
+            cards_html.append(f"""
+            <article class="card">
+              <div class="meta">📰 原味全文直达（未经 AI 改写） · {_esc(item['source'])}</div>
+              <h2><a href="{_esc(item['link'])}" target="_blank" rel="noopener">{_esc(item['original_title'])}</a></h2>
+              <p class="who">{excerpt}……</p>
+            </article>
+            """)
+            continue
         d = item["digest"]
         score = float(d.get("score", 0.0))
         kps = "".join(f"<li>{_esc(k)}</li>" for k in (d.get("key_points") or []))
