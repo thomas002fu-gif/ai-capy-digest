@@ -1,4 +1,5 @@
 {
+  "version": "v6-te-weekly-architecture",
   "provider": "deepseek",
   "primary_model": "deepseek-chat",
   "models_used": [
@@ -7,7 +8,10 @@
   ],
   "candidates_found": 13,
   "attempted": 8,
-  "newly_accepted": 8,
-  "total_in_feed": 8,
+  "newly_accepted": 9,
+  "synthesis_created": true,
+  "total_in_feed": 9,
+  "total_expressions_in_vault": 20,
+  "readme_synced": true,
   "error_samples": []
 }

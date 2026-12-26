@@ -14,8 +14,12 @@
 
 <!-- BEGIN:latest-digest -->
 > [!NOTE]
-> **直达入口：** [在线精读主页](https://thomas002fu-gif.github.io/ai-capy-digest/) ｜ [可迁移表达功能库](https://thomas002fu-gif.github.io/ai-capy-digest/expressions.html) ｜ [Capy Reader RSS](https://thomas002fu-gif.github.io/ai-capy-digest/feed.xml)
-> **状态：** 等待云端自动同步最新一期归档。
+> **最新跨刊主线综述：** [当外部工具接管动作，控制权留在谁手里](https://thomas002fu-gif.github.io/ai-capy-digest/#item-a84cdd8d18b85871) (*Where Control Goes When Tools Take Over*)
+>
+> 从减重药停药后的反弹、AI一年证明近半数学难题，到滑板者的身体眼光与前沿模型的访问门槛，本期跨刊综述追问：当外部工具替人完成动作，控制权与代价如何重新分配。文末整理了6个实用英文表达。
+>
+> **直达入口：** [在线精读主页](https://thomas002fu-gif.github.io/ai-capy-digest/) ｜ [可迁移表达功能库（已沉淀 20 条）](https://thomas002fu-gif.github.io/ai-capy-digest/expressions.html) ｜ [Capy Reader RSS](https://thomas002fu-gif.github.io/ai-capy-digest/feed.xml)  
+> **最近更新：** 2026 年 12 月 26 日
 <!-- END:latest-digest -->
 
 ---
@@ -52,7 +56,21 @@
 本目录表由 GitHub Actions 在每次生成新精读后通过锚点自动幂等同步。
 
 <!-- BEGIN:digest-archive -->
-_等待首次 v6 云端运行后自动生成归档总表。_
+### 2026
+
+| 日期 | 栏目 / 来源 | 命题标题 | 分类 · 评分 | 表达 |
+| --- | --- | --- | --- | ---: |
+| 12-26 | **跨刊主线** | [**当外部工具接管动作，控制权留在谁手里**](https://thomas002fu-gif.github.io/ai-capy-digest/#item-a84cdd8d18b85871) | 跨刊合参 | 6 条 |
+| 12-26 | Brainz Magazine | [靠外力租来的控制权能维持多久？](https://thomas002fu-gif.github.io/ai-capy-digest/#item-38c7a22ed8b3cb54) · [原文](https://www.brainzmagazine.com/post/control-you-rent-isn-t-control-you-own-and-what-happens-when-the-weight-loss-jab-stops) | 心理 · 7.6 | 4 条 |
+| 12-25 | 阮一峰的网络日志 | [当难题被机器解完，人还剩下什么](https://thomas002fu-gif.github.io/ai-capy-digest/#item-a5fb6793d4911168) · [原文](http://www.ruanyifeng.com/blog/2026/12/weekly-issue-425.html) | 思考 · 8.7 | — |
+| 12-24 | Aeon | [成长总发生在熟悉的地方](https://thomas002fu-gif.github.io/ai-capy-digest/#item-2eafec9360e6569f) · [原文](https://aeon.co/videos/on-an-alligator-sanctuary-two-siblings-feel-the-pangs-of-growing-up) | 心理 · 7.4 | 4 条 |
+| 12-24 | Psyche | [有些能力为何只能靠身体习得](https://thomas002fu-gif.github.io/ai-capy-digest/#item-76ac2be3803c4a5f) · [原文](https://psyche.co/ideas/what-does-it-take-to-see-the-world-with-a-skaters-eye) | 思考 · 8.7 | 4 条 |
+| 12-24 | 枫言枫语 | [前沿模型为何只向少数人开放](https://thomas002fu-gif.github.io/ai-capy-digest/#item-0e2dd03fc29c3643) · [原文](https://justinyan.me/post/6724) | 播客 · 7.4 | — |
+| 12-24 | The Marginalian | [真正的着迷为何无法被制造](https://thomas002fu-gif.github.io/ai-capy-digest/#item-8da2aff0ef8f2f9c) · [原文](https://www.themarginalian.org/2026/12/23/love-enchantment/) | 心理 · 8.7 | 4 条 |
+| 12-23 | Greater Good Magazine | [一个月的小练习能改变什么？](https://thomas002fu-gif.github.io/ai-capy-digest/#item-52a6f5d263fe046c) · [原文](https://greatergood.berkeley.edu/article/item/can_you_get_happier_and_more_resilient_in_one_month) | 心理 · 7.6 | 4 条 |
+| 12-21 | TE Weekly | [稀缺会转移到哪里？](https://blog.evanzhou.org/zh/posts/te-2026-12-19) | 原味直达 | — |
+
+### [浏览完整精读与可迁移表达功能库 →](https://thomas002fu-gif.github.io/ai-capy-digest/expressions.html)
 <!-- END:digest-archive -->
 
 ---

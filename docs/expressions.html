@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>可迁移表达功能库 · 另辟西径同频 · 外刊深度精读内参</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #f7f7f5; --card: #ffffff; --fg: #1c221f; --muted: #5e6963; --accent: #2d5f4c; --accent-soft: #eaf2ee; --border: #e2e6e3; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121614; --card: #1a201d; --fg: #e7ede9; --muted: #99a69f; --accent: #78c2a3; --accent-soft: #1f2e28; --border: #2b3530; }
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--fg); margin: 0; padding: 24px 16px 64px; line-height: 1.72; }
+    .wrap { max-width: 740px; margin: 0 auto; }
+    header { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 18px; }
+    h1 { font-size: 1.28rem; margin: 0 0 6px; }
+    .desc { color: var(--muted); font-size: 0.9rem; margin: 0 0 14px; }
+    .nav-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .nav-link { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); border-radius: 8px; padding: 7px 13px; font-size: 0.87rem; font-weight: 600; text-decoration: none; }
+    .search-box { width: 100%; box-sizing: border-box; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); font-size: 0.92rem; margin-bottom: 12px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 7px; }
+    .fbtn { background: var(--bg); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; font-size: 0.81rem; cursor: pointer; }
+    .fbtn.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+    @media (prefers-color-scheme: dark) { .fbtn.active { color: #0e1613; } }
+    h2.sec-title { font-size: 1.08rem; margin: 24px 0 12px; }
+    .ecard, .pcard { background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 17px 20px; margin-bottom: 13px; }
+    .etop { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+    .phrase { font-size: 1.08rem; font-weight: 700; }
+    .pill { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 10px; font-size: 0.76rem; font-weight: 600; white-space: nowrap; }
+    .row { margin: 4px 0; font-size: 0.91rem; }
+    blockquote { margin: 10px 0; padding: 10px 14px; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 6px; }
+    blockquote p { margin: 0 0 5px; font-size: 0.92rem; }
+    blockquote p.zh { margin: 0; color: var(--muted); font-size: 0.87rem; }
+    .usage { margin: 8px 0; font-size: 0.88rem; color: var(--fg); }
+    .emeta { font-size: 0.79rem; color: var(--muted); margin-top: 8px; }
+    .emeta a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>可迁移表达功能库（Language Roundup）</h1>
+      <p class="desc">借鉴《TE Weekly》语言汇总方法：不按孤立词典释义堆砌，而按表达在论证中承担的六类功能归档。所有例句均为脱敏新写，便于直接迁移到写作与讨论中。<br/><small>最近同步：2026-12-26T01:42:50Z · 累计沉淀 20 条表达、6 段微论证实战</small></p>
+      <div class="nav-row">
+        <a class="nav-link" href="./index.html">← 返回精读主页</a>
+        <a class="nav-link" href="#practices">跳转『把表达放回论证里』实战库</a>
+        <a class="nav-link" href="./feed.xml">RSS 订阅 (feed.xml)</a>
+      </div>
+      <input class="search-box" id="q" type="search" placeholder="搜索英文短语、论证功能、中文释义或例句…" oninput="applyFilter()" />
+      <div class="filters"><button class="fbtn active" data-cat="all" onclick="filterCat('all', this)">全部（20）</button><button class="fbtn" data-cat="条件与前提" onclick="filterCat('条件与前提', this)">条件与前提（3）</button><button class="fbtn" data-cat="因果与推演" onclick="filterCat('因果与推演', this)">因果与推演（7）</button><button class="fbtn" data-cat="代价与比例" onclick="filterCat('代价与比例', this)">代价与比例（2）</button><button class="fbtn" data-cat="阻力与应对" onclick="filterCat('阻力与应对', this)">阻力与应对（3）</button><button class="fbtn" data-cat="表象与实质" onclick="filterCat('表象与实质', this)">表象与实质（3）</button><button class="fbtn" data-cat="立场与分寸" onclick="filterCat('立场与分寸', this)">立场与分寸（2）</button></div>
+    </header>
+
+    <section id="expr-list">
+      
+        <article class="ecard" data-cat="代价与比例" data-search="to varying degrees 代价与比例 说明同一变化在不同对象或维度上程度不一，避免把结果说成整齐划一。 程度不一地；语体正式，适合描述异质性结果。 participants reported improvements in empathy, self-care and stress resilience to varying degrees, with smaller gains in gratitude and optimism. 参与者在共情、自我关怀和压力韧性上程度不一地有所改善，感恩与乐观的提升较小。">
+          <div class="etop">
+            <span class="phrase">to varying degrees</span>
+            <span class="pill">代价与比例</span>
+          </div>
+          <p class="row"><strong>功能：</strong>说明同一变化在不同对象或维度上程度不一，避免把结果说成整齐划一。</p>
+          <p class="row"><strong>含义：</strong>程度不一地；语体正式，适合描述异质性结果。</p>
+          <blockquote>
+            <p class="en"><em>Participants reported improvements in empathy, self-care and stress resilience to varying degrees, with smaller gains in gratitude and optimism.</em></p>
+            <p class="zh">参与者在共情、自我关怀和压力韧性上程度不一地有所改善，感恩与乐观的提升较小。</p>
+          </blockquote>
+          <p class="usage">常置于句末或动词后，修饰变化幅度；与“across the board”相反，强调差异而非一致。</p>
+          <div class="emeta">2026-12-26 · 选自 跨刊主线综述《<a href="https://thomas002fu-gif.github.io/ai-capy-digest/#item-a84cdd8d18b85871" target="_blank" rel="noopener">当外部工具接管动作，控制权留在谁手里</a>》</div>
+        </article>
+        
+
+        <article class="ecard" data-cat="阻力与应对" data-search="much easier said than done 阻力与应对 承认某项建议在道理上成立，但执行阻力很大，为后文的条件分析做铺垫。 说起来容易做起来难；语体中性偏口语，适合在议论中引入现实约束。 setting boundaries around screen time is much easier said than done for workers whose jobs require constant connectivity. 对于工作要求持续在线的人来说，设定屏幕时间边界说起来容易做起来难。">
+          <div class="etop">
+            <span class="phrase">much easier said than done</span>
+            <span class="pill">阻力与应对</span>
+          </div>
+          <p class="row"><strong>功能：</strong>承认某项建议在道理上成立，但执行阻力很大，为后文的条件分析做铺垫。</p>
+          <p class="row"><strong>含义：</strong>说起来容易做起来难；语体中性偏口语，适合在议论中引入现实约束。</p>
+          <blockquote>
+            <p class="en"><em>Setting boundaries around screen time is much easier said than done for workers whose jobs require constant connectivity.</em></p>
+            <p class="zh">对于工作要求持续在线的人来说，设定屏幕时间边界说起来容易做起来难。</p>
+          </blockquote>
+          <p class="usage">常作表语，后接“for”引出对象；比“difficult”更强调知行差距，不宜用于正式学术定义。</p>
+          <div class="emeta">2026-12-26 · 选自 跨刊主线综述《<a href="https://thomas002fu-gif.github.io/ai-capy-digest/#item-a84cdd8d18b85871" target="_blank" rel="noopener">当外部工具接管动作，控制权留在谁手里</a>》</div>
+        </article>
+        
+
+        <article class="ecard" data-cat="因果与推演" data-search="put to the test 因果与推演 表示把某个主张或做法放到实际情境中检验，强调证据而非意愿。 付诸检验，接受考验；语体正式，常用于从主张过渡到证据。 the claim that ai proofs advance mathematical understanding will be put to the test only when the proofs are peer-reviewed. ai证明能否推进数学理解这一主张，只有在证明经过同行评议后才会受到检验。">
+          <div class="etop">
+            <span class="phrase">put to the test</span>
+            <span class="pill">因果与推演</span>
+          </div>
+          <p class="row"><strong>功能：</strong>表示把某个主张或做法放到实际情境中检验，强调证据而非意愿。</p>
+          <p class="row"><strong>含义：</strong>付诸检验，接受考验；语体正式，常用于从主张过渡到证据。</p>
+          <blockquote>
+            <p class="en"><em>The claim that AI proofs advance mathematical understanding will be put to the test only when the proofs are peer-reviewed.</em></p>
+            <p class="zh">AI证明能否推进数学理解这一主张，只有在证明经过同行评议后才会受到检验。</p>
+          </blockquote>
+          <p class="usage">常用被动语态“be put to the test”，后接“when”或“by”说明检验条件；与“test”动词相比更强调外部检验。</p>
+          <div class="emeta">2026-12-26 · 选自 跨刊主线综述《<a href="https://thomas002fu-gif.github.io/ai-capy-digest/#item-a84cdd8d18b85871" target="_blank" rel="noopener">当外部工具接管动作，控制权留在谁手里</a>》</div>
+        </article>
+        
+
+        <article class="ecard" data-cat="立场与分寸" data-search="happens to you 立场与分寸 把某件事从主动作为重新界定为被动遭遇，改变对责任与控制的归因。 发生在你身上，非你主动促成；语体中性，常用于区分主动制造与被动经历。 genuine enchantment happens to you rather than being manufactured by willpower or a checklist. 真正的着迷是发生在你身上的，而非靠意志力或清单制造出来的。">
+          <div class="etop">
+            <span class="phrase">happens to you</span>
+            <span class="pill">立场与分寸</span>
+          </div>
+          <p class="row"><strong>功能：</strong>把某件事从主动作为重新界定为被动遭遇，改变对责任与控制的归因。</p>
+          <p class="row"><strong>含义：</strong>发生在你身上，非你主动促成；语体中性，常用于区分主动制造与被动经历。</p>
+          <blockquote>
+            <p class="en"><em>Genuine enchantment happens to you rather than being manufactured by willpower or a checklist.</em></p>
+            <p class="zh">真正的着迷是发生在你身上的，而非靠意志力或清单制造出来的。</p>
+          </blockquote>
+          <p class="usage">常与“rather than”对举，用于纠正把被动体验归因于主动控制的倾向。</p>
+          <div class="emeta">2026-12-26 · 选自 跨刊主线综述《<a href="https://thomas002fu-gif.github.io/ai-capy-digest/#item-a84cdd8d18b85871" target="_blank" rel="noopener">当外部工具接管动作，控制权留在谁手里</a>》</div>
+        </article>
+        
+
+        <article class="ecard" data-cat="条件与前提" data-search="hinges on 条件与前提 指出某个结果能否实现，取决于一个关键条件。 取决于，以……为转移；语体正式，适合分析因果链中的关键节点。 whether the training program produces lasting change hinges on whether participants keep practicing after the course ends. 培训项目能否产生持久改变，取决于参与者在课程结束后是否继续练习。">
+          <div class="etop">
+            <span class="phrase">hinges on</span>
+            <span class="pill">条件与前提</span>
+          </div>
+          <p class="row"><strong>功能：</strong>指出某个结果能否实现，取决于一个关键条件。</p>
+          <p class="row"><strong>含义：</strong>取决于，以……为转移；语体正式，适合分析因果链中的关键节点。</p>
+          <blockquote>
+            <p class="en"><em>Whether the training program produces lasting change hinges on whether participants keep practicing after the course ends.</em></p>
+            <p class="zh">培训项目能否产生持久改变，取决于参与者在课程结束后是否继续练习。</p>
+          </blockquote>
+          <p class="usage">后接名词或名词从句，比“depends on”更强调单一关键条件，不宜用于并列多因素。</p>
+          <div class="emeta">2026-12-26 · 选自 跨刊主线综述《<a href="https://thomas002fu-gif.github.io/ai-capy-digest/#item-a84cdd8d18b85871" target="_blank" rel="noopener">当外部工具接管动作，控制权留在谁手里</a>》</div>
+        </article>
+        
+
+        <article class="ecard" data-cat="表象与实质" data-search="on loan 表象与实质 把看似已经获得的东西重新定性为暂时借用，暗示所有权不在自己手里。 暂借的，非永久拥有的；语体中性偏正式，常用于议论性写作。 the sense of control that the drug provides is on loan, and the repayment comes due when the prescription stops. 药物提供的控制感是借来的，处方停止时还款日就到了。">
+          <div class="etop">
+            <span class="phrase">on loan</span>
+            <span class="pill">表象与实质</span>
+          </div>
+          <p class="row"><strong>功能：</strong>把看似已经获得的东西重新定性为暂时借用，暗示所有权不在自己手里。</p>
+          <p class="row"><strong>含义：</strong>暂借的，非永久拥有的；语体中性偏正式，常用于议论性写作。</p>
+          <blockquote>
+            <p class="en"><em>The sense of control that the drug provides is on loan, and the repayment comes due when the prescription stops.</em></p>
+            <p class="zh">药物提供的控制感是借来的，处方停止时还款日就到了。</p>
+          </blockquote>
+          <p class="usage">常作表语或后置定语，与“borrowed”近义，但更强调所有权归属而非单纯借用动作。</p>
+          <div class="emeta">2026-12-26 · 选自 跨刊主线综述《<a href="https://thomas002fu-gif.github.io/ai-capy-digest/#item-a84cdd8d18b85871" target="_blank" rel="noopener">当外部工具接管动作，控制权留在谁手里</a>》</div>
+        </article>
+        
+
+        <article class="ecard" data-cat="因果与推演" data-search="drift back towards 因果与推演 描述指标或状态在没有持续干预时缓慢回落到原有水平。 逐渐回落到接近原来的位置或状态。语体正式，常见于数据描述与分析性写作。 without regular maintenance, the factory&#x27;s energy efficiency drifted back towards its pre-upgrade level within eighteen months. 由于缺乏定期维护，这家工厂的能效在十八个月内逐渐回落到升级前的水平。">
+          <div class="etop">
+            <span class="phrase">drift back towards</span>
+            <span class="pill">因果与推演</span>
+          </div>
+          <p class="row"><strong>功能：</strong>描述指标或状态在没有持续干预时缓慢回落到原有水平。</p>
+          <p class="row"><strong>含义：</strong>逐渐回落到接近原来的位置或状态。语体正式，常见于数据描述与分析性写作。</p>
+          <blockquote>
+            <p class="en"><em>Without regular maintenance, the factory&#x27;s energy efficiency drifted back towards its pre-upgrade level within eighteen months.</em></p>
+            <p class="zh">由于缺乏定期维护，这家工厂的能效在十八个月内逐渐回落到升级前的水平。</p>
+          </blockquote>
+          <p class="usage">后接名词或名词短语，常与 towards、to 搭配。与 return to 相比，drift back 强调缓慢、无意识的过程，而非突然的逆转。</p>
+          <div class="emeta">2026-12-26 · 选自 Brainz Magazine《<a href="https://www.brainzmagazine.com/post/control-you-rent-isn-t-control-you-own-and-what-happens-when-the-weight-loss-jab-stops" target="_blank" rel="noopener">靠外力租来的控制权能维持多久？</a>》</div>
+        </article>
+        
+
+        <article class="ecard" data-cat="阻力与应对" data-search="quieten down 阻力与应对 描述外部手段让某种强烈冲动或噪音暂时减弱，但不消除其来源。 使某事物变得安静或减弱。语体偏口语，英式拼写常见，在健康与行为讨论中常用。 a short holiday can quieten down the urge to check work emails, but the underlying pressure returns as soon as the inbox reopens. 短假可以让查看工作邮件的冲动安静下来，但收件箱一重新打开，底层的压力就会回来。">
+          <div class="etop">
+            <span class="phrase">quieten down</span>
+            <span class="pill">阻力与应对</span>
+          </div>
+          <p class="row"><strong>功能：</strong>描述外部手段让某种强烈冲动或噪音暂时减弱，但不消除其来源。</p>
+          <p class="row"><strong>含义：</strong>使某事物变得安静或减弱。语体偏口语，英式拼写常见，在健康与行为讨论中常用。</p>
+          <blockquote>
+            <p class="en"><em>A short holiday can quieten down the urge to check work emails, but the underlying pressure returns as soon as the inbox reopens.</em></p>
+            <p class="zh">短假可以让查看工作邮件的冲动安静下来，但收件箱一重新打开，底层的压力就会回来。</p>
+          </blockquote>
+          <p class="usage">可作及物动词，后接情绪、冲动或噪音类名词，也可作不及物动词。与 suppress 相比，quieten down 强调音量降低而非彻底压制，语气更温和。</p>
+          <div class="emeta">2026-12-26 · 选自 Brainz Magazine《<a href="https://www.brainzmagazine.com/post/control-you-rent-isn-t-control-you-own-and-what-happens-when-the-weight-loss-jab-stops" target="_blank" rel="noopener">靠外力租来的控制权能维持多久？</a>》</div>
+        </article>
+        
+
+        <article class="ecard" data-cat="立场与分寸" data-search="all-or-nothing 立场与分寸 描述一种非此即彼的行为模式，指出其缺乏中间地带。 要么全部做到，要么完全放弃的极端模式。语体中性，常用于心理学与行为分析。 the all-or-nothing approach to budgeting rarely survives the first unexpected expense, leaving people worse off than before. 这种全有或全无的预算方式很少能扛过第一笔意外开支，结果往往比之前更糟。">
+          <div class="etop">
+            <span class="phrase">all-or-nothing</span>
+            <span class="pill">立场与分寸</span>
+          </div>
+          <p class="row"><strong>功能：</strong>描述一种非此即彼的行为模式，指出其缺乏中间地带。</p>
+          <p class="row"><strong>含义：</strong>要么全部做到，要么完全放弃的极端模式。语体中性，常用于心理学与行为分析。</p>
+          <blockquote>
+            <p class="en"><em>The all-or-nothing approach to budgeting rarely survives the first unexpected expense, leaving people worse off than before.</em></p>
+            <p class="zh">这种全有或全无的预算方式很少能扛过第一笔意外开支，结果往往比之前更糟。</p>
+          </blockquote>
+          <p class="usage">常作定语修饰 approach、week、thinking 等名词。与 extreme 相比，all-or-nothing 特指在两个极端之间没有过渡选项，更强调行为模式而非程度。</p>
+          <div class="emeta">2026-12-26 · 选自 Brainz Magazine《<a href="https://www.brainzmagazine.com/post/control-you-rent-isn-t-control-you-own-and-what-happens-when-the-weight-loss-jab-stops" target="_blank" rel="noopener">靠外力租来的控制权能维持多久？</a>》</div>
+        </article>
+        
+
+        <article class="ecard" data-cat="表象与实质" data-search="much the same as 表象与实质 指出两个看似不同的情境在核心机制上并无差别 与……大致相同。中性书面语，常用于分析性文章。 despite the different funding models, the pressure to publish quickly is much the same as in commercial labs. 尽管资助模式不同，快速发表的压力与商业实验室大致相同。">
+          <div class="etop">
+            <span class="phrase">much the same as</span>
+            <span class="pill">表象与实质</span>
+          </div>
+          <p class="row"><strong>功能：</strong>指出两个看似不同的情境在核心机制上并无差别</p>
+          <p class="row"><strong>含义：</strong>与……大致相同。中性书面语，常用于分析性文章。</p>
+          <blockquote>
+            <p class="en"><em>Despite the different funding models, the pressure to publish quickly is much the same as in commercial labs.</em></p>
+            <p class="zh">尽管资助模式不同，快速发表的压力与商业实验室大致相同。</p>
+          </blockquote>
+          <p class="usage">后接名词或从句，常与 despite 或 nevertheless 呼应。比 identical 留有余地，强调核心一致而非完全等同。</p>
+          <div class="emeta">2026-12-24 · 选自 Aeon《<a href="https://aeon.co/videos/on-an-alligator-sanctuary-two-siblings-feel-the-pangs-of-growing-up" target="_blank" rel="noopener">成长总发生在熟悉的地方</a>》</div>
+        </article>
+        
+
+        <article class="ecard" data-cat="因果与推演" data-search="rooted in 因果与推演 指出某现象的根本来源或深层成因 根植于，源于。正式书面语，常见于学术与评论文章。 the resistance to remote work is rooted in managers’ fear of losing informal control. 对远程工作的抵制根植于管理者对失去非正式控制的担忧。">
+          <div class="etop">
+            <span class="phrase">rooted in</span>
+            <span class="pill">因果与推演</span>
+          </div>
+          <p class="row"><strong>功能：</strong>指出某现象的根本来源或深层成因</p>
+          <p class="row"><strong>含义：</strong>根植于，源于。正式书面语，常见于学术与评论文章。</p>
+          <blockquote>
+            <p class="en"><em>The resistance to remote work is rooted in managers’ fear of losing informal control.</em></p>
+            <p class="zh">对远程工作的抵制根植于管理者对失去非正式控制的担忧。</p>
+          </blockquote>
+          <p class="usage">后接名词或动名词，主语多为抽象现象。比 caused by 更强调深层、持续的联系，而非单次因果。</p>
+          <div class="emeta">2026-12-24 · 选自 Aeon《<a href="https://aeon.co/videos/on-an-alligator-sanctuary-two-siblings-feel-the-pangs-of-growing-up" target="_blank" rel="noopener">成长总发生在熟悉的地方</a>》</div>
+        </article>
+        
+
+        <article class="ecard" data-cat="条件与前提" data-search="at a moment when 条件与前提 界定某个事件发生的特定时间窗口与背景条件 在……的时刻。中性书面语，常用于叙述与分析。 the policy was announced at a moment when public trust in the agency was already low. 这项政策公布时，公众对该机构的信任已经很低。">
+          <div class="etop">
+            <span class="phrase">at a moment when</span>
+            <span class="pill">条件与前提</span>
+          </div>
+          <p class="row"><strong>功能：</strong>界定某个事件发生的特定时间窗口与背景条件</p>
+          <p class="row"><strong>含义：</strong>在……的时刻。中性书面语，常用于叙述与分析。</p>
+          <blockquote>
+            <p class="en"><em>The policy was announced at a moment when public trust in the agency was already low.</em></p>
+            <p class="zh">这项政策公布时，公众对该机构的信任已经很低。</p>
+          </blockquote>
+          <p class="usage">后接完整从句，常用来交代背景条件。比 when 更强调时间点的特殊性，暗示该时刻对事件有影响。</p>
+          <div class="emeta">2026-12-24 · 选自 Aeon《<a href="https://aeon.co/videos/on-an-alligator-sanctuary-two-siblings-feel-the-pangs-of-growing-up" target="_blank" rel="noopener">成长总发生在熟悉的地方</a>》</div>
+        </article>
+        
+
+        <article class="ecard" data-cat="因果与推演" data-search="the ways in which 因果与推演 引出某事物发挥作用的具体方式或路径 ……的方式。正式书面语，常见于分析性写作。 the report examines the ways in which short-term incentives distort long-term planning. 报告考察了短期激励扭曲长期规划的具体方式。">
+          <div class="etop">
+            <span class="phrase">the ways in which</span>
+            <span class="pill">因果与推演</span>
+          </div>
+          <p class="row"><strong>功能：</strong>引出某事物发挥作用的具体方式或路径</p>
+          <p class="row"><strong>含义：</strong>……的方式。正式书面语，常见于分析性写作。</p>
+          <blockquote>
+            <p class="en"><em>The report examines the ways in which short-term incentives distort long-term planning.</em></p>
+            <p class="zh">报告考察了短期激励扭曲长期规划的具体方式。</p>
+          </blockquote>
+          <p class="usage">后接完整从句，比 how 更正式，强调多种具体路径。常用于学术或政策分析中引出机制。</p>
+          <div class="emeta">2026-12-24 · 选自 Aeon《<a href="https://aeon.co/videos/on-an-alligator-sanctuary-two-siblings-feel-the-pangs-of-growing-up" target="_blank" rel="noopener">成长总发生在熟悉的地方</a>》</div>
+        </article>
+        
+
+        <article class="ecard" data-cat="因果与推演" data-search="co-vary with 因果与推演 描述两个变量同步变化，不直接断言因果 与……同步变化，随……而共同变动。学术和统计语境常用，语体正式。 in the survey, reported stress levels co-vary with the number of hours employees spend on email after work. 在这项调查中，员工报告的压力水平与下班后处理邮件的小时数同步变化。">
+          <div class="etop">
+            <span class="phrase">co-vary with</span>
+            <span class="pill">因果与推演</span>
+          </div>
+          <p class="row"><strong>功能：</strong>描述两个变量同步变化，不直接断言因果</p>
+          <p class="row"><strong>含义：</strong>与……同步变化，随……而共同变动。学术和统计语境常用，语体正式。</p>
+          <blockquote>
+            <p class="en"><em>In the survey, reported stress levels co-vary with the number of hours employees spend on email after work.</em></p>
+            <p class="zh">在这项调查中，员工报告的压力水平与下班后处理邮件的小时数同步变化。</p>
+          </blockquote>
+          <p class="usage">后面接名词短语。与 correlate with 接近，但 co-vary 更强调两者一起变动，不预设谁引起谁。</p>
+          <div class="emeta">2026-12-24 · 选自 Psyche《<a href="https://psyche.co/ideas/what-does-it-take-to-see-the-world-with-a-skaters-eye" target="_blank" rel="noopener">有些能力为何只能靠身体习得</a>》</div>
+        </article>
+        
+
+        <article class="ecard" data-cat="因果与推演" data-search="build upon 因果与推演 说明一个机制或能力建立在更基础的条件之上 建立在……之上，以……为基础发展。语体中性，学术写作常见。 the new compliance system builds upon the existing audit trail rather than replacing it. 新的合规系统建立在现有审计轨迹之上，而不是取代它。">
+          <div class="etop">
+            <span class="phrase">build upon</span>
+            <span class="pill">因果与推演</span>
+          </div>
+          <p class="row"><strong>功能：</strong>说明一个机制或能力建立在更基础的条件之上</p>
+          <p class="row"><strong>含义：</strong>建立在……之上，以……为基础发展。语体中性，学术写作常见。</p>
+          <blockquote>
+            <p class="en"><em>The new compliance system builds upon the existing audit trail rather than replacing it.</em></p>
+            <p class="zh">新的合规系统建立在现有审计轨迹之上，而不是取代它。</p>
+          </blockquote>
+          <p class="usage">后面接名词短语。与 rely on 相比，build upon 强调在前者基础上继续发展，而非单纯依赖。</p>
+          <div class="emeta">2026-12-24 · 选自 Psyche《<a href="https://psyche.co/ideas/what-does-it-take-to-see-the-world-with-a-skaters-eye" target="_blank" rel="noopener">有些能力为何只能靠身体习得</a>》</div>
+        </article>
+        
+
+        <article class="ecard" data-cat="表象与实质" data-search="be modelled as 表象与实质 把复杂现象归入一个理论模型来理解 被建模为，被当作某种模型来处理。学术语境常用，语体正式。 the team’s decision process can be modelled as a series of filters rather than a single choice. 团队的决策过程可以被建模为一系列筛选，而不是一次选择。">
+          <div class="etop">
+            <span class="phrase">be modelled as</span>
+            <span class="pill">表象与实质</span>
+          </div>
+          <p class="row"><strong>功能：</strong>把复杂现象归入一个理论模型来理解</p>
+          <p class="row"><strong>含义：</strong>被建模为，被当作某种模型来处理。学术语境常用，语体正式。</p>
+          <blockquote>
+            <p class="en"><em>The team’s decision process can be modelled as a series of filters rather than a single choice.</em></p>
+            <p class="zh">团队的决策过程可以被建模为一系列筛选，而不是一次选择。</p>
+          </blockquote>
+          <p class="usage">后面接名词短语。与 be seen as 相比，be modelled as 更强调用理论框架来简化和分析，不涉及真假判断。</p>
+          <div class="emeta">2026-12-24 · 选自 Psyche《<a href="https://psyche.co/ideas/what-does-it-take-to-see-the-world-with-a-skaters-eye" target="_blank" rel="noopener">有些能力为何只能靠身体习得</a>》</div>
+        </article>
+        
+
+        <article class="ecard" data-cat="条件与前提" data-search="in a transactional paradigm 条件与前提 指出某种行为发生在交换逻辑之下，从而解释为何结果会变质。 处在一种交易范式之中，即付出是为了换回回报。分析性书面语，常用于批评工具化关系。 when mentoring is framed in a transactional paradigm, junior staff learn to perform gratitude rather than seek genuine feedback. 当导师制被框定在交易范式里，年轻员工学会的是表演感激，而非寻求真实反馈。">
+          <div class="etop">
+            <span class="phrase">in a transactional paradigm</span>
+            <span class="pill">条件与前提</span>
+          </div>
+          <p class="row"><strong>功能：</strong>指出某种行为发生在交换逻辑之下，从而解释为何结果会变质。</p>
+          <p class="row"><strong>含义：</strong>处在一种交易范式之中，即付出是为了换回回报。分析性书面语，常用于批评工具化关系。</p>
+          <blockquote>
+            <p class="en"><em>When mentoring is framed in a transactional paradigm, junior staff learn to perform gratitude rather than seek genuine feedback.</em></p>
+            <p class="zh">当导师制被框定在交易范式里，年轻员工学会的是表演感激，而非寻求真实反馈。</p>
+          </blockquote>
+          <p class="usage">常作状语或介词宾语，搭配 operate in、frame sth in。与“market logic”相比，它更强调一对一交换的心理预设。</p>
+          <div class="emeta">2026-12-24 · 选自 The Marginalian《<a href="https://www.themarginalian.org/2026/12/23/love-enchantment/" target="_blank" rel="noopener">真正的着迷为何无法被制造</a>》</div>
+        </article>
+        
+
+        <article class="ecard" data-cat="阻力与应对" data-search="unbiddable 阻力与应对 描述某事物拒绝服从指令，说明管理或命令为何失效。 不服从的、难以驾驭的。书面语，略带文学色彩，常用于描述情感、自然或灵感。 public attention is unbiddable; campaigns can invite it but rarely dictate where it settles. 公众注意力是不服从的，宣传活动可以邀请它，却很少能决定它落在哪里。">
+          <div class="etop">
+            <span class="phrase">unbiddable</span>
+            <span class="pill">阻力与应对</span>
+          </div>
+          <p class="row"><strong>功能：</strong>描述某事物拒绝服从指令，说明管理或命令为何失效。</p>
+          <p class="row"><strong>含义：</strong>不服从的、难以驾驭的。书面语，略带文学色彩，常用于描述情感、自然或灵感。</p>
+          <blockquote>
+            <p class="en"><em>Public attention is unbiddable; campaigns can invite it but rarely dictate where it settles.</em></p>
+            <p class="zh">公众注意力是不服从的，宣传活动可以邀请它，却很少能决定它落在哪里。</p>
+          </blockquote>
+          <p class="usage">多作表语或定语，修饰抽象名词。与“uncontrollable”相比，它更强调拒绝被命令，而非单纯无法控制。</p>
+          <div class="emeta">2026-12-24 · 选自 The Marginalian《<a href="https://www.themarginalian.org/2026/12/23/love-enchantment/" target="_blank" rel="noopener">真正的着迷为何无法被制造</a>》</div>
+        </article>
+        
+
+        <article class="ecard" data-cat="代价与比例" data-search="exceeds it 代价与比例 说明某种体验或效果超出起点，形成程度上的跃升。 超出它，比它更多。中性书面语，常用于描述愉悦、影响或收益超出初始预期。 the value of a good apprenticeship starts with skill transfer but exceeds it, shaping judgment and professional identity. 一段好的学徒经历始于技能传递，却超出技能本身，塑造判断力与职业身份。">
+          <div class="etop">
+            <span class="phrase">exceeds it</span>
+            <span class="pill">代价与比例</span>
+          </div>
+          <p class="row"><strong>功能：</strong>说明某种体验或效果超出起点，形成程度上的跃升。</p>
+          <p class="row"><strong>含义：</strong>超出它，比它更多。中性书面语，常用于描述愉悦、影响或收益超出初始预期。</p>
+          <blockquote>
+            <p class="en"><em>The value of a good apprenticeship starts with skill transfer but exceeds it, shaping judgment and professional identity.</em></p>
+            <p class="zh">一段好的学徒经历始于技能传递，却超出技能本身，塑造判断力与职业身份。</p>
+          </blockquote>
+          <p class="usage">常以 A starts with B but exceeds it 的结构出现。与“surpass”相比，它更强调从某个起点自然溢出，而非竞争性超越。</p>
+          <div class="emeta">2026-12-24 · 选自 The Marginalian《<a href="https://www.themarginalian.org/2026/12/23/love-enchantment/" target="_blank" rel="noopener">真正的着迷为何无法被制造</a>》</div>
+        </article>
+        
+
+        <article class="ecard" data-cat="因果与推演" data-search="go hand in hand with 因果与推演 指出两件事往往同时发生或彼此配套，用于把一项做法与另一项结果关联起来。 与某事密切相关、通常同时出现。中性偏正式，常见于分析性文章。 higher productivity in the service sector tends to go hand in hand with greater demand for retraining among older workers. 服务业生产率的提高，往往伴随着年长员工再培训需求的上升。">
+          <div class="etop">
+            <span class="phrase">go hand in hand with</span>
+            <span class="pill">因果与推演</span>
+          </div>
+          <p class="row"><strong>功能：</strong>指出两件事往往同时发生或彼此配套，用于把一项做法与另一项结果关联起来。</p>
+          <p class="row"><strong>含义：</strong>与某事密切相关、通常同时出现。中性偏正式，常见于分析性文章。</p>
+          <blockquote>
+            <p class="en"><em>Higher productivity in the service sector tends to go hand in hand with greater demand for retraining among older workers.</em></p>
+            <p class="zh">服务业生产率的提高，往往伴随着年长员工再培训需求的上升。</p>
+          </blockquote>
+          <p class="usage">常接名词或动名词，主语多为两个抽象事物。与 correlate with 相比，它更强调配套与并行关系，不强调统计相关。</p>
+          <div class="emeta">2026-12-23 · 选自 Greater Good Magazine《<a href="https://greatergood.berkeley.edu/article/item/can_you_get_happier_and_more_resilient_in_one_month" target="_blank" rel="noopener">一个月的小练习能改变什么？</a>》</div>
+        </article>
+        
+    </section>
+
+    <h2 class="sec-title" id="practices">把表达放回论证里 · 近期微论证段落库</h2>
+    <section>
+      
+        <article class="pcard">
+          <div class="emeta">2026-12-26 · 跨刊主线综述 · <a href="https://thomas002fu-gif.github.io/ai-capy-digest/#item-a84cdd8d18b85871" target="_blank" rel="noopener">当外部工具接管动作，控制权留在谁手里</a></div>
+          <blockquote>
+            <p class="en">The promise of AI tutoring <strong>hinges on</strong> whether students keep using it after the novelty fades. Early evidence suggests that gains <strong>to varying degrees</strong> reflect prior study habits rather than the tool itself. Building independent judgement is <strong>much easier said than done</strong>, especially for learners whose schedules leave little room for reflection. Still, the claim that tools strengthen understanding will be <strong>put to the test</strong> only when independent assessments track what students can do without assistance. Until then, the sense of progress remains <strong>on loan</strong>.</p>
+            <p class="zh">AI辅导的承诺取决于学生在新鲜感消退后是否继续使用。早期证据表明，收益程度不一地反映了原有学习习惯，而非工具本身。建立独立判断说起来容易做起来难，尤其对日程紧张、缺少反思空间的学习者而言。不过，工具能否增强理解这一主张，只有在独立评估追踪学生脱离辅助后的表现时才会受到检验。在此之前，进步感仍是借来的。</p>
+          </blockquote>
+          <p class="usage">首句用“hinges on”设定关键条件，第二句用“to varying degrees”限定证据的异质性，第三句用“much easier said than done”引入执行阻力，第四句用“put to the test”把主张推向检验，末句用“on loan”回收控制权归属的主题。</p>
+        </article>
+        
+
+        <article class="pcard">
+          <div class="emeta">2026-12-26 · Brainz Magazine · <a href="https://www.brainzmagazine.com/post/control-you-rent-isn-t-control-you-own-and-what-happens-when-the-weight-loss-jab-stops" target="_blank" rel="noopener">靠外力租来的控制权能维持多久？</a></div>
+          <blockquote>
+            <p class="en">When a company rolls out a new productivity tool, the initial gains are often <strong>on loan</strong>: usage spikes while the novelty lasts, then <strong>drifts back towards</strong> the old baseline once the launch team moves on. Managers who treat the tool as the whole strategy miss the point. The real work is to <strong>quieten down</strong> the habits that made the old workflow feel necessary, and to replace the <strong>all-or-nothing</strong> push for a perfect rollout with small, practised routines that survive after the attention fades.</p>
+            <p class="zh">当一家公司推出新的生产力工具时，初期收益往往是借来的：新鲜感还在时使用率飙升，等推广团队一撤，就逐渐回落到旧基线。把工具当作全部策略的管理者没有抓住要点。真正的工作是让那些使旧流程显得必要的习惯安静下来，并用小而可练习的日常 routines 取代对完美上线的全有或全无式冲刺，这样在注意力消退后仍能维持。</p>
+          </blockquote>
+          <p class="usage">on loan 先把初期收益定性为暂时借用，drifts back towards 用数据描述其回落的机制，quieten down 指出需要处理的深层习惯，all-or-nothing 则点出推行方式上的极端倾向，四个表达依次完成定性、描述、归因和纠偏。</p>
+        </article>
+        
+
+        <article class="pcard">
+          <div class="emeta">2026-12-24 · Aeon · <a href="https://aeon.co/videos/on-an-alligator-sanctuary-two-siblings-feel-the-pangs-of-growing-up" target="_blank" rel="noopener">成长总发生在熟悉的地方</a></div>
+          <blockquote>
+            <p class="en">The debate over four-day workweeks is <strong>much the same as</strong> earlier arguments about remote work: both hinge on whether managers trust output over presence. Resistance is <strong>rooted in</strong> a fear of losing informal oversight, not in productivity data. The pilot results arrived <strong>at a moment when</strong> many firms were already experimenting with flexible schedules. What matters now is <strong>the ways in which</strong> companies measure performance, because that determines whether the model survives beyond the trial period.</p>
+            <p class="zh">关于四天工作制的争论与早先关于远程工作的争论大致相同：两者都取决于管理者是否信任产出而非在场。抵制根植于对失去非正式监督的担忧，而非生产率数据。试点结果公布时，许多公司已经在尝试灵活排班。现在重要的是公司衡量绩效的方式，因为这决定了该模式能否在试点期之后存活。</p>
+          </blockquote>
+          <p class="usage">much the same as 先把新争论与旧争论并置，指出核心机制一致；rooted in 把抵制的原因从表面数据拉回深层恐惧；at a moment when 交代试点结果出现的背景条件；the ways in which 最后把焦点落到决定成败的具体路径上。</p>
+        </article>
+        
+
+        <article class="pcard">
+          <div class="emeta">2026-12-24 · Psyche · <a href="https://psyche.co/ideas/what-does-it-take-to-see-the-world-with-a-skaters-eye" target="_blank" rel="noopener">有些能力为何只能靠身体习得</a></div>
+          <blockquote>
+            <p class="en">Whether a company’s internal training programme produces durable judgment <strong>hinges on</strong> whether employees practise on real cases with feedback. In the pilot, the quality of decisions <strong>co-varies with</strong> the number of live simulations each participant completes. The programme <strong>builds upon</strong> existing mentoring routines rather than replacing them. For evaluation, the outcome can <strong>be modelled as</strong> a set of observable choices rather than a single test score.</p>
+            <p class="zh">公司内部培训能否产生持久的判断力，取决于员工是否在有反馈的真实案例上练习。在试点中，决策质量与每位参与者完成的实战模拟次数同步变化。该项目建立在现有导师制之上，而不是取代它。评估时，结果可以被建模为一组可观察的选择，而不是一次考试分数。</p>
+          </blockquote>
+          <p class="usage">hinges on 先点出培训效果的关键条件，co-varies with 用同步变化描述练习量与判断力的关系，builds upon 说明新项目与旧制度的基础关系，be modelled as 则把评估对象从分数转为可观察的选择。四个表达依次完成条件、关联、基础和界定四步。</p>
+        </article>
+        
+
+        <article class="pcard">
+          <div class="emeta">2026-12-24 · The Marginalian · <a href="https://www.themarginalian.org/2026/12/23/love-enchantment/" target="_blank" rel="noopener">真正的着迷为何无法被制造</a></div>
+          <blockquote>
+            <p class="en">Many firms treat employee engagement as a program to be rolled out, yet genuine commitment is something that <strong>happens to you</strong> only when people feel seen rather than processed. When recognition is designed <strong>in a transactional paradigm</strong>, staff quickly learn to trade performance for praise, and the result is compliance rather than loyalty. Attention, like trust, is <strong>unbiddable</strong>; a survey can invite it but cannot command it. The payoff of a well-run team therefore starts with retention but <strong>exceeds it</strong>, shaping how people judge risk and speak up.</p>
+            <p class="zh">许多公司把员工投入度当作一个可以推行的项目，但真正的投入只有在人们感到被看见而非被处理时，才会发生在你身上。当认可被设计在交易范式里，员工很快学会用绩效换取表扬，结果得到的是服从而非忠诚。注意力与信任一样是不服从的，问卷可以邀请它，却无法命令它。因此，一个运转良好的团队的回报始于留任，却超出留任本身，它塑造人们如何判断风险、如何开口说话。</p>
+          </blockquote>
+          <p class="usage">第一句用 happens to you 把投入度从可推行项目重新界定为被动遭遇，第二句用 in a transactional paradigm 指出交易逻辑如何让认可变质，第三句用 unbiddable 说明注意力与信任拒绝被命令，第四句用 exceeds it 把回报从留任扩展到判断力与发言意愿。</p>
+        </article>
+        
+
+        <article class="pcard">
+          <div class="emeta">2026-12-23 · Greater Good Magazine · <a href="https://greatergood.berkeley.edu/article/item/can_you_get_happier_and_more_resilient_in_one_month" target="_blank" rel="noopener">一个月的小练习能改变什么？</a></div>
+          <blockquote>
+            <p class="en">Many firms now offer four-day weeks, and employee surveys suggest that shorter schedules <strong>go hand in hand with</strong> lower reported burnout. Yet the arrangement is <strong>much easier said than done</strong> in teams whose output is measured by visible hours. Managers who trial the policy <strong>to varying degrees</strong> report that coordination costs rise before they fall. Whether the model deserves wider adoption will be <strong>put to the test</strong> once the novelty fades and quarterly targets return.</p>
+            <p class="zh">许多公司现在提供四天工作制，员工调查显示，更短的工时与更低的倦怠自评往往同时出现。但在以可见工时衡量产出的团队里，这种安排说起来容易做起来难。试行该政策的管理者以不同程度报告，协调成本会先升后降。一旦新鲜感消退、季度目标回归，这一模式是否值得推广将接受检验。</p>
+          </blockquote>
+          <p class="usage">go hand in hand with 先把工时缩短与倦怠下降关联起来，建立初步论据；much easier said than done 随即指出执行阻力，避免把关联当成结论；to varying degrees 说明不同团队的结果并不整齐；put to the test 最后把判断交给新鲜感消退后的现实条件。</p>
+        </article>
+        
+    </section>
+  </div>
+  <script>
+    let currentCat = 'all';
+    function filterCat(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilter();
+    }
+    function applyFilter() {
+      const q = (document.getElementById('q').value || '').trim().toLowerCase();
+      document.querySelectorAll('.ecard').forEach(card => {
+        const matchCat = currentCat === 'all' || card.dataset.cat === currentCat;
+        const matchQ = !q || (card.dataset.search || '').includes(q);
+        card.style.display = (matchCat && matchQ) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
