@@ -1,20 +1,20 @@
 {
   "provider": "gemini",
   "models_chain": [
+    "gemini-2.5-pro",
+    "gemini-pro-latest",
     "gemini-3.8-flash",
-    "gemini-3.7-flash",
-    "gemini-3.6-flash",
-    "gemini-3.5-flash"
+    "gemini-3.7-flash"
   ],
-  "candidates_found": 11,
-  "attempted": 10,
-  "newly_accepted": 1,
-  "total_in_feed": 9,
+  "candidates_found": 13,
+  "attempted": 6,
+  "newly_accepted": 0,
+  "total_in_feed": 0,
   "error_samples": [
-    "[gemini-3.8-flash] HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-    "[gemini-3.8-flash] HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-    "[gemini-3.7-flash] HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-    "[gemini-3.7-flash] HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-    "[gemini-3.6-flash] HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+    "[gemini-2.5-pro] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the",
+    "[gemini-pro-latest] HTTP 429 (try 1): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+    "[gemini-3.8-flash] HTTP 429 (try 1): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+    "[gemini-3.7-flash] HTTP 429 (try 1): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+    "[gemini-2.5-pro] HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the"
   ]
 }
