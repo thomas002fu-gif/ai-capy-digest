@@ -63,11 +63,15 @@ def scrub_secrets(msg: str) -> str:
 def _score_gemini_model(model_id: str) -> tuple[int, int, float]:
     """
     为中文写作与翻译语感排序：
-    正式稳定版优先 -> Pro (文笔最好) -> 标准 Flash (速度快语感好) -> Flash-Lite (仅作最后兜底，防止干巴直译)。
+    剔除已退役的 1.5 / 2.5 旧模型；优先探测 3.x 标准 Flash / 3.x Pro -> 3.x Flash-Lite -> 2.0-flash。
     """
     m = model_id.lower()
     ver_match = re.search(r"gemini-(\d+(?:\.\d+)?)", m)
-    ver = float(ver_match.group(1)) if ver_match else 1.0
+    ver = float(ver_match.group(1)) if ver_match else 0.0
+
+    # 2.5 系列已于 2026-12 退役，1.5 更早退役，排到末尾避免浪费探针名额
+    if ver in (1.0, 1.5, 2.5):
+        return (-1, 0, ver)
 
     stability = 2
     if "exp" in m:
@@ -75,14 +79,16 @@ def _score_gemini_model(model_id: str) -> tuple[int, int, float]:
     elif "preview" in m:
         stability = 1
 
-    if "pro" in m and "vision" not in m:
+    if "pro" in m and ver >= 3.0:
         tier = 4
-    elif "flash" in m and "lite" not in m and "8b" not in m:
+    elif "flash" in m and "lite" not in m and "8b" not in m and ver >= 3.0:
+        tier = 4
+    elif "flash" in m and ver >= 3.0:
         tier = 3
     elif "flash" in m:
-        tier = 1
+        tier = 2
     else:
-        tier = 0
+        tier = 1
 
     return (stability, tier, ver)
 
@@ -128,10 +134,10 @@ def discover_gemini_models(api_key: str, preferred: str = "") -> list[str]:
             if c not in chain:
                 chain.append(c)
         if chain:
-            print(f"[INFO] 动态发现候选 Gemini 模型 (前8个): {chain[:8]}")
+            print(f"[INFO] 动态发现候选 Gemini 模型 (前12个): {chain[:12]}")
             verified: list[str] = []
             probe_errors: list[str] = []
-            for cand in chain[:8]:
+            for cand in chain[:12]:
                 try:
                     t0 = time.time()
                     pr = requests.post(
@@ -147,7 +153,7 @@ def discover_gemini_models(api_key: str, preferred: str = "") -> list[str]:
                     if pr.status_code == 200:
                         print(f"  [PROBE OK] {cand} ({dt:.1f}s)")
                         verified.append(cand)
-                        if len(verified) >= 2:
+                        if len(verified) >= 3:
                             break
                     else:
                         msg = scrub_secrets(f"{cand} -> HTTP {pr.status_code}: {pr.text[:140]}")
@@ -158,14 +164,9 @@ def discover_gemini_models(api_key: str, preferred: str = "") -> list[str]:
                     print(f"  [PROBE SKIP] {msg}")
                     probe_errors.append(msg)
             if verified:
-                non_lites = [c for c in chain if c not in verified and "lite" not in c.lower()]
-                lites = [c for c in chain if c not in verified and "lite" in c.lower()]
-                top_chain = (verified + non_lites)[:3]
-                if lites:
-                    top_chain.append(lites[0])
-                return top_chain
+                return verified[:4]
             print(f"[WARN] 所有探针均未通过: {probe_errors}")
-            return chain[:4]
+            return fallback_defaults
     except Exception as exc:
         print(f"[WARN] 动态发现 Gemini 模型异常: {scrub_secrets(str(exc))}")
 
