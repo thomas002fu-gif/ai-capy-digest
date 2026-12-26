@@ -1,9 +1,25 @@
 {
   "version": "v7-lean-deidentified",
-  "schedule": "every_2_days_0700_BJT",
-  "min_score_to_publish": 8.2,
-  "max_new_articles_per_run": 3,
-  "total_in_feed": 10,
-  "total_expressions_in_vault": 36,
+  "provider": "deepseek",
+  "primary_model": "deepseek-chat",
+  "models_used": [
+    "deepseek-chat"
+  ],
+  "curated_foreign_found": 0,
+  "curated_skipped_restricted": [
+    {
+      "issue_tag": "VOL72",
+      "origin_pub": "APA",
+      "url": "https://www.apa.org/research-practice/conduct-research/self-efficacy-human-agency",
+      "reason": "antibot_challenge (HTTP 200)"
+    }
+  ],
+  "candidates_found": 4,
+  "attempted": 4,
+  "newly_accepted": 2,
+  "synthesis_created": false,
+  "total_in_feed": 12,
+  "total_expressions_in_vault": 44,
+  "readme_synced": true,
   "error_samples": []
 }

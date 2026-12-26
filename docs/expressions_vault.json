@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "ai-capy-language-roundup",
-  "updatedAt": "2026-12-26T02:15:18Z",
-  "totalExpressions": 36,
-  "totalPractices": 9,
+  "updatedAt": "2026-12-26T02:16:29Z",
+  "totalExpressions": 44,
+  "totalPractices": 11,
   "categories": [
     {
       "name": "条件与前提",
@@ -200,6 +200,62 @@
       "ts": 1798078278.0
     },
     {
+      "phrase": "reflexive judgment",
+      "func_category": "表象与实质",
+      "function": "指出来不及思考就做出的判断，用于把表面反应与真实理由分开。",
+      "meaning": "反射性判断，指未经审慎思考、近乎自动触发的评价。语体中性偏正式，常用于心理学与评论写作。",
+      "example_en": "Her reflexive judgment about the candidate's accent nearly cost the team its best engineer.",
+      "example_zh": "她对候选人口音的反射性判断，差点让团队错失最好的工程师。",
+      "usage_note": "常与 make、trigger、overcome 搭配，后接 about 或 that 从句。与 snap judgment 近义，但 reflexive 更强调条件反射式的自动性，而非单纯的速度快。",
+      "source": "Psyche",
+      "article_title": "不喜欢狗的人值得托付吗",
+      "article_link": "https://psyche.co/turning-points/my-fiance-doesnt-like-dogs-the-red-flag-was-my-reaction",
+      "date": "2026-12-23",
+      "ts": 1798023600.0
+    },
+    {
+      "phrase": "meet the threshold for",
+      "func_category": "条件与前提",
+      "function": "用于划定某现象是否达到某一标准，把模糊感受转为可讨论的门槛问题。",
+      "meaning": "达到……的门槛或标准。语体正式，常见于临床、政策与评估语境。",
+      "example_en": "The proposal does not meet the threshold for emergency funding, so it will go through the regular review cycle.",
+      "example_zh": "该提案未达到紧急拨款的门槛，因此将走常规审批流程。",
+      "usage_note": "后接名词或动名词，常与 not、barely、clearly 连用。与 qualify for 相比，meet the threshold for 更强调量化或分级标准，而非资格认定。",
+      "source": "Psyche",
+      "article_title": "不喜欢狗的人值得托付吗",
+      "article_link": "https://psyche.co/turning-points/my-fiance-doesnt-like-dogs-the-red-flag-was-my-reaction",
+      "date": "2026-12-23",
+      "ts": 1798023600.0
+    },
+    {
+      "phrase": "a lapse in character",
+      "func_category": "立场与分寸",
+      "function": "把某种行为定性为人格缺陷，用于揭示评价者是否过度上纲上线。",
+      "meaning": "人格上的失格或品性上的疏失。语体偏正式，带道德评判色彩，常用于反讽或自我反省。",
+      "example_en": "Missing one deadline is a scheduling failure, not a lapse in character.",
+      "example_zh": "错过一次截止日期是排期失误，不是人格失格。",
+      "usage_note": "常与 not、hardly 连用构成否定判断，后接 in 引出被质疑的品质。与 character flaw 相比，lapse 暗示一次性、情境性的失误，而非稳定特质。",
+      "source": "Psyche",
+      "article_title": "不喜欢狗的人值得托付吗",
+      "article_link": "https://psyche.co/turning-points/my-fiance-doesnt-like-dogs-the-red-flag-was-my-reaction",
+      "date": "2026-12-23",
+      "ts": 1798023600.0
+    },
+    {
+      "phrase": "performance of delight",
+      "func_category": "表象与实质",
+      "function": "指为符合社会期待而做出的情绪表演，用于区分真实感受与脚本化反应。",
+      "meaning": "表演出来的欣喜，指并非发自内心、而是按社交脚本呈现的愉悦。语体偏文学评论与社科写作。",
+      "example_en": "The team's performance of delight at the quarterly meeting fooled no one who had read the sales figures.",
+      "example_zh": "团队在季度会上表演出的欣喜，骗不过任何看过销售数据的人。",
+      "usage_note": "常与 a、the 连用，后接 at、over 或 around 引出场景。与 fake enthusiasm 相比，performance of delight 更强调社会脚本与角色期待，而非单纯的虚假。",
+      "source": "Psyche",
+      "article_title": "不喜欢狗的人值得托付吗",
+      "article_link": "https://psyche.co/turning-points/my-fiance-doesnt-like-dogs-the-red-flag-was-my-reaction",
+      "date": "2026-12-23",
+      "ts": 1798023600.0
+    },
+    {
       "phrase": "let go of yourself",
       "func_category": "阻力与应对",
       "function": "指出达成目标前必须先解除的自我阻碍。",
@@ -254,6 +310,62 @@
       "article_link": "https://www.themarginalian.org/2026/12/22/zen-archery/",
       "date": "2026-12-22",
       "ts": 1797964160.0
+    },
+    {
+      "phrase": "once ... are met",
+      "func_category": "条件与前提",
+      "function": "设定讨论成立的前提条件，把论点限定在基础需求满足之后。",
+      "meaning": "一旦……得到满足；正式度中等，常用于分析性写作。",
+      "example_en": "Once the basic safety checks are met, the team can shift its attention from compliance to creative problem-solving.",
+      "example_zh": "一旦基本安全检查得到满足，团队就可以把注意力从合规转向创造性解决问题。",
+      "usage_note": "后接名词或名词短语，常与主句用逗号隔开。与“after”相比，它更强调条件门槛而非单纯时间先后。",
+      "source": "The Marginalian",
+      "article_title": "绝望是否只是视野收窄的结果",
+      "article_link": "https://www.themarginalian.org/2026/12/22/astronaut-aurora-despair/",
+      "date": "2026-12-22",
+      "ts": 1797957823.0
+    },
+    {
+      "phrase": "nothing is ever as good or as bad as it first seems",
+      "func_category": "表象与实质",
+      "function": "提醒读者区分第一印象与后续事实，为冷静评估留出空间。",
+      "meaning": "事情从来不会像最初看起来那么好或那么坏；口语化但可用于正式论述。",
+      "example_en": "In a crisis, nothing is ever as good or as bad as it first seems, so leaders should wait for verified data before acting.",
+      "example_zh": "危机中，事情从来不会像最初看起来那么好或那么坏，因此领导者应在行动前等待核实过的数据。",
+      "usage_note": "常作独立句或宾语从句，用于缓和极端判断。与“things are not always what they seem”相比，它更强调好与坏两个方向的校准。",
+      "source": "The Marginalian",
+      "article_title": "绝望是否只是视野收窄的结果",
+      "article_link": "https://www.themarginalian.org/2026/12/22/astronaut-aurora-despair/",
+      "date": "2026-12-22",
+      "ts": 1797957823.0
+    },
+    {
+      "phrase": "keep at it",
+      "func_category": "阻力与应对",
+      "function": "在承认困难后给出持续行动的建议，语气务实而非励志。",
+      "meaning": "坚持下去，继续做下去；口语化，适合建议或鼓励语境。",
+      "example_en": "The first drafts will be rough, but keep at it and the argument will gradually take shape.",
+      "example_zh": "初稿会很粗糙，但坚持下去，论证会逐渐成形。",
+      "usage_note": "后常接“with optimism”或“until”从句。与“persevere”相比，它更口语、更轻，不强调英雄式忍耐。",
+      "source": "The Marginalian",
+      "article_title": "绝望是否只是视野收窄的结果",
+      "article_link": "https://www.themarginalian.org/2026/12/22/astronaut-aurora-despair/",
+      "date": "2026-12-22",
+      "ts": 1797957823.0
+    },
+    {
+      "phrase": "to such an extent that",
+      "func_category": "因果与推演",
+      "function": "引出程度结果，说明前项强烈到足以导致后项。",
+      "meaning": "到了……的程度，以至于；正式度中等偏高。",
+      "example_en": "The workload increased to such an extent that even experienced staff began to miss deadlines.",
+      "example_zh": "工作量增加到如此程度，以至于连经验丰富的员工也开始错过截止日期。",
+      "usage_note": "后接完整从句，常与“so ... that”互换，但更强调程度累积。与“so that”不同，它不表目的。",
+      "source": "The Marginalian",
+      "article_title": "绝望是否只是视野收窄的结果",
+      "article_link": "https://www.themarginalian.org/2026/12/22/astronaut-aurora-despair/",
+      "date": "2026-12-22",
+      "ts": 1797957823.0
     },
     {
       "phrase": "contribute to",
@@ -574,6 +686,18 @@
       "logic_note": "第一句用 happens to you 把投入度从可推行项目重新界定为被动遭遇，第二句用 in a transactional paradigm 指出交易逻辑如何让认可变质，第三句用 unbiddable 说明注意力与信任拒绝被命令，第四句用 exceeds it 把回报从留任扩展到判断力与发言意愿。"
     },
     {
+      "item_id": "07df8c064a130b12",
+      "item_type": "close_reading",
+      "source": "Psyche",
+      "article_title": "不喜欢狗的人值得托付吗",
+      "article_link": "https://psyche.co/turning-points/my-fiance-doesnt-like-dogs-the-red-flag-was-my-reaction",
+      "date": "2026-12-23",
+      "ts": 1798023600.0,
+      "paragraph_en": "When a colleague declines to join the after-work drinking ritual, managers often treat it as **a lapse in character** rather than a simple preference. That **reflexive judgment** reveals more about the team's unwritten rules than about the colleague. A healthy workplace should ask whether the behavior **meets the threshold for** a performance problem, not whether it feels off. What the colleague is refusing is often **the performance of delight** around a ritual they never chose.",
+      "paragraph_zh": "当同事拒绝参加下班后的饮酒惯例，管理者常把它当成人格失格，而非简单的偏好。这种反射性判断暴露的更多是团队的不成文规则，而非同事本人。健康的工作场所应当追问该行为是否达到绩效问题的门槛，而非它是否让人感觉不对劲。同事拒绝的，往往是对一个自己从未选择的惯例表演欣喜。",
+      "logic_note": "第一句用 a lapse in character 把常见误判摆上台面；第二句用 reflexive judgment 点明误判的来源；第三句用 meet the threshold for 把讨论拉回可检验的标准；第四句用 performance of delight 收束，指出被拒绝的其实是脚本而非人。"
+    },
+    {
       "item_id": "ae97fa5c84021a72",
       "item_type": "close_reading",
       "source": "The Marginalian",
@@ -584,6 +708,18 @@
       "paragraph_en": "When a product team adopts a new review process, leaders often **brace themselves for failure** at every milestone, treating each meeting as a test to survive. **At bottom**, this posture reflects a willful need to control outcomes rather than a genuine learning routine. Managers who **let go of yourself** as the sole source of judgment tend to invite earlier bad news and faster correction. By the same logic, the harder the team pushes for a flawless launch, **the further the other** goal of durable customer trust **will recede**. The practical constraint is that this openness only works when deadlines and accountability remain clear.",
       "paragraph_zh": "当产品团队采用新的评审流程时，领导者往往在每个节点都绷紧神经防备失败，把每次会议当成一场必须熬过的考试。从根本上说，这种姿态反映的是控制结果的任性需求，而非真正的学习习惯。那些放下“判断只能来自自己”这一执念的管理者，往往能更早听到坏消息，也更快修正。按同样逻辑，团队越用力追求完美发布，客户长期信任这个目标就退得越远。现实约束在于，这种开放只有在截止期限和责任归属依然清晰时才有效。",
       "logic_note": "brace themselves for failure 先点出表面谨慎背后的防御性紧张；at bottom 把讨论拉回控制欲这一根本原因；let go of yourself 给出解除阻碍的应对方向；the further the other will recede 则把反向因果推到团队目标上，最后用约束条件收住。"
+    },
+    {
+      "item_id": "98b1e238422542d7",
+      "item_type": "close_reading",
+      "source": "The Marginalian",
+      "article_title": "绝望是否只是视野收窄的结果",
+      "article_link": "https://www.themarginalian.org/2026/12/22/astronaut-aurora-despair/",
+      "date": "2026-12-22",
+      "ts": 1797957823.0,
+      "paragraph_en": "**Once** the team's basic staffing needs **are met**, managers often assume that motivation will follow automatically. In practice, **nothing is ever as good or as bad as it first seems** after a major project launch, so early impressions should be treated as provisional. When setbacks accumulate **to such an extent that** deadlines slip, the useful response is not a new slogan but a review of workload and priorities. **Keep at it** with small, verifiable adjustments, and the team can recover without waiting for a dramatic turnaround.",
+      "paragraph_zh": "一旦团队的基本人员需求得到满足，管理者常以为动力会自动跟上。实际上，重大项目启动后，事情从来不会像最初看起来那么好或那么坏，因此早期印象应被视为暂时的。当挫折累积到截止日期滑落的程度，有用的回应不是新口号，而是重新审视工作量与优先级。坚持做小而可验证的调整，团队就能恢复，而不必等待戏剧性的转机。",
+      "logic_note": "“once ... are met”先设定讨论前提；“nothing is ever as good or as bad as it first seems”校准对早期表象的判断；“to such an extent that”把挫折累积与后果连接起来；“keep at it”在承认阻力后给出持续行动的落点。"
     },
     {
       "item_id": "6b46aeff21b770c1",

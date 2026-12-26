@@ -18,7 +18,7 @@
 >
 > AI把解题成本压到极低之后，以“解决难题”为核心的评价体系会先于数学本身失效。真正需要重新设计的，是学术共同体如何识别人才、分配声望，以及普通人如何在工具泛滥时保留独立判断。
 >
-> **直达入口：** [在线精读主页](https://thomas002fu-gif.github.io/ai-capy-digest/) ｜ [可迁移表达功能库（已沉淀 36 条）](https://thomas002fu-gif.github.io/ai-capy-digest/expressions.html) ｜ [Capy Reader RSS](https://thomas002fu-gif.github.io/ai-capy-digest/feed.xml)  
+> **直达入口：** [在线精读主页](https://thomas002fu-gif.github.io/ai-capy-digest/) ｜ [可迁移表达功能库（已沉淀 44 条）](https://thomas002fu-gif.github.io/ai-capy-digest/expressions.html) ｜ [Capy Reader RSS](https://thomas002fu-gif.github.io/ai-capy-digest/feed.xml)  
 > **最近更新：** 2026 年 12 月 26 日
 <!-- END:latest-digest -->
 
@@ -62,7 +62,9 @@
 | 12-24 | Aeon | [冒险的深浅该如何衡量？](https://thomas002fu-gif.github.io/ai-capy-digest/#item-dc6aa8ee48a6df18) · [原文](https://aeon.co/essays/to-flourish-you-need-the-right-theory-of-risk) | 思考 · 8.7 | 4 条 |
 | 12-24 | Psyche | [有些能力为何只能靠身体习得](https://thomas002fu-gif.github.io/ai-capy-digest/#item-76ac2be3803c4a5f) · [原文](https://psyche.co/ideas/what-does-it-take-to-see-the-world-with-a-skaters-eye) | 思考 · 8.7 | 4 条 |
 | 12-24 | The Marginalian | [真正的着迷为何无法被制造](https://thomas002fu-gif.github.io/ai-capy-digest/#item-8da2aff0ef8f2f9c) · [原文](https://www.themarginalian.org/2026/12/23/love-enchantment/) | 心理 · 8.7 | 4 条 |
+| 12-23 | Psyche | [不喜欢狗的人值得托付吗](https://thomas002fu-gif.github.io/ai-capy-digest/#item-07df8c064a130b12) · [原文](https://psyche.co/turning-points/my-fiance-doesnt-like-dogs-the-red-flag-was-my-reaction) | 心理 · 8.4 | 4 条 |
 | 12-22 | The Marginalian | [越用力追求，目标为何越远？](https://thomas002fu-gif.github.io/ai-capy-digest/#item-ae97fa5c84021a72) · [原文](https://www.themarginalian.org/2026/12/22/zen-archery/) | 心理 · 8.7 | 4 条 |
+| 12-22 | The Marginalian | [绝望是否只是视野收窄的结果](https://thomas002fu-gif.github.io/ai-capy-digest/#item-98b1e238422542d7) · [原文](https://www.themarginalian.org/2026/12/22/astronaut-aurora-despair/) | 心理 · 8.3 | 4 条 |
 | 12-20 | 专题外刊 VOL75 · LinkedIn | [学校里的好习惯为何在职场失灵](https://thomas002fu-gif.github.io/ai-capy-digest/#item-6b46aeff21b770c1) · [原文](https://www.linkedin.com/pulse/avoid-student-mindset-workplace-barbara-jiao-6dstc/) | 职场 · 7.4 | 4 条 |
 | 12-20 | 专题外刊 VOL75 · Brainz Magazine | [完美主义如何变成一种生存策略](https://thomas002fu-gif.github.io/ai-capy-digest/#item-99cbb666005e88ac) · [原文](https://www.brainzmagazine.com/post/good-student-syndrome-when-perfection-becomes-a-survival-strategy) | 心理 · 7.6 | 4 条 |
 | 12-20 | 专题外刊 VOL75 · Welcome to the Jungle | [好学生习惯为何在职场失效](https://thomas002fu-gif.github.io/ai-capy-digest/#item-69c9884484e4544a) · [原文](https://www.welcometothejungle.com/en/articles/star-pupil-how-to-stop-acting-like-teacher-s-pet-at-work) | 职场 · 8.3 | 4 条 |

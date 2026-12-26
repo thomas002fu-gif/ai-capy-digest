@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "id": "ai-capy-digest",
-  "updatedAt": "2026-12-26T02:15:18Z",
+  "updatedAt": "2026-12-26T02:16:29Z",
   "siteUrl": "https://thomas002fu-gif.github.io/ai-capy-digest",
   "feedUrl": "https://thomas002fu-gif.github.io/ai-capy-digest/feed.xml",
   "expressionsUrl": "https://thomas002fu-gif.github.io/ai-capy-digest/expressions.html",
-  "totalItems": 10,
-  "totalExpressions": 36,
+  "totalItems": 12,
+  "totalExpressions": 44,
   "items": [
     {
       "id": "a5fb6793d4911168",
@@ -65,6 +65,20 @@
       "expressionCount": 4
     },
     {
+      "id": "07df8c064a130b12",
+      "date": "2026-12-23",
+      "type": "close_reading",
+      "source": "Psyche",
+      "category": "心理",
+      "score": 8.4,
+      "zhTitle": "不喜欢狗的人值得托付吗",
+      "enSubtitle": "The last heresy",
+      "summary": "作者把本对狗的冷淡当成性格缺陷，后来才意识到，真正需要审视的是自己把“爱狗”等同于“善良”的反射性判断。本拒绝的是围绕狗的那套表演脚本，而非狗本身。",
+      "link": "https://psyche.co/turning-points/my-fiance-doesnt-like-dogs-the-red-flag-was-my-reaction",
+      "portalAnchor": "https://thomas002fu-gif.github.io/ai-capy-digest/#item-07df8c064a130b12",
+      "expressionCount": 4
+    },
+    {
       "id": "ae97fa5c84021a72",
       "date": "2026-12-22",
       "type": "close_reading",
@@ -76,6 +90,20 @@
       "summary": "赫里格尔的弓道经历揭示了一个反直觉的机制：创造力、临场感和爱这类目标，无法靠意志直接抓取。过度控制会制造自我干扰，反而把结果推远。",
       "link": "https://www.themarginalian.org/2026/12/22/zen-archery/",
       "portalAnchor": "https://thomas002fu-gif.github.io/ai-capy-digest/#item-ae97fa5c84021a72",
+      "expressionCount": 4
+    },
+    {
+      "id": "98b1e238422542d7",
+      "date": "2026-12-22",
+      "type": "close_reading",
+      "source": "The Marginalian",
+      "category": "心理",
+      "score": 8.3,
+      "zhTitle": "绝望是否只是视野收窄的结果",
+      "enSubtitle": "How to Feel Whole in a Broken World: An Astronaut’s Antidote to Despair",
+      "summary": "文章的核心判断是，多数心理痛苦源于“自我化”把现实收缩到针孔大小，而绝望不过是这种收缩的痛感。通过敬畏感扩大感知孔径，让世界重新进入视野，是缓解绝望的可行路径。",
+      "link": "https://www.themarginalian.org/2026/12/22/astronaut-aurora-despair/",
+      "portalAnchor": "https://thomas002fu-gif.github.io/ai-capy-digest/#item-98b1e238422542d7",
       "expressionCount": 4
     },
     {
