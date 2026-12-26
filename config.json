@@ -1,8 +1,43 @@
 {
   "feed_title": "另辟西径同频 · 外刊深度精读内参",
-  "feed_description": "跨源寻找共同论点，从事件推进到机制与约束，沉淀真正能带走的英文表达。包含跨刊主线综述、单篇深度精读（含重点段落双语与表达微论证实战）及 TE Weekly 原味全文直达。",
+  "feed_description": "自动追踪小宇宙《另辟西径》每期『本期外刊』与 26 个严选信源，跨篇寻找共同论点，从事件推进到机制与约束，沉淀真正能带走的英文表达（同时原味直达 TE Weekly 全文）。",
   "passthrough_sources": [
     "TE Weekly"
+  ],
+  "xiaoyuzhou_podcast_ids": [
+    "674935cfe9dd2ca54c03ac15"
+  ],
+  "seed_xiaoyuzhou_episodes": [
+    {
+      "eid": "6b240315ee39310e2e023251",
+      "note": "VOL75 谈谈学生思维：为什么毕业多年，我们还是一身学生气？",
+      "extra_links": [
+        {
+          "origin_pub": "LinkedIn",
+          "title": "Avoid Student Mindset in the Workplace",
+          "url": "https://www.linkedin.com/pulse/avoid-student-mindset-workplace-barbara-jiao-6dstc/"
+        },
+        {
+          "origin_pub": "Brainz Magazine",
+          "title": "Good Student Syndrome: When Perfection Becomes a Survival Strategy",
+          "url": "https://www.brainzmagazine.com/post/good-student-syndrome-when-perfection-becomes-a-survival-strategy"
+        },
+        {
+          "origin_pub": "Welcome to the Jungle",
+          "title": "Star Pupil: How to Stop Acting Like Teacher’s Pet at Work",
+          "url": "https://www.welcometothejungle.com/en/articles/star-pupil-how-to-stop-acting-like-teacher-s-pet-at-work"
+        },
+        {
+          "origin_pub": "Cecile Hemery's Blog",
+          "title": "Overcoming the Good Student Syndrome at Work",
+          "url": "https://www.walayance.com/post/overcoming-the-good-student-syndrome-at-work"
+        }
+      ]
+    },
+    {
+      "eid": "6afd3eccfe62f8f52c4cfb98",
+      "note": "VOL72 从心想到事成：比显化更重要的是建立自我效能感"
+    }
   ],
   "lookback_hours": 192,
   "max_new_articles_per_run": 8,
@@ -10,6 +45,6 @@
   "min_articles_for_synthesis": 3,
   "min_score_to_publish": 7.2,
   "max_items_in_feed": 60,
-  "request_timeout_sec": 15,
+  "request_timeout_sec": 18,
   "taste_profile": "偏好《另辟西径》播客选文与 TE Weekly 审美：1) 有心理学、神经科学、行为科学、扎实一线职场观察或深度社会文化分析支撑，拒绝空洞鸡汤；2) 聚焦突破好学生综合征(Good Student Syndrome)、提升个人主体性(Agency)、职业路径主动校准、情绪颗粒度、成年人学习、慢生产力与信息过载时代的独立判断力；3) 严厉剔除（一律打5分以下淘汰）：纯党争口水战、纯课程/会员推销软文、会议促销广告、播客无干货预告、娱乐八卦与浅薄水文。"
 }

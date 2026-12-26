@@ -18,7 +18,7 @@ from bs4 import BeautifulSoup, Comment
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
 
 ALLOWED_TAGS = {
@@ -26,14 +26,43 @@ ALLOWED_TAGS = {
     "blockquote", "pre", "code", "em", "strong", "b", "i", "a", "img", "br", "hr",
 }
 
-NOISE_SELECTORS = [
-    "script", "style", "noscript", "iframe", "svg", "form", "button",
-    "nav", "footer", "header", "aside",
+HARD_NOISE_TAGS = ["script", "style", "noscript", "iframe", "svg", "nav", "footer", "aside"]
+
+SOFT_NOISE_SELECTORS = [
+    "form", "button", "header",
     "[class*='newsletter']", "[class*='subscribe']", "[class*='cookie']",
     "[class*='popup']", "[class*='sidebar']", "[class*='share']",
     "[class*='related']", "[class*='promo']", "[class*='advert']",
     "[id*='newsletter']", "[id*='subscribe']", "[id*='cookie']",
 ]
+
+ANTIBOT_MARKERS = (
+    "_Incapsula_Resource",
+    "Incapsula incident ID",
+    "cf-turnstile",
+    "challenge-platform",
+    "<title>Just a moment...</title>",
+    "Enable JavaScript and cookies to continue",
+)
+
+
+def _safe_remove_noise(soup: BeautifulSoup) -> None:
+    """移除广告与弹窗噪声，同时严防误删包含正文主体 (<article>/<main>) 的顶层容器（如 WordPress body.has-sidebar 或 ASP.NET 全局 form）。"""
+    for tag in soup.select(", ".join(HARD_NOISE_TAGS)):
+        if tag.name not in ("html", "body", "main", "article") and tag.find(["article", "main"]) is None:
+            tag.decompose()
+
+    for sel in SOFT_NOISE_SELECTORS:
+        for tag in soup.select(sel):
+            if tag.name in ("html", "body", "main", "article"):
+                continue
+            if tag.find(["article", "main"]) is not None:
+                continue
+            # 防止带 has-sidebar 等类名的外层巨型 wrapper 误删整页正文
+            p_chars = sum(len(p.get_text(" ", strip=True)) for p in tag.find_all("p"))
+            if p_chars >= 2500:
+                continue
+            tag.decompose()
 
 
 def load_opml_feeds(opml_path: str) -> list[dict[str, str]]:
@@ -79,9 +108,7 @@ def parse_entry_timestamp(entry: Any) -> float | None:
 
 
 def clean_html_for_capy(raw_html: str, base_url: str = "") -> tuple[str, str]:
-    """
-    清洗 HTML，仅保留 Capy Reader 原生排版最美观的语义标签，返回 (clean_html, plain_text)。
-    """
+    """清洗 HTML，仅保留 Capy Reader 原生排版最美观的语义标签，返回 (clean_html, plain_text)。"""
     if not raw_html:
         return "", ""
 
@@ -90,13 +117,10 @@ def clean_html_for_capy(raw_html: str, base_url: str = "") -> tuple[str, str]:
     for c in soup.find_all(string=lambda t: isinstance(t, Comment)):
         c.extract()
 
-    for sel in NOISE_SELECTORS:
-        for tag in soup.select(sel):
-            tag.decompose()
+    _safe_remove_noise(soup)
 
     body = soup.body or soup
 
-    # 清理属性并修复相对链接
     for tag in list(body.find_all(True)):
         if tag.name not in ALLOWED_TAGS:
             tag.unwrap()
@@ -111,7 +135,6 @@ def clean_html_for_capy(raw_html: str, base_url: str = "") -> tuple[str, str]:
             src = (tag.get("src") or tag.get("data-src") or "").strip()
             if src and base_url:
                 src = urljoin(base_url, src)
-            # 过滤 1x1 追踪像素图
             w = str(tag.get("width") or "")
             h = str(tag.get("height") or "")
             if w == "1" or h == "1" or not src.startswith(("http://", "https://")):
@@ -128,12 +151,14 @@ def clean_html_for_capy(raw_html: str, base_url: str = "") -> tuple[str, str]:
     return clean_html, plain_text
 
 
-def fetch_webpage_fulltext(url: str, timeout: int = 15) -> tuple[str, str]:
+def fetch_webpage_article(url: str, timeout: int = 18) -> dict[str, str]:
     """
-    当 RSS 只提供简短摘要时，自动请求原网页并抽取主体文章 HTML 与纯文本。
+    请求原网页并抽取主体文章 HTML、纯文本、页面标题与状态（若遇到站点反爬挑战则原样标记拦截，绝不绕过）。
+    返回: {"clean_html": str, "plain_text": str, "page_title": str, "blocked_reason": str}
     """
+    empty = {"clean_html": "", "plain_text": "", "page_title": "", "blocked_reason": ""}
     if not url.startswith(("http://", "https://")):
-        return "", ""
+        return empty
     try:
         resp = requests.get(
             url,
@@ -144,16 +169,28 @@ def fetch_webpage_fulltext(url: str, timeout: int = 15) -> tuple[str, str]:
             },
             timeout=timeout,
         )
+        raw_text = resp.text or ""
+        if any(m in raw_text for m in ANTIBOT_MARKERS):
+            return {**empty, "blocked_reason": f"antibot_challenge (HTTP {resp.status_code})"}
         if resp.status_code >= 400:
-            return "", ""
+            return {**empty, "blocked_reason": f"http_{resp.status_code}"}
+
         resp.encoding = resp.apparent_encoding or "utf-8"
         soup = BeautifulSoup(resp.text, "lxml")
 
-        for sel in NOISE_SELECTORS:
-            for tag in soup.select(sel):
-                tag.decompose()
+        # 提取页面真实标题
+        page_title = ""
+        og_t = soup.find("meta", property="og:title")
+        if og_t and og_t.get("content"):
+            page_title = str(og_t["content"]).strip()
+        if not page_title and soup.find("h1"):
+            page_title = soup.find("h1").get_text(" ", strip=True)
+        if not page_title and soup.title and soup.title.string:
+            page_title = soup.title.string.strip()
+        page_title = re.sub(r"\s+", " ", page_title)
 
-        # 按常见文章正文容器优先级匹配
+        _safe_remove_noise(soup)
+
         candidates = []
         for selector in (
             "article",
@@ -167,30 +204,41 @@ def fetch_webpage_fulltext(url: str, timeout: int = 15) -> tuple[str, str]:
             "[role='main']",
         ):
             for node in soup.select(selector):
-                p_text = " ".join(p.get_text(" ", strip=True) for p in node.find_all("p"))
-                if len(p_text) >= 400:
+                p_text = " ".join(p.get_text(" ", strip=True) for p in node.find_all(["p", "li"]))
+                if len(p_text) >= 350:
                     candidates.append((len(p_text), node))
             if candidates:
                 break
 
-        # 兜底：计算包含 <p> 最密集的父节点
         if not candidates:
             parent_scores: dict[Any, int] = {}
             for p in soup.find_all("p"):
                 txt = p.get_text(" ", strip=True)
-                if len(txt) >= 50 and p.parent:
+                if len(txt) >= 45 and p.parent:
                     parent_scores[p.parent] = parent_scores.get(p.parent, 0) + len(txt)
             if parent_scores:
                 best_parent = max(parent_scores.items(), key=lambda kv: kv[1])[0]
                 candidates.append((parent_scores[best_parent], best_parent))
 
         if not candidates:
-            return "", ""
+            return {**empty, "page_title": page_title, "blocked_reason": "no_article_body"}
 
         best_node = max(candidates, key=lambda x: x[0])[1]
-        return clean_html_for_capy(str(best_node), base_url=url)
-    except Exception:
-        return "", ""
+        clean_html, plain_text = clean_html_for_capy(str(best_node), base_url=url)
+        return {
+            "clean_html": clean_html,
+            "plain_text": plain_text,
+            "page_title": page_title,
+            "blocked_reason": "",
+        }
+    except Exception as exc:
+        return {**empty, "blocked_reason": f"error:{type(exc).__name__}"}
+
+
+def fetch_webpage_fulltext(url: str, timeout: int = 15) -> tuple[str, str]:
+    """当 RSS 只提供简短摘要时，自动请求原网页并抽取主体文章 HTML 与纯文本。"""
+    res = fetch_webpage_article(url, timeout=timeout)
+    return res["clean_html"], res["plain_text"]
 
 
 def fetch_feed_entries(
@@ -223,7 +271,6 @@ def fetch_feed_entries(
         return []
 
     results: list[dict[str, Any]] = []
-    # 对没有 pubDate 的源（如 Greater Good），只看最顶部 2 篇防历史灌水
     for idx, entry in enumerate(parsed.entries[:10]):
         if len(results) >= max_per_source:
             break
@@ -260,7 +307,6 @@ def fetch_feed_entries(
         clean_html, plain_text = clean_html_for_capy(raw_html, base_url=link)
         fulltext_fetched = False
 
-        # 如果 RSS 里正文不足 900 字符且不是播客音频源，则自动去原网页抽取全文
         enclosures = entry.get("enclosures") or []
         has_audio = any("audio" in (enc.get("type") or "") for enc in enclosures)
         if len(plain_text) < 900 and link and not has_audio:
@@ -269,7 +315,6 @@ def fetch_feed_entries(
                 clean_html, plain_text = web_html, web_text
                 fulltext_fetched = True
 
-        # 提取播客音频附件（如果有，Capy Reader 可直接播放）
         audio_enclosure = None
         for enc in enclosures:
             if "audio" in (enc.get("type") or "") and enc.get("href"):
@@ -280,7 +325,6 @@ def fetch_feed_entries(
                 }
                 break
 
-        # 提取文中外部链接（尤其方便播客 Shownotes 的「本期外刊」直接展示在导读卡里）
         ext_links: list[dict[str, str]] = []
         if clean_html:
             s2 = BeautifulSoup(clean_html, "lxml")
