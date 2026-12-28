@@ -1,13 +1,27 @@
 {
   "schemaVersion": 1,
   "id": "ai-capy-digest",
-  "updatedAt": "2026-12-26T02:16:29Z",
+  "updatedAt": "2026-12-28T02:44:31Z",
   "siteUrl": "https://thomas002fu-gif.github.io/ai-capy-digest",
   "feedUrl": "https://thomas002fu-gif.github.io/ai-capy-digest/feed.xml",
   "expressionsUrl": "https://thomas002fu-gif.github.io/ai-capy-digest/expressions.html",
-  "totalItems": 12,
-  "totalExpressions": 44,
+  "totalItems": 13,
+  "totalExpressions": 48,
   "items": [
+    {
+      "id": "e400c1aaa453def6",
+      "date": "2026-12-26",
+      "type": "close_reading",
+      "source": "The Marginalian",
+      "category": "思考",
+      "score": 8.3,
+      "zhTitle": "直觉为何要先于理性",
+      "enSubtitle": "How to Hear the Voice of Intuition: Music, the Harmonics of Wholeness, and the Key to the Prison of Reason",
+      "summary": "帕克的核心判断是，理性擅长切分与定义，直觉更接近对整体的把握。若让理性先入场，它会在信息不全时过早划界，把后续判断引向错误方向。",
+      "link": "https://www.themarginalian.org/2026/12/26/alice-parker-music/",
+      "portalAnchor": "https://thomas002fu-gif.github.io/ai-capy-digest/#item-e400c1aaa453def6",
+      "expressionCount": 4
+    },
     {
       "id": "a5fb6793d4911168",
       "date": "2026-12-25",

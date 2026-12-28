@@ -14,12 +14,12 @@
 
 <!-- BEGIN:latest-digest -->
 > [!NOTE]
-> **最新精选（阮一峰的网络日志）：** [当难题被机器解完，人还剩下什么](https://thomas002fu-gif.github.io/ai-capy-digest/#item-a5fb6793d4911168)
+> **最新精选（The Marginalian）：** [直觉为何要先于理性](https://thomas002fu-gif.github.io/ai-capy-digest/#item-e400c1aaa453def6)
 >
-> AI把解题成本压到极低之后，以“解决难题”为核心的评价体系会先于数学本身失效。真正需要重新设计的，是学术共同体如何识别人才、分配声望，以及普通人如何在工具泛滥时保留独立判断。
+> 帕克的核心判断是，理性擅长切分与定义，直觉更接近对整体的把握。若让理性先入场，它会在信息不全时过早划界，把后续判断引向错误方向。
 >
-> **直达入口：** [在线精读主页](https://thomas002fu-gif.github.io/ai-capy-digest/) ｜ [可迁移表达功能库（已沉淀 44 条）](https://thomas002fu-gif.github.io/ai-capy-digest/expressions.html) ｜ [Capy Reader RSS](https://thomas002fu-gif.github.io/ai-capy-digest/feed.xml)  
-> **最近更新：** 2026 年 12 月 26 日
+> **直达入口：** [在线精读主页](https://thomas002fu-gif.github.io/ai-capy-digest/) ｜ [可迁移表达功能库（已沉淀 48 条）](https://thomas002fu-gif.github.io/ai-capy-digest/expressions.html) ｜ [Capy Reader RSS](https://thomas002fu-gif.github.io/ai-capy-digest/feed.xml)  
+> **最近更新：** 2026 年 12 月 28 日
 <!-- END:latest-digest -->
 
 ---
@@ -58,6 +58,7 @@
 
 | 日期 | 来源 | 命题标题 | 分类 · 评分 | 表达 |
 | --- | --- | --- | --- | ---: |
+| 12-26 | The Marginalian | [直觉为何要先于理性](https://thomas002fu-gif.github.io/ai-capy-digest/#item-e400c1aaa453def6) · [原文](https://www.themarginalian.org/2026/12/26/alice-parker-music/) | 思考 · 8.3 | 4 条 |
 | 12-25 | 阮一峰的网络日志 | [当难题被机器解完，人还剩下什么](https://thomas002fu-gif.github.io/ai-capy-digest/#item-a5fb6793d4911168) · [原文](http://www.ruanyifeng.com/blog/2026/12/weekly-issue-425.html) | 思考 · 8.7 | — |
 | 12-24 | Aeon | [冒险的深浅该如何衡量？](https://thomas002fu-gif.github.io/ai-capy-digest/#item-dc6aa8ee48a6df18) · [原文](https://aeon.co/essays/to-flourish-you-need-the-right-theory-of-risk) | 思考 · 8.7 | 4 条 |
 | 12-24 | Psyche | [有些能力为何只能靠身体习得](https://thomas002fu-gif.github.io/ai-capy-digest/#item-76ac2be3803c4a5f) · [原文](https://psyche.co/ideas/what-does-it-take-to-see-the-world-with-a-skaters-eye) | 思考 · 8.7 | 4 条 |

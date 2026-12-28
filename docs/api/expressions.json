@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "ai-capy-language-roundup",
-  "updatedAt": "2026-12-26T02:16:29Z",
-  "totalExpressions": 44,
-  "totalPractices": 11,
+  "updatedAt": "2026-12-28T02:44:31Z",
+  "totalExpressions": 48,
+  "totalPractices": 12,
   "categories": [
     {
       "name": "条件与前提",
@@ -31,6 +31,62 @@
     }
   ],
   "expressions": [
+    {
+      "phrase": "the minute you define, you exclude something as well as include it",
+      "func_category": "因果与推演",
+      "function": "说明定义行为本身自带排除效应，为“理性先入场会遗漏信息”提供机制依据。",
+      "meaning": "一旦下定义，纳入的同时也排除了某些东西。语体偏口语化但可用于正式论述。",
+      "example_en": "The minute you define a target market, you exclude as well as include potential customers, so revisit the boundary quarterly.",
+      "example_zh": "一旦你定义了目标市场，你在纳入潜在客户的同时也排除了另一些，所以要每季度重新审视这条边界。",
+      "usage_note": "常以 the minute 引导时间从句，后接主句陈述后果。与 as soon as 相比，the minute 更强调动作发生的瞬间即触发结果，语气更紧。",
+      "source": "The Marginalian",
+      "article_title": "直觉为何要先于理性",
+      "article_link": "https://www.themarginalian.org/2026/12/26/alice-parker-music/",
+      "date": "2026-12-26",
+      "ts": 1798308411.0
+    },
+    {
+      "phrase": "intuition has to come first, and the rational is the ordering of the intuitive thing",
+      "func_category": "条件与前提",
+      "function": "设定直觉与理性的先后顺序，把理性定位为对直觉材料的整理而非起点。",
+      "meaning": "直觉必须先出现，理性负责整理直觉给出的东西。语体正式，适合论述性文本。",
+      "example_en": "In early product design, intuition has to come first, and the rational is the ordering of the intuitive thing before any roadmap is fixed.",
+      "example_zh": "在早期产品设计中，直觉必须先出现，理性负责在路线图确定之前整理直觉给出的东西。",
+      "usage_note": "has to come first 后常接 and 引出对第二角色的定义。与 should precede 相比，has to 语气更强，强调必要性而非建议。",
+      "source": "The Marginalian",
+      "article_title": "直觉为何要先于理性",
+      "article_link": "https://www.themarginalian.org/2026/12/26/alice-parker-music/",
+      "date": "2026-12-26",
+      "ts": 1798308411.0
+    },
+    {
+      "phrase": "undermine conceit and complacency",
+      "func_category": "阻力与应对",
+      "function": "描述某种体验对自负与自满的削弱作用，说明它如何打破既有判断的舒适区。",
+      "meaning": "削弱自负与自满。语体正式，常见于评论与思想类写作。",
+      "example_en": "A well-run postmortem should undermine conceit and complacency, forcing the team to name what it got wrong.",
+      "example_zh": "一次组织得当的事后复盘应当削弱自负与自满，迫使团队说出自己错在哪里。",
+      "usage_note": "undermine 后常接抽象名词作宾语，如 confidence、authority、conceit。与 weaken 相比，undermine 更强调从根基上侵蚀，带有渐进破坏的意味。",
+      "source": "The Marginalian",
+      "article_title": "直觉为何要先于理性",
+      "article_link": "https://www.themarginalian.org/2026/12/26/alice-parker-music/",
+      "date": "2026-12-26",
+      "ts": 1798308411.0
+    },
+    {
+      "phrase": "a partial view of reality",
+      "func_category": "表象与实质",
+      "function": "指出某种视角只是现实的一部分，为“理性并非全貌”的判断提供定性。",
+      "meaning": "对现实的一种局部看法。语体中性偏正式，可用于学术与评论写作。",
+      "example_en": "Quarterly metrics offer a partial view of reality, so pair them with qualitative interviews before drawing conclusions.",
+      "example_zh": "季度指标只提供对现实的一种局部看法，所以在下结论前要配合定性访谈。",
+      "usage_note": "partial 在此意为“局部的、不完整的”，常与 view、picture、understanding 搭配。与 incomplete 相比，partial 更中性，不必然暗示缺陷。",
+      "source": "The Marginalian",
+      "article_title": "直觉为何要先于理性",
+      "article_link": "https://www.themarginalian.org/2026/12/26/alice-parker-music/",
+      "date": "2026-12-26",
+      "ts": 1798308411.0
+    },
     {
       "phrase": "a matter of",
       "func_category": "表象与实质",
@@ -649,6 +705,18 @@
     }
   ],
   "practices": [
+    {
+      "item_id": "e400c1aaa453def6",
+      "item_type": "close_reading",
+      "source": "The Marginalian",
+      "article_title": "直觉为何要先于理性",
+      "article_link": "https://www.themarginalian.org/2026/12/26/alice-parker-music/",
+      "date": "2026-12-26",
+      "ts": 1798308411.0,
+      "paragraph_en": "When a team evaluates a new market, the first instinct is to pull the spreadsheet and rank every segment. But **the minute you define** a segment, you exclude as well as include potential customers, and the ranking becomes **a partial view of reality**. A better sequence is to let **intuition has to come first, and the rational is the ordering of the intuitive thing**: members write down their overall sense before any data is opened. A well-run review should **undermine conceit and complacency**, forcing the team to name what the numbers missed.",
+      "paragraph_zh": "当团队评估一个新市场时，第一反应是拉出表格给每个细分市场排名。但一旦你定义了某个细分市场，你在纳入潜在客户的同时也排除了另一些，排名就变成了对现实的一种局部看法。更好的顺序是让直觉先出现，理性负责整理直觉给出的东西：成员在打开任何数据之前先写下自己的整体感受。一次组织得当的评审应当削弱自负与自满，迫使团队说出数字遗漏了什么。",
+      "logic_note": "第一句用 the minute you define 引出定义行为的排除效应，第二句用 a partial view of reality 定性排名结果的局限。第三句用 intuition has to come first 设定替代顺序，第四句用 undermine conceit and complacency 说明评审应达到的效果，四步从问题到机制再到应对，层层推进。"
+    },
     {
       "item_id": "dc6aa8ee48a6df18",
       "item_type": "close_reading",
