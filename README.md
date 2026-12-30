@@ -14,12 +14,12 @@
 
 <!-- BEGIN:latest-digest -->
 > [!NOTE]
-> **最新精选（The Marginalian）：** [直觉为何要先于理性](https://thomas002fu-gif.github.io/ai-capy-digest/#item-e400c1aaa453def6)
+> **最新精选（Simply Psychology）：** [记忆出错时人为何仍自信](https://thomas002fu-gif.github.io/ai-capy-digest/#item-e3fde1ec63324609)
 >
-> 帕克的核心判断是，理性擅长切分与定义，直觉更接近对整体的把握。若让理性先入场，它会在信息不全时过早划界，把后续判断引向错误方向。
+> 记忆出错时，人可能真诚地相信自己编造的内容。这种无欺骗意图的虚构，源于大脑对记忆的检索与核查机制失灵，而非单纯的遗忘。
 >
-> **直达入口：** [在线精读主页](https://thomas002fu-gif.github.io/ai-capy-digest/) ｜ [可迁移表达功能库（已沉淀 48 条）](https://thomas002fu-gif.github.io/ai-capy-digest/expressions.html) ｜ [Capy Reader RSS](https://thomas002fu-gif.github.io/ai-capy-digest/feed.xml)  
-> **最近更新：** 2026 年 12 月 28 日
+> **直达入口：** [在线精读主页](https://thomas002fu-gif.github.io/ai-capy-digest/) ｜ [可迁移表达功能库（已沉淀 56 条）](https://thomas002fu-gif.github.io/ai-capy-digest/expressions.html) ｜ [Capy Reader RSS](https://thomas002fu-gif.github.io/ai-capy-digest/feed.xml)  
+> **最近更新：** 2026 年 12 月 30 日
 <!-- END:latest-digest -->
 
 ---
@@ -58,6 +58,8 @@
 
 | 日期 | 来源 | 命题标题 | 分类 · 评分 | 表达 |
 | --- | --- | --- | --- | ---: |
+| 12-29 | Simply Psychology | [记忆出错时人为何仍自信](https://thomas002fu-gif.github.io/ai-capy-digest/#item-e3fde1ec63324609) · [原文](https://www.simplypsychology.org/confabulation.html) | 思考 · 8.6 | 4 条 |
+| 12-28 | Vox - Even Better | [经典阅读如何反过来侵蚀专注](https://thomas002fu-gif.github.io/ai-capy-digest/#item-91c33573c3b73220) · [原文](https://www.vox.com/advice/514669/don-quixote-modern-reading) | 思考 · 8.3 | 4 条 |
 | 12-26 | The Marginalian | [直觉为何要先于理性](https://thomas002fu-gif.github.io/ai-capy-digest/#item-e400c1aaa453def6) · [原文](https://www.themarginalian.org/2026/12/26/alice-parker-music/) | 思考 · 8.3 | 4 条 |
 | 12-25 | 阮一峰的网络日志 | [当难题被机器解完，人还剩下什么](https://thomas002fu-gif.github.io/ai-capy-digest/#item-a5fb6793d4911168) · [原文](http://www.ruanyifeng.com/blog/2026/12/weekly-issue-425.html) | 思考 · 8.7 | — |
 | 12-24 | Aeon | [冒险的深浅该如何衡量？](https://thomas002fu-gif.github.io/ai-capy-digest/#item-dc6aa8ee48a6df18) · [原文](https://aeon.co/essays/to-flourish-you-need-the-right-theory-of-risk) | 思考 · 8.7 | 4 条 |

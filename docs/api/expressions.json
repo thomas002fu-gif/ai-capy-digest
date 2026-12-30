@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "ai-capy-language-roundup",
-  "updatedAt": "2026-12-28T02:44:31Z",
-  "totalExpressions": 48,
-  "totalPractices": 12,
+  "updatedAt": "2026-12-30T03:20:59Z",
+  "totalExpressions": 56,
+  "totalPractices": 14,
   "categories": [
     {
       "name": "条件与前提",
@@ -31,6 +31,118 @@
     }
   ],
   "expressions": [
+    {
+      "phrase": "what separates X from Y is",
+      "func_category": "表象与实质",
+      "function": "用于在论证开头划清两个易混概念的实质边界。",
+      "meaning": "区分X与Y的关键在于……；中性偏正式，常用于分析性写作。",
+      "example_en": "What separates a confident guess from a verified fact is the evidence the speaker can produce on demand.",
+      "example_zh": "自信的猜测与已核实的事实之间的区别，在于说话者能否当场拿出证据。",
+      "usage_note": "后接名词或名词从句，常与is连用。比distinguish更强调“分界线本身”，适合在对比段落中先立标准。",
+      "source": "Simply Psychology",
+      "article_title": "记忆出错时人为何仍自信",
+      "article_link": "https://www.simplypsychology.org/confabulation.html",
+      "date": "2026-12-29",
+      "ts": 1798548190.0
+    },
+    {
+      "phrase": "slip through unchecked",
+      "func_category": "因果与推演",
+      "function": "描述某个错误因缺少核查环节而未被拦截的机制。",
+      "meaning": "未经检查就溜过去；中性，略带形象色彩，适合机制描述。",
+      "example_en": "Without a second reviewer, small arithmetic errors can slip through unchecked and distort the final report.",
+      "example_zh": "没有第二位复核人，小的计算错误就可能未经检查地溜过去，扭曲最终报告。",
+      "usage_note": "常与can、may连用，主语多为错误、细节或漏洞。比go unnoticed更强调“本应被拦截却漏过”的过程感。",
+      "source": "Simply Psychology",
+      "article_title": "记忆出错时人为何仍自信",
+      "article_link": "https://www.simplypsychology.org/confabulation.html",
+      "date": "2026-12-29",
+      "ts": 1798548190.0
+    },
+    {
+      "phrase": "put it to the test",
+      "func_category": "阻力与应对",
+      "function": "引出对某个假说进行实证检验的转折。",
+      "meaning": "对它进行检验；中性，常见于学术与新闻写作。",
+      "example_en": "The committee decided to put the new scheduling policy to the test by running it in two offices for a month.",
+      "example_zh": "委员会决定在两个办公室试行一个月，以检验新的排班政策。",
+      "usage_note": "后接被检验的对象，常用put X to the test结构。比test更强调主动设计验证，语气稍正式。",
+      "source": "Simply Psychology",
+      "article_title": "记忆出错时人为何仍自信",
+      "article_link": "https://www.simplypsychology.org/confabulation.html",
+      "date": "2026-12-29",
+      "ts": 1798548190.0
+    },
+    {
+      "phrase": "necessary and sufficient for",
+      "func_category": "条件与前提",
+      "function": "精确说明某条件是某结果的必要且充分条件。",
+      "meaning": "对……而言是必要且充分的；正式学术用语。",
+      "example_en": "For a small team, clear ownership of each task is necessary and sufficient for avoiding most handoff delays.",
+      "example_zh": "对小团队而言，每项任务有明确负责人是避免大多数交接延误的必要且充分条件。",
+      "usage_note": "后接名词或动名词，常与be动词连用。比only cause更精确，强调逻辑上的双向条件关系，使用时需有证据支撑。",
+      "source": "Simply Psychology",
+      "article_title": "记忆出错时人为何仍自信",
+      "article_link": "https://www.simplypsychology.org/confabulation.html",
+      "date": "2026-12-29",
+      "ts": 1798548190.0
+    },
+    {
+      "phrase": "fall under the spell of",
+      "func_category": "因果与推演",
+      "function": "说明某种叙事或媒介如何让人失去判断力，进入被吸引的状态。",
+      "meaning": "被……迷住，受……蛊惑；语体中性偏书面，可用于描述心理机制。",
+      "example_en": "Many investors fall under the spell of a compelling story long before they check the underlying numbers.",
+      "example_zh": "许多投资者在核对底层数据之前，早已被一个动人的故事迷住。",
+      "usage_note": "后常接名词或动名词，强调被吸引而失去部分理性；与 be fascinated by 相比，更突出被动和失控感。",
+      "source": "Vox - Even Better",
+      "article_title": "经典阅读如何反过来侵蚀专注",
+      "article_link": "https://www.vox.com/advice/514669/don-quixote-modern-reading",
+      "date": "2026-12-28",
+      "ts": 1798459200.0
+    },
+    {
+      "phrase": "cut off from",
+      "func_category": "阻力与应对",
+      "function": "描述人与外部世界或支持系统断开连接的状态。",
+      "meaning": "与……隔绝，被切断联系；语体中性，常用于社会心理描述。",
+      "example_en": "Remote workers who never schedule informal contact can gradually become cut off from their team’s informal knowledge.",
+      "example_zh": "从不安排非正式接触的远程工作者，可能逐渐与团队的非正式知识隔绝。",
+      "usage_note": "后接名词或名词短语，常与 become、feel、remain 连用；比 isolated from 更强调连接被切断的动作感。",
+      "source": "Vox - Even Better",
+      "article_title": "经典阅读如何反过来侵蚀专注",
+      "article_link": "https://www.vox.com/advice/514669/don-quixote-modern-reading",
+      "date": "2026-12-28",
+      "ts": 1798459200.0
+    },
+    {
+      "phrase": "make no mistake",
+      "func_category": "立场与分寸",
+      "function": "在承认对方观点后，强调自己真正要守住的核心判断。",
+      "meaning": "别误会，毫无疑问；语体偏口语但可用于正式论证中的强调。",
+      "example_en": "Make no mistake, the new policy will reduce short-term costs, but it also shifts the burden onto junior staff.",
+      "example_zh": "别误会，新政策会降低短期成本，但它也把负担转移给了初级员工。",
+      "usage_note": "常置于句首，后接完整陈述句；与 to be clear 相比，语气更强，带有防止误读的意味。",
+      "source": "Vox - Even Better",
+      "article_title": "经典阅读如何反过来侵蚀专注",
+      "article_link": "https://www.vox.com/advice/514669/don-quixote-modern-reading",
+      "date": "2026-12-28",
+      "ts": 1798459200.0
+    },
+    {
+      "phrase": "what good is ... if ...",
+      "func_category": "代价与比例",
+      "function": "用反问指出某项收益在失去关键条件后变得没有意义。",
+      "meaning": "如果……，……又有什么用呢；语体中性，反问句式，适合收束论证。",
+      "example_en": "What good is a faster approval process if the people who must use it still distrust the system?",
+      "example_zh": "如果必须使用它的人仍然不信任这套系统，更快的审批流程又有什么用呢？",
+      "usage_note": "what good is 后接名词或动名词，if 从句给出否定条件；比 pointless 更委婉，保留讨论空间。",
+      "source": "Vox - Even Better",
+      "article_title": "经典阅读如何反过来侵蚀专注",
+      "article_link": "https://www.vox.com/advice/514669/don-quixote-modern-reading",
+      "date": "2026-12-28",
+      "ts": 1798459200.0
+    },
     {
       "phrase": "the minute you define, you exclude something as well as include it",
       "func_category": "因果与推演",
@@ -705,6 +817,30 @@
     }
   ],
   "practices": [
+    {
+      "item_id": "e3fde1ec63324609",
+      "item_type": "close_reading",
+      "source": "Simply Psychology",
+      "article_title": "记忆出错时人为何仍自信",
+      "article_link": "https://www.simplypsychology.org/confabulation.html",
+      "date": "2026-12-29",
+      "ts": 1798548190.0,
+      "paragraph_en": "When a project review goes wrong, **what separates a genuine misunderstanding from a careless error is** whether the person had access to the relevant record. If no one checks the draft against the source data, small inconsistencies can **slip through unchecked** and later appear as confident claims. A team that wants to **put this explanation to the test** should compare reviews with and without a second reader. Clear ownership of each section may prove **necessary and sufficient for** catching most of these errors before they spread.",
+      "paragraph_zh": "当项目复盘出问题时，真正的误解与粗心错误之间的区别，在于当事人能否接触到相关记录。如果没人把草稿与源数据核对，小的不一致就可能未经检查地溜过去，后来变成自信的断言。想检验这一解释的团队，应当比较有第二位读者和没有第二位读者的复盘结果。每部分有明确负责人，可能被证明是大多数此类错误在扩散前被拦截的必要且充分条件。",
+      "logic_note": "第一句用what separates...is划清误解与粗心的边界；第二句用slip through unchecked说明缺少核查时的机制；第三句用put...to the test提出验证方式；第四句用necessary and sufficient for给出条件判断并收束推论。"
+    },
+    {
+      "item_id": "91c33573c3b73220",
+      "item_type": "close_reading",
+      "source": "Vox - Even Better",
+      "article_title": "经典阅读如何反过来侵蚀专注",
+      "article_link": "https://www.vox.com/advice/514669/don-quixote-modern-reading",
+      "date": "2026-12-28",
+      "ts": 1798459200.0,
+      "paragraph_en": "Many teams **fall under the spell of** a new productivity tool before they test whether it fits their actual workflow. Within weeks, remote members can become **cut off from** the informal conversations that once solved problems quickly. **Make no mistake**, the tool may speed up routine tasks, but it also moves coordination costs onto the people least able to absorb them. **What good is** a faster dashboard if the team no longer trusts the numbers behind it?",
+      "paragraph_zh": "许多团队在测试新效率工具是否适合实际工作流程之前，就已经被它迷住了。几周之内，远程成员可能就与那些曾经快速解决问题的非正式交流隔绝开来。别误会，这个工具或许能加快日常任务，但它也把协调成本转移给了最没有能力承担的人。如果团队不再信任仪表盘背后的数字，更快的仪表盘又有什么用呢？",
+      "logic_note": "第一句用 fall under the spell of 点出团队被工具吸引的初始机制；第二句用 cut off from 说明由此产生的连接断裂；第三句用 make no mistake 先承认效率收益，再转向成本转移；第四句用 what good is 反问收束，把讨论拉回信任这一前提条件。"
+    },
     {
       "item_id": "e400c1aaa453def6",
       "item_type": "close_reading",
