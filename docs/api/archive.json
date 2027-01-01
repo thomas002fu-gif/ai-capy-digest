@@ -1,13 +1,41 @@
 {
   "schemaVersion": 1,
   "id": "ai-capy-digest",
-  "updatedAt": "2026-12-30T03:20:59Z",
+  "updatedAt": "2027-01-01T03:38:59Z",
   "siteUrl": "https://thomas002fu-gif.github.io/ai-capy-digest",
   "feedUrl": "https://thomas002fu-gif.github.io/ai-capy-digest/feed.xml",
   "expressionsUrl": "https://thomas002fu-gif.github.io/ai-capy-digest/expressions.html",
-  "totalItems": 15,
-  "totalExpressions": 56,
+  "totalItems": 19,
+  "totalExpressions": 67,
   "items": [
+    {
+      "id": "aefa7b51ab8a46bd",
+      "date": "2026-12-30",
+      "type": "synthesis",
+      "source": "跨篇主线",
+      "category": "跨篇主线",
+      "score": 9.2,
+      "zhTitle": "提前审查如何删掉生活的鲜活",
+      "enSubtitle": "How premature scrutiny edits out aliveness",
+      "summary": "本期串联瓦罗尔对冲动被理智提前审查的反思、鲍文家庭系统理论中焦虑绕过冲突流向孩子的机制，以及纽波特对认知摩擦被误判为低效的批评，共同追问：当审查、转移与消除摩擦成为默认反应，我们提前删掉了什么，又为此付出了怎样的长期代价。",
+      "link": "https://thomas002fu-gif.github.io/ai-capy-digest/#item-aefa7b51ab8a46bd",
+      "portalAnchor": "https://thomas002fu-gif.github.io/ai-capy-digest/#item-aefa7b51ab8a46bd",
+      "expressionCount": 6
+    },
+    {
+      "id": "ebe943fc08fb8731",
+      "date": "2026-12-30",
+      "type": "close_reading",
+      "source": "Ozan Varol",
+      "category": "心理",
+      "score": 8.3,
+      "zhTitle": "我们如何提前删掉尚未发生的生活",
+      "enSubtitle": "The life you’re editing out",
+      "summary": "冲动是脆弱的火花，需要空气和注意力才能点燃。理智几乎总在第一时间介入，用实用性、意义和去向的追问把火花掐灭。作者认为，多数人并非鲁莽到需要被约束，而是谨慎到把生活的鲜活感提前编辑掉了。",
+      "link": "https://ozanvarol.com/the-life-youre-editing-out/",
+      "portalAnchor": "https://thomas002fu-gif.github.io/ai-capy-digest/#item-ebe943fc08fb8731",
+      "expressionCount": 4
+    },
     {
       "id": "e3fde1ec63324609",
       "date": "2026-12-29",
@@ -23,6 +51,20 @@
       "expressionCount": 4
     },
     {
+      "id": "6a036f0ab0aea35d",
+      "date": "2026-12-29",
+      "type": "close_reading",
+      "source": "Simply Psychology",
+      "category": "心理",
+      "score": 8.5,
+      "zhTitle": "家庭焦虑如何绕过冲突流向孩子",
+      "enSubtitle": "Bowen Family Systems Theory",
+      "summary": "鲍文家庭系统理论认为，家庭是一个情绪单元，焦虑会通过三角关系、投射和代际传递在成员间流动。核心能力是自我分化，即在情绪压力下保持思考，同时不切断与他人的联系。",
+      "link": "https://www.simplypsychology.org/bowen-family-systems-theory.html",
+      "portalAnchor": "https://thomas002fu-gif.github.io/ai-capy-digest/#item-6a036f0ab0aea35d",
+      "expressionCount": 4
+    },
+    {
       "id": "91c33573c3b73220",
       "date": "2026-12-28",
       "type": "close_reading",
@@ -34,6 +76,20 @@
       "summary": "作者认为《堂吉诃德》适合作为严肃阅读的起点，因为它既拆掉了经典的门槛，又提前演示了阅读本身如何让人沉迷、孤立，并提醒读者把注意力带回现实。",
       "link": "https://www.vox.com/advice/514669/don-quixote-modern-reading",
       "portalAnchor": "https://thomas002fu-gif.github.io/ai-capy-digest/#item-91c33573c3b73220",
+      "expressionCount": 4
+    },
+    {
+      "id": "72d76b704bd4c298",
+      "date": "2026-12-28",
+      "type": "close_reading",
+      "source": "Cal Newport",
+      "category": "思考",
+      "score": 8.3,
+      "zhTitle": "把认知摩擦当成低效是误判吗",
+      "enSubtitle": "Thinking is Wondrously Human",
+      "summary": "史蒂夫的经历说明，认知摩擦是深度理解的必经环节。硅谷把思考中的阻力视为待消除的低效，这种判断忽略了人正是在协调注意力、承受困惑的过程中形成对复杂事物的把握。",
+      "link": "https://calnewport.com/thinking-is-wondrously-human/",
+      "portalAnchor": "https://thomas002fu-gif.github.io/ai-capy-digest/#item-72d76b704bd4c298",
       "expressionCount": 4
     },
     {

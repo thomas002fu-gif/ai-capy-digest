@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "ai-capy-language-roundup",
-  "updatedAt": "2026-12-30T03:20:59Z",
-  "totalExpressions": 56,
-  "totalPractices": 14,
+  "updatedAt": "2027-01-01T03:38:59Z",
+  "totalExpressions": 67,
+  "totalPractices": 18,
   "categories": [
     {
       "name": "条件与前提",
@@ -31,6 +31,104 @@
     }
   ],
   "expressions": [
+    {
+      "phrase": "an inefficiency to be eliminated",
+      "func_category": "表象与实质",
+      "function": "指出某种现象被误判为需要清除的低效",
+      "meaning": "有待消除的低效；正式，常用于批评某种简化视角",
+      "example_en": "The new policy treats every manual check as an inefficiency to be eliminated, regardless of its purpose.",
+      "example_zh": "新政策把每道人工检查都视为有待消除的低效，而不顾其目的。",
+      "usage_note": "常与treat/see...as搭配，隐含对该判断的质疑；近义waste更直接，但缺少“待消除”的动感。",
+      "source": "跨篇主线",
+      "article_title": "提前审查如何删掉生活的鲜活",
+      "article_link": "https://thomas002fu-gif.github.io/ai-capy-digest/#item-aefa7b51ab8a46bd",
+      "date": "2026-12-30",
+      "ts": 1798637868.0
+    },
+    {
+      "phrase": "there’s no need to wait for culture to catch up",
+      "func_category": "立场与分寸",
+      "function": "在环境尚未改变时，主张个人可以先行行动",
+      "meaning": "不必等文化跟上；口语偏正式，带有倡导个人主动性的立场",
+      "example_en": "If the tools are already available, there’s no need to wait for culture to catch up before trying them.",
+      "example_zh": "如果工具已经可用，就不必等文化跟上再尝试。",
+      "usage_note": "常用于鼓励先行行动，隐含对滞后环境的批评；catch up为固定搭配，不宜替换为follow。",
+      "source": "跨篇主线",
+      "article_title": "提前审查如何删掉生活的鲜活",
+      "article_link": "https://thomas002fu-gif.github.io/ai-capy-digest/#item-aefa7b51ab8a46bd",
+      "date": "2026-12-30",
+      "ts": 1798637868.0
+    },
+    {
+      "phrase": "in the short run",
+      "func_category": "代价与比例",
+      "function": "区分短期缓解与长期后果，揭示看似有效的做法所隐藏的代价",
+      "meaning": "从短期看；中性，常用于对比短期与长期效果",
+      "example_en": "In the short run, skipping the review saves time, but it often creates larger problems later.",
+      "example_zh": "短期看，跳过审查节省了时间，但往往会在之后造成更大的问题。",
+      "usage_note": "常与but或however呼应，引出长期代价；近义temporarily只强调时间短，不隐含对比。",
+      "source": "跨篇主线",
+      "article_title": "提前审查如何删掉生活的鲜活",
+      "article_link": "https://thomas002fu-gif.github.io/ai-capy-digest/#item-aefa7b51ab8a46bd",
+      "date": "2026-12-30",
+      "ts": 1798637868.0
+    },
+    {
+      "phrase": "step in",
+      "func_category": "阻力与应对",
+      "function": "描述某个力量在关键时刻介入并打断原有进程",
+      "meaning": "介入、干预；中性偏正式，常用于描述第三方或机制在过程中发挥作用",
+      "example_en": "When the team hesitated, the manager stepped in to clarify the deadline and reset priorities.",
+      "example_zh": "团队犹豫时，经理介入澄清截止日期并重新设定优先级。",
+      "usage_note": "常与to do连用，强调主动介入；近义intervene更正式，step in更口语化且隐含及时性。",
+      "source": "跨篇主线",
+      "article_title": "提前审查如何删掉生活的鲜活",
+      "article_link": "https://thomas002fu-gif.github.io/ai-capy-digest/#item-aefa7b51ab8a46bd",
+      "date": "2026-12-30",
+      "ts": 1798637868.0
+    },
+    {
+      "phrase": "by the time",
+      "func_category": "因果与推演",
+      "function": "标记一个过程完成时另一件事已经发生，强调时间差造成的后果",
+      "meaning": "到……的时候；中性，用于突出先后顺序与延迟效应",
+      "example_en": "By the time the report reached the director, the decision had already been made.",
+      "example_zh": "报告送到主管手中时，决定已经做出了。",
+      "usage_note": "主句常用过去完成时或现在完成时，强调时间差；与when相比更突出“已经”的意味。",
+      "source": "跨篇主线",
+      "article_title": "提前审查如何删掉生活的鲜活",
+      "article_link": "https://thomas002fu-gif.github.io/ai-capy-digest/#item-aefa7b51ab8a46bd",
+      "date": "2026-12-30",
+      "ts": 1798637868.0
+    },
+    {
+      "phrase": "talk someone out of",
+      "func_category": "阻力与应对",
+      "function": "描述用理由说服某人放弃某个念头或行动",
+      "meaning": "说服某人放弃；中性，常用于描述劝阻行为",
+      "example_en": "Her colleagues tried to talk her out of resigning, but she had already made up her mind.",
+      "example_zh": "同事试图劝她不要辞职，但她已经下定决心。",
+      "usage_note": "后接动名词或名词，反义为talk someone into；语气比discourage更口语化。",
+      "source": "跨篇主线",
+      "article_title": "提前审查如何删掉生活的鲜活",
+      "article_link": "https://thomas002fu-gif.github.io/ai-capy-digest/#item-aefa7b51ab8a46bd",
+      "date": "2026-12-30",
+      "ts": 1798637868.0
+    },
+    {
+      "phrase": "owe someone an audition",
+      "func_category": "立场与分寸",
+      "function": "用比喻表达给某个想法或机会一次被认真对待的公平。",
+      "meaning": "欠某人一次试镜机会，比喻应该给某个念头或方案一个展示的机会。略带文学色彩，适合收束性表达。",
+      "example_en": "The idea seemed impractical at first, but the team decided they owed it a proper audition before dismissing it.",
+      "example_zh": "这个想法起初显得不切实际，但团队决定在否决它之前，先给它一次正式的试镜机会。",
+      "usage_note": "常接 it/them 等代词，结构为 owe sb an audition。与 give it a chance 相比，audition 更强调“展示后再评判”，带有公平审查的意味。",
+      "source": "Ozan Varol",
+      "article_title": "我们如何提前删掉尚未发生的生活",
+      "article_link": "https://ozanvarol.com/the-life-youre-editing-out/",
+      "date": "2026-12-30",
+      "ts": 1798637838.0
+    },
     {
       "phrase": "what separates X from Y is",
       "func_category": "表象与实质",
@@ -88,6 +186,48 @@
       "ts": 1798548190.0
     },
     {
+      "phrase": "rather than",
+      "func_category": "立场与分寸",
+      "function": "对比两种选择或解释，划清概念边界，避免混淆。",
+      "meaning": "而不是，正式度中等。",
+      "example_en": "The policy should be evaluated by its long-term outcomes rather than by its immediate popularity.",
+      "example_zh": "评估这项政策应看长期结果，而不是短期受欢迎程度。",
+      "usage_note": "连接并列成分，前后词性需一致。与“instead of”相比，它更常用于书面论证且语气更审慎。",
+      "source": "Simply Psychology",
+      "article_title": "家庭焦虑如何绕过冲突流向孩子",
+      "article_link": "https://www.simplypsychology.org/bowen-family-systems-theory.html",
+      "date": "2026-12-29",
+      "ts": 1798547785.0
+    },
+    {
+      "phrase": "cannot be fully understood without",
+      "func_category": "条件与前提",
+      "function": "指出理解某现象所必需的前提条件，强调缺失该条件则解释不完整。",
+      "meaning": "没有某物就无法被充分理解，正式书面语。",
+      "example_en": "The team's poor performance cannot be fully understood without examining the communication gaps between departments.",
+      "example_zh": "如果不考察部门之间的沟通缺口，就无法充分理解团队表现不佳的原因。",
+      "usage_note": "后接名词或动名词，常用于学术与政策分析。与“depend on”相比，它更强调解释的完整性而非依赖关系。",
+      "source": "Simply Psychology",
+      "article_title": "家庭焦虑如何绕过冲突流向孩子",
+      "article_link": "https://www.simplypsychology.org/bowen-family-systems-theory.html",
+      "date": "2026-12-29",
+      "ts": 1798547785.0
+    },
+    {
+      "phrase": "on this account",
+      "func_category": "因果与推演",
+      "function": "依据前述理论或解释框架进行推论，标明结论的来源。",
+      "meaning": "按照这一解释，正式书面语。",
+      "example_en": "On this account, the manager's silence was not indifference but a way to avoid escalating the conflict.",
+      "example_zh": "按照这一解释，经理的沉默并非漠不关心，而是避免冲突升级的方式。",
+      "usage_note": "后接完整从句，用于学术论证。与“according to this theory”相比，它更简洁且强调解释框架本身。",
+      "source": "Simply Psychology",
+      "article_title": "家庭焦虑如何绕过冲突流向孩子",
+      "article_link": "https://www.simplypsychology.org/bowen-family-systems-theory.html",
+      "date": "2026-12-29",
+      "ts": 1798547785.0
+    },
+    {
       "phrase": "fall under the spell of",
       "func_category": "因果与推演",
       "function": "说明某种叙事或媒介如何让人失去判断力，进入被吸引的状态。",
@@ -142,6 +282,34 @@
       "article_link": "https://www.vox.com/advice/514669/don-quixote-modern-reading",
       "date": "2026-12-28",
       "ts": 1798459200.0
+    },
+    {
+      "phrase": "instead of turning away or skimming",
+      "func_category": "阻力与应对",
+      "function": "对比回避行为与正面应对，说明面对困难材料时的选择。",
+      "meaning": "不去转身走开或草草浏览，语体中性偏正式。",
+      "example_en": "Instead of turning away or skimming the dense report, the analyst annotated each section before the meeting.",
+      "example_zh": "分析师没有转身走开或草草浏览那份密集的报告，而是在会前逐节做了批注。",
+      "usage_note": "常接动名词，用于对比两种行为选择。与avoid相比，turning away更强调主动离开，skimming强调浅层处理。",
+      "source": "Cal Newport",
+      "article_title": "把认知摩擦当成低效是误判吗",
+      "article_link": "https://calnewport.com/thinking-is-wondrously-human/",
+      "date": "2026-12-28",
+      "ts": 1798455600.0
+    },
+    {
+      "phrase": "a system of handrails",
+      "func_category": "条件与前提",
+      "function": "描述一套降低难度、支撑持续行动的辅助结构。",
+      "meaning": "一套扶手式的支撑系统，语体中性。",
+      "example_en": "The team built a system of handrails, including checklists and peer reviews, to keep new hires on track.",
+      "example_zh": "团队建立了一套扶手式支撑系统，包括清单和同行评审，帮助新员工保持进度。",
+      "usage_note": "常与build、develop、design搭配。与framework相比，handrails更强调防止跌落和提供即时支撑。",
+      "source": "Cal Newport",
+      "article_title": "把认知摩擦当成低效是误判吗",
+      "article_link": "https://calnewport.com/thinking-is-wondrously-human/",
+      "date": "2026-12-28",
+      "ts": 1798455600.0
     },
     {
       "phrase": "the minute you define, you exclude something as well as include it",
@@ -634,20 +802,6 @@
       "ts": 1797807360.0
     },
     {
-      "phrase": "rather than",
-      "func_category": "立场与分寸",
-      "function": "在陈述中划清两种做法的界限，把重点放在前者而非后者。",
-      "meaning": "而不是、而非。中性通用，正式与口语均可。",
-      "example_en": "The committee recommended phasing in the new rule rather than enforcing it across all departments at once.",
-      "example_zh": "委员会建议分阶段引入新规，而不是在所有部门同时强制执行。",
-      "usage_note": "可连接名词、动名词或从句，位置灵活。与 instead of 相比，rather than 更常用于书面论证中对比两种路径的优先级。",
-      "source": "专题外刊 VOL75 · Brainz Magazine",
-      "article_title": "完美主义如何变成一种生存策略",
-      "article_link": "https://www.brainzmagazine.com/post/good-student-syndrome-when-perfection-becomes-a-survival-strategy",
-      "date": "2026-12-20",
-      "ts": 1797807360.0
-    },
-    {
       "phrase": "be bound to",
       "func_category": "因果与推演",
       "function": "表达某种条件下结果几乎必然发生，用于揭示行为与后果之间的强推论。",
@@ -818,6 +972,30 @@
   ],
   "practices": [
     {
+      "item_id": "aefa7b51ab8a46bd",
+      "item_type": "synthesis",
+      "source": "跨篇主线",
+      "article_title": "提前审查如何删掉生活的鲜活",
+      "article_link": "https://thomas002fu-gif.github.io/ai-capy-digest/#item-aefa7b51ab8a46bd",
+      "date": "2026-12-30",
+      "ts": 1798637868.0,
+      "paragraph_en": "Many organizations treat every manual review as **an inefficiency to be eliminated**. **In the short run**, automating the process saves hours and reduces complaints. **By the time** the errors surface, however, the team has lost the habit of checking its own work. A manager who **steps in** early can **talk the team out of** skipping the review, but only if she resists the pressure to optimize. **There’s no need to wait for culture to catch up**; one team can set a different standard today.",
+      "paragraph_zh": "许多组织把每道人工审查都视为有待消除的低效。短期看，自动化流程节省了时间并减少了抱怨。然而，当错误浮现时，团队已经失去了自查的习惯。一位及早介入的经理可以说服团队不要跳过审查，但前提是她能顶住优化的压力。不必等文化跟上，一个团队今天就可以设定不同的标准。",
+      "logic_note": "首句用“an inefficiency to be eliminated”点明被误判的现象，第二句用“in the short run”引出短期收益，第三句用“by the time”揭示延迟代价，第四句用“steps in”和“talk...out of”提出干预路径，末句用“there’s no need to wait...”收束到个人行动立场。"
+    },
+    {
+      "item_id": "ebe943fc08fb8731",
+      "item_type": "close_reading",
+      "source": "Ozan Varol",
+      "article_title": "我们如何提前删掉尚未发生的生活",
+      "article_link": "https://ozanvarol.com/the-life-youre-editing-out/",
+      "date": "2026-12-30",
+      "ts": 1798637838.0,
+      "paragraph_en": "When a junior colleague proposed a risky redesign, the senior engineer **stepped in** with a list of past failures. **By the time** the meeting ended, the proposal had been quietly shelved. Later, the manager realized she had **talked the team out of** testing an idea that might have solved a long-standing bottleneck. She decided the proposal **owed an audition** before any final verdict. The next sprint was scheduled for a small-scale trial.",
+      "paragraph_zh": "当一位年轻同事提出一项有风险的重设计时，资深工程师介入，列出了一串过去的失败案例。等会议结束时，提案已被悄悄搁置。后来，经理意识到自己说服团队放弃了一个可能解决长期瓶颈的想法。她决定在做出最终判断前，这个提案应该得到一次试镜机会。下一个冲刺周期被安排做小规模试验。",
+      "logic_note": "step in 引出阻力介入，by the time 标记时间差造成的搁置后果，talk out of 点明劝阻行为本身，owe an audition 收束为给想法一次公平检验的行动原则。四个表达依次完成阻力出现、后果形成、行为归因与立场修正。"
+    },
+    {
       "item_id": "e3fde1ec63324609",
       "item_type": "close_reading",
       "source": "Simply Psychology",
@@ -830,6 +1008,18 @@
       "logic_note": "第一句用what separates...is划清误解与粗心的边界；第二句用slip through unchecked说明缺少核查时的机制；第三句用put...to the test提出验证方式；第四句用necessary and sufficient for给出条件判断并收束推论。"
     },
     {
+      "item_id": "6a036f0ab0aea35d",
+      "item_type": "close_reading",
+      "source": "Simply Psychology",
+      "article_title": "家庭焦虑如何绕过冲突流向孩子",
+      "article_link": "https://www.simplypsychology.org/bowen-family-systems-theory.html",
+      "date": "2026-12-29",
+      "ts": 1798547785.0,
+      "paragraph_en": "A school's rising dropout rate **cannot be fully understood without** examining how teachers and parents respond to struggling students. When a student's grades fall, parents may blame the teacher and teachers may blame the parents, pulling the student into a triangle that absorbs tension but leaves the learning problem unsolved. **In the short run**, this blame game may calm adults, yet it shifts responsibility away from concrete support. **On this account**, the dropout pattern reflects a system that manages anxiety **rather than** addressing instruction and family communication.",
+      "paragraph_zh": "如果不考察教师和家长如何回应学习困难的学生，就无法充分理解一所学校不断上升的辍学率。当学生成绩下滑，家长可能指责教师，教师可能指责家长，把学生拉入一个吸收张力却未解决学习问题的三角关系。短期内，这种相互指责可能让成年人平静下来，却把责任从具体支持上移开。按照这一解释，辍学模式反映的是一个管理焦虑而非解决教学与家庭沟通的系统。",
+      "logic_note": "“cannot be fully understood without”先设定理解辍学率的前提条件；“in the short run”揭示相互指责的短期缓解与长期代价；“on this account”依据系统视角推出结论；“rather than”划清管理焦虑与解决问题之间的边界。"
+    },
+    {
       "item_id": "91c33573c3b73220",
       "item_type": "close_reading",
       "source": "Vox - Even Better",
@@ -840,6 +1030,18 @@
       "paragraph_en": "Many teams **fall under the spell of** a new productivity tool before they test whether it fits their actual workflow. Within weeks, remote members can become **cut off from** the informal conversations that once solved problems quickly. **Make no mistake**, the tool may speed up routine tasks, but it also moves coordination costs onto the people least able to absorb them. **What good is** a faster dashboard if the team no longer trusts the numbers behind it?",
       "paragraph_zh": "许多团队在测试新效率工具是否适合实际工作流程之前，就已经被它迷住了。几周之内，远程成员可能就与那些曾经快速解决问题的非正式交流隔绝开来。别误会，这个工具或许能加快日常任务，但它也把协调成本转移给了最没有能力承担的人。如果团队不再信任仪表盘背后的数字，更快的仪表盘又有什么用呢？",
       "logic_note": "第一句用 fall under the spell of 点出团队被工具吸引的初始机制；第二句用 cut off from 说明由此产生的连接断裂；第三句用 make no mistake 先承认效率收益，再转向成本转移；第四句用 what good is 反问收束，把讨论拉回信任这一前提条件。"
+    },
+    {
+      "item_id": "72d76b704bd4c298",
+      "item_type": "close_reading",
+      "source": "Cal Newport",
+      "article_title": "把认知摩擦当成低效是误判吗",
+      "article_link": "https://calnewport.com/thinking-is-wondrously-human/",
+      "date": "2026-12-28",
+      "ts": 1798455600.0,
+      "paragraph_en": "When a team faces a dense technical document, members often **turn away or skim** rather than engage with the hard parts. A better approach is to build **a system of handrails**, such as annotated summaries and peer walkthroughs, so that confusion becomes manageable. Leaders should avoid treating this cognitive friction as **an inefficiency to be eliminated**, because the struggle is where understanding forms. **There’s no need to wait for culture to catch up** before individuals adopt such routines in their own work.",
+      "paragraph_zh": "当团队面对一份密集的技术文档时，成员常常转身走开或草草浏览，而不是认真处理困难部分。更好的做法是建立一套扶手式支撑系统，比如带注释的摘要和同行讲解，让困惑变得可控。领导者应避免把这种认知摩擦当作应当消除的低效，因为理解正是在这种挣扎中形成的。个人不必等待文化跟上，就可以在自己的工作中采用这类做法。",
+      "logic_note": "第一句用instead of turning away or skimming点出常见回避行为；第二句用a system of handrails提出支撑结构；第三句用an inefficiency to be eliminated指出误判；第四句用there’s no need to wait for culture to catch up把论证落到个人行动。"
     },
     {
       "item_id": "e400c1aaa453def6",

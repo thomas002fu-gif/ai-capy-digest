@@ -14,12 +14,12 @@
       "reason": "antibot_challenge (HTTP 200)"
     }
   ],
-  "candidates_found": 7,
+  "candidates_found": 6,
   "attempted": 6,
-  "newly_accepted": 2,
-  "synthesis_created": false,
-  "total_in_feed": 15,
-  "total_expressions_in_vault": 56,
+  "newly_accepted": 4,
+  "synthesis_created": true,
+  "total_in_feed": 19,
+  "total_expressions_in_vault": 67,
   "readme_synced": true,
   "error_samples": []
 }
