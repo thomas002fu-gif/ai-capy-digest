@@ -1,13 +1,27 @@
 {
   "schemaVersion": 1,
   "id": "ai-capy-digest",
-  "updatedAt": "2027-01-01T03:38:59Z",
+  "updatedAt": "2027-01-02T03:13:03Z",
   "siteUrl": "https://thomas002fu-gif.github.io/ai-capy-digest",
   "feedUrl": "https://thomas002fu-gif.github.io/ai-capy-digest/feed.xml",
   "expressionsUrl": "https://thomas002fu-gif.github.io/ai-capy-digest/expressions.html",
-  "totalItems": 19,
-  "totalExpressions": 67,
+  "totalItems": 21,
+  "totalExpressions": 75,
   "items": [
+    {
+      "id": "fca42f77dbcb42b0",
+      "date": "2026-12-31",
+      "type": "close_reading",
+      "source": "The Marginalian",
+      "category": "思考",
+      "score": 8.3,
+      "zhTitle": "人为何总在开始前犹豫",
+      "enSubtitle": "A Spell Against Stagnation: John O’Donohue on Beginnings",
+      "summary": "奥多诺休认为，开始是一种对抗停滞的自我祝福，它要求人同时暴露力量与脆弱。但人的生理本能倾向于维持舒适与可预测的现状，因此真正的困难不在于不知道要开始，而在于如何越过那套与安全边界合谋的深层惯性。",
+      "link": "https://www.themarginalian.org/2026/12/31/john-odonohue-blessings-beginnings/",
+      "portalAnchor": "https://thomas002fu-gif.github.io/ai-capy-digest/#item-fca42f77dbcb42b0",
+      "expressionCount": 4
+    },
     {
       "id": "aefa7b51ab8a46bd",
       "date": "2026-12-30",
@@ -62,6 +76,20 @@
       "summary": "鲍文家庭系统理论认为，家庭是一个情绪单元，焦虑会通过三角关系、投射和代际传递在成员间流动。核心能力是自我分化，即在情绪压力下保持思考，同时不切断与他人的联系。",
       "link": "https://www.simplypsychology.org/bowen-family-systems-theory.html",
       "portalAnchor": "https://thomas002fu-gif.github.io/ai-capy-digest/#item-6a036f0ab0aea35d",
+      "expressionCount": 4
+    },
+    {
+      "id": "62b7ebb6ff2887a5",
+      "date": "2026-12-29",
+      "type": "close_reading",
+      "source": "Simply Psychology",
+      "category": "心理",
+      "score": 8.3,
+      "zhTitle": "把内心冲突当作多个部分来对话",
+      "enSubtitle": "Internal Family Systems Therapy",
+      "summary": "IFS把心理冲突理解为多个子人格之间的保护性互动，而非单一自我的失灵。治疗的核心是让一个平静的“自我”重新主导，帮助各保护部分放松，并允许它们守护的伤痛部分释放旧负担。这套模型有临床观察支撑，但核心主张的实证检验仍然有限。",
+      "link": "https://www.simplypsychology.org/internal-family-systems.html",
+      "portalAnchor": "https://thomas002fu-gif.github.io/ai-capy-digest/#item-62b7ebb6ff2887a5",
       "expressionCount": 4
     },
     {

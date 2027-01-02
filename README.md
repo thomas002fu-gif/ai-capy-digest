@@ -18,8 +18,8 @@
 >
 > 本期串联瓦罗尔对冲动被理智提前审查的反思、鲍文家庭系统理论中焦虑绕过冲突流向孩子的机制，以及纽波特对认知摩擦被误判为低效的批评，共同追问：当审查、转移与消除摩擦成为默认反应，我们提前删掉了什么，又为此付出了怎样的长期代价。
 >
-> **直达入口：** [在线精读主页](https://thomas002fu-gif.github.io/ai-capy-digest/) ｜ [可迁移表达功能库（已沉淀 67 条）](https://thomas002fu-gif.github.io/ai-capy-digest/expressions.html) ｜ [Capy Reader RSS](https://thomas002fu-gif.github.io/ai-capy-digest/feed.xml)  
-> **最近更新：** 2027 年 01 月 01 日
+> **直达入口：** [在线精读主页](https://thomas002fu-gif.github.io/ai-capy-digest/) ｜ [可迁移表达功能库（已沉淀 75 条）](https://thomas002fu-gif.github.io/ai-capy-digest/expressions.html) ｜ [Capy Reader RSS](https://thomas002fu-gif.github.io/ai-capy-digest/feed.xml)  
+> **最近更新：** 2027 年 01 月 02 日
 <!-- END:latest-digest -->
 
 ---
@@ -58,10 +58,12 @@
 
 | 日期 | 来源 | 命题标题 | 分类 · 评分 | 表达 |
 | --- | --- | --- | --- | ---: |
+| 12-31 | The Marginalian | [人为何总在开始前犹豫](https://thomas002fu-gif.github.io/ai-capy-digest/#item-fca42f77dbcb42b0) · [原文](https://www.themarginalian.org/2026/12/31/john-odonohue-blessings-beginnings/) | 思考 · 8.3 | 4 条 |
 | 12-30 | **跨篇主线** | [**提前审查如何删掉生活的鲜活**](https://thomas002fu-gif.github.io/ai-capy-digest/#item-aefa7b51ab8a46bd) | 跨篇合参 | 6 条 |
 | 12-30 | Ozan Varol | [我们如何提前删掉尚未发生的生活](https://thomas002fu-gif.github.io/ai-capy-digest/#item-ebe943fc08fb8731) · [原文](https://ozanvarol.com/the-life-youre-editing-out/) | 心理 · 8.3 | 4 条 |
 | 12-29 | Simply Psychology | [记忆出错时人为何仍自信](https://thomas002fu-gif.github.io/ai-capy-digest/#item-e3fde1ec63324609) · [原文](https://www.simplypsychology.org/confabulation.html) | 思考 · 8.6 | 4 条 |
 | 12-29 | Simply Psychology | [家庭焦虑如何绕过冲突流向孩子](https://thomas002fu-gif.github.io/ai-capy-digest/#item-6a036f0ab0aea35d) · [原文](https://www.simplypsychology.org/bowen-family-systems-theory.html) | 心理 · 8.5 | 4 条 |
+| 12-29 | Simply Psychology | [把内心冲突当作多个部分来对话](https://thomas002fu-gif.github.io/ai-capy-digest/#item-62b7ebb6ff2887a5) · [原文](https://www.simplypsychology.org/internal-family-systems.html) | 心理 · 8.3 | 4 条 |
 | 12-28 | Vox - Even Better | [经典阅读如何反过来侵蚀专注](https://thomas002fu-gif.github.io/ai-capy-digest/#item-91c33573c3b73220) · [原文](https://www.vox.com/advice/514669/don-quixote-modern-reading) | 思考 · 8.3 | 4 条 |
 | 12-28 | Cal Newport | [把认知摩擦当成低效是误判吗](https://thomas002fu-gif.github.io/ai-capy-digest/#item-72d76b704bd4c298) · [原文](https://calnewport.com/thinking-is-wondrously-human/) | 思考 · 8.3 | 4 条 |
 | 12-26 | The Marginalian | [直觉为何要先于理性](https://thomas002fu-gif.github.io/ai-capy-digest/#item-e400c1aaa453def6) · [原文](https://www.themarginalian.org/2026/12/26/alice-parker-music/) | 思考 · 8.3 | 4 条 |
